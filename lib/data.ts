@@ -264,66 +264,111 @@ export const coreTeam = [
   },
 ];
 
-export const tools = [
+export type OpenSourceTool = {
+  name: string
+  description: string
+  icon: string
+  category: string
+  whyItMatters: string
+  website: string
+}
+
+export const tools: OpenSourceTool[] = [
   {
     name: "Git",
     description: "Distributed version control system",
     icon: "git-branch",
+    category: "Version control",
+    whyItMatters: "Version history and branching make changes easier to review and collaborate on across shared repositories.",
+    website: "https://git-scm.com/",
   },
   {
     name: "Linux",
     description: "Open-source operating system and ecosystem",
     icon: "terminal",
+    category: "Operating system",
+    whyItMatters: "Its open ecosystem gives people a foundation to learn, customize, and build on the software they run.",
+    website: "https://kernel.org/",
   },
   {
     name: "Neovim",
     description: "Modern, extensible text editor built for power users",
     icon: "terminal",
+    category: "Text editor",
+    whyItMatters: "Its extensibility and keyboard-driven workflow can be adapted to different development styles.",
+    website: "https://neovim.io/",
   },
   {
     name: "Podman",
     description: "Rootless container engine for FOSS-friendly workflows",
     icon: "box",
+    category: "Containers",
+    whyItMatters: "Rootless container workflows provide an option for running isolated workloads without a central daemon.",
+    website: "https://podman.io/",
   },
   {
     name: "Kubernetes",
     description: "Container orchestration for production workloads",
     icon: "layers",
+    category: "Container orchestration",
+    whyItMatters: "It automates deployment, scaling, and management for containerized applications.",
+    website: "https://kubernetes.io/",
   },
   {
     name: "PostgreSQL",
     description: "Advanced open-source relational database",
     icon: "database",
+    category: "Relational database",
+    whyItMatters: "Its relational model and advanced capabilities support structured application data.",
+    website: "https://www.postgresql.org/",
   },
   {
     name: "Redis",
     description: "In-memory datastore and message broker",
     icon: "database",
+    category: "In-memory datastore",
+    whyItMatters: "Its in-memory data structures and messaging provide flexible building blocks for applications.",
+    website: "https://redis.io/",
   },
   {
     name: "Nginx",
     description: "High-performance web server and reverse proxy",
     icon: "server",
+    category: "Web infrastructure",
+    whyItMatters: "Web serving and reverse proxying are common building blocks for web deployments.",
+    website: "https://nginx.org/",
   },
   {
     name: "Terraform",
     description: "Infrastructure as Code for repeatable deployments",
     icon: "layers",
+    category: "Infrastructure as code",
+    whyItMatters: "Describing infrastructure as code helps teams manage and repeat infrastructure changes.",
+    website: "https://developer.hashicorp.com/terraform",
   },
   {
     name: "Ansible",
     description: "Agentless automation and configuration management",
     icon: "server",
+    category: "Automation",
+    whyItMatters: "Agentless automation helps make system setup and configuration repeatable.",
+    website: "https://www.ansible.com/",
   },
   {
     name: "Prometheus",
     description: "Monitoring and alerting toolkit for systems",
     icon: "server",
+    category: "Monitoring and alerting",
+    whyItMatters: "Metrics and alerting help teams observe systems and services.",
+    website: "https://prometheus.io/",
   },
   {
     name: "Grafana",
     description: "Dashboards and observability visualizations",
     icon: "server",
+    category: "Observability",
+    whyItMatters: "Dashboards make metrics and operational data easier to explore.",
+    website: "https://grafana.com/",
   },
 ];
 
