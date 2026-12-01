@@ -9,7 +9,7 @@ export const projects = [
     title: "face-recognition",
     description:
       "Face Recognition code which detects faces on live cameras implemented using OpenCV and DLib in Python and C++.",
-    link: "https://github.com/thefossclub/face-recognition",
+    link: null,
   },
   {
     title: "SafePath",

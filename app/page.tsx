@@ -240,7 +240,7 @@ export default function Home() {
               Our Projects
             </h2>
             <Reveal>
-            <div className="flex overflow-x-auto items-stretch gap-4 sm:gap-6 md:gap-8 pb-6 snap-x snap-proximity scrollbar-hide">
+            <div className="flex overflow-x-auto items-stretch gap-4 sm:gap-6 md:gap-8 pt-2 pb-6 snap-x snap-proximity scrollbar-hide">
               {projects.map((project, index) => (
                 <div
                   key={index}
