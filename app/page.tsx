@@ -291,11 +291,11 @@ export default function Home() {
           className="scroll-mt-24 py-10 sm:py-16 md:py-20 relative z-10 px-2 sm:px-4 lg:px-8"
         >
           <div className="container mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-extrabold mb-10 md:mb-12 text-center text-gradient-green">
+            <h2 className="text-3xl sm:text-4xl font-extrabold mb-12 md:mb-16 text-center text-gradient-green">
               Events Concluded
             </h2>
             <Reveal>
-            <div className="flex overflow-x-auto items-stretch gap-4 sm:gap-6 md:gap-8 pb-6 snap-x snap-proximity scrollbar-hide">
+            <div className="flex overflow-x-auto items-stretch gap-4 sm:gap-6 md:gap-8 pb-8 snap-x snap-proximity scrollbar-hide">
               {[...events].reverse().map((event, index) => (
                 <div 
                   key={index}

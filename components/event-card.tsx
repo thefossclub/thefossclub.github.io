@@ -28,15 +28,15 @@ export default function EventCard({ title, date, description, image, link }: Eve
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent pointer-events-none"></div>
       </div>
-      <div className="p-6 flex-grow flex flex-col">
-        <div className="flex items-center text-emerald-600 dark:text-emerald-500 mb-2">
+      <div className="p-6 sm:p-8 flex-grow flex flex-col">
+        <div className="flex items-center text-emerald-600 dark:text-emerald-500 mb-4">
           <Calendar className="h-4 w-4 mr-2" />
-          <span className="text-sm font-medium">{date}</span>
+          <span className="text-sm sm:text-base font-medium">{date}</span>
         </div>
         <h3 className="text-2xl font-bold mb-3 text-foreground drop-shadow-sm">
           {title}
         </h3>
-        <p className="text-muted-foreground">{description}</p>
+        <p className="text-base leading-relaxed text-muted-foreground">{description}</p>
       </div>
     </div>
   )
