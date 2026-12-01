@@ -6,12 +6,6 @@ export const projects = [
     link: "https://github.com/thefossclub/Passvyn",
   },
   {
-    title: "face-recognition",
-    description:
-      "Face Recognition code which detects faces on live cameras implemented using OpenCV and DLib in Python and C++.",
-    link: null,
-  },
-  {
     title: "SafePath",
     description:
       "SafePath is an intelligent navigation platform helps users choose safer routes instead of just faster ones.",
