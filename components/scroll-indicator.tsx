@@ -29,7 +29,7 @@ export default function ScrollIndicator({
       type="button"
       onClick={handleClick}
       aria-label={`Scroll to ${targetSection}`}
-      className="flex items-center justify-center rounded-full p-1 opacity-50 transition-ui hover:opacity-80"
+      className="flex items-center justify-center rounded-full p-1 opacity-50 transition-ui hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       <span
         className="flex h-[42px] w-[26px] justify-center rounded-[20px] border-2 pt-2"
