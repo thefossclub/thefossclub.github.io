@@ -173,7 +173,7 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section ref={sectionRefs.about} id="about" className="py-10 sm:py-16 md:py-20 relative z-10 px-2 sm:px-4 lg:px-8">
+      <section ref={sectionRefs.about} id="about" className="py-10 sm:py-16 md:py-20 relative z-20 px-2 sm:px-4 lg:px-8" style={{ contain: "layout style" }}>
         <div className="container mx-auto">
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-10 md:mb-12 text-center text-gradient-green">
             About Us

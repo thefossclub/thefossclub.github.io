@@ -328,11 +328,46 @@ export const tools = [
 ];
 
 export const timelineEvents = [
-  { year: "2022", title: "Idea Initiated" },
-  { year: "2023", title: "Club Created in DTC" },
-  { year: "2024", title: "Conducted 7+ Major Events" },
-  { year: "2025", title: "Organized 2 (36 Hours) FOSS Hacks" },
-  { year: "2025", title: "Joined FOSS United" },
-  { year: "2025", title: "Conducted 6+ Major Events and OCC" },
-  { year: "2026", title: "Organized FOSS Hack 2026 Month‑Long" },
+  {
+    year: "2022",
+    title: "Idea Initiated",
+    description:
+      "The idea of creating a student community around Free and Open Source Software began, built on the belief that technology should encourage freedom, collaboration, and shared knowledge.",
+  },
+  {
+    year: "2023",
+    title: "Club Created in DTC",
+    description:
+      "The FOSS Club took shape at Delhi Technical Campus, creating a space for students to explore open-source technologies, learn collaboratively, and develop practical engineering skills.",
+  },
+  {
+    year: "2024",
+    title: "Conducted 7+ Major Events",
+    description:
+      "The club expanded its activities through technical workshops, hackathons, and collaborative learning experiences, encouraging students to move beyond classroom learning.",
+  },
+  {
+    year: "2025",
+    title: "Organized 2 (36 Hours) FOSS Hacks",
+    description:
+      "The club continued its focus on collaborative development through intensive hackathons, giving participants opportunities to build, experiment, and work on open-source projects.",
+  },
+  {
+    year: "2025",
+    title: "Joined FOSS United",
+    description:
+      "The club connected its campus community with the wider FOSS ecosystem, extending its commitment to open collaboration and community-driven development.",
+  },
+  {
+    year: "2025",
+    title: "Conducted 6+ Major Events and OCC",
+    description:
+      "Activities across open source, cybersecurity, and technology helped strengthen the club's culture of knowledge sharing and peer learning.",
+  },
+  {
+    year: "2026",
+    title: "Organized FOSS Hack 2026 Month‑Long",
+    description:
+      "The club brought together participants through a month-long open-source programme featuring learning sessions, community interaction, and collaborative hacking.",
+  },
 ];
