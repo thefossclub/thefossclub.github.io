@@ -6,7 +6,7 @@ import Link from "next/link"
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react"
 import Navbar from "@/components/navbar"
 import ProjectCard from "@/components/project-card"
-import EventCard from "@/components/event-card"
+import EventCarousel from "@/components/event-carousel"
 import TeamMember from "@/components/team-member"
 // import BlogPost from "@/components/blog-post"
 import Timeline from "@/components/timeline"
@@ -295,23 +295,7 @@ export default function Home() {
               Events Concluded
             </h2>
             <Reveal>
-            <div className="flex overflow-x-auto items-stretch gap-4 sm:gap-6 md:gap-8 pb-8 snap-x snap-proximity scrollbar-hide">
-              {[...events].reverse().map((event, index) => (
-                <div 
-                  key={index}
-                  className="flex-none w-[85%] sm:w-[350px] md:w-[400px] snap-start flex flex-col"
-                >
-                  <EventCard
-                    title={event.title}
-                    date={event.date}
-                    description={event.description}
-                    image={event.image}
-                    index={index}
-                    link={event.link}
-                  />
-                </div>
-              ))}
-            </div>
+            <EventCarousel events={[...events].reverse()} />
             </Reveal>
             {/*<m.div
             className="mt-8 sm:mt-12 md:mt-16 p-4 sm:p-6 md:p-8 rounded-3xl border border-green-900/50 bg-gradient-to-r from-green-900/10 to-green-900/30 dark:from-green-900/30 dark:to-green-900/50 shadow-xl shadow-green-500/10"

@@ -51,18 +51,28 @@ export default function Timeline({ events }: TimelineProps) {
       setSelectedIndex(null)
     }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedIndex(null)
-    }
-
     document.addEventListener("pointerdown", handlePointerDown)
-    document.addEventListener("keydown", handleKeyDown)
 
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown)
-      document.removeEventListener("keydown", handleKeyDown)
     }
   }, [selectedIndex])
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedIndex(null)
+        setHoveredIndex(null)
+        setFocusedIndex(null)
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown)
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [])
 
   return (
     <div ref={trackRef} className="relative w-full max-w-5xl mx-auto px-4">
@@ -86,7 +96,7 @@ export default function Timeline({ events }: TimelineProps) {
           {events.map((event, i) => {
             const isLast = i === events.length - 1
             const pct = events.length === 1 ? 50 : (i / (events.length - 1)) * 100
-            const isOpen = selectedIndex === i
+            const isOpen = activeIndex === i
             const distance = activeIndex === null ? Infinity : Math.abs(activeIndex - i)
             const scale = distance === 0 ? 1.7 : distance === 1 ? 1.25 : 1
             const popupId = `timeline-event-${i}-desktop`
@@ -132,16 +142,21 @@ export default function Timeline({ events }: TimelineProps) {
                 <div className="relative flex items-center justify-center">
                   <button
                     type="button"
-                    aria-label={`${isOpen ? "Close" : "Open"} details for ${event.title} (${event.year})`}
+                    aria-label={`View details for ${event.title} (${event.year})`}
                     aria-expanded={isOpen}
                     aria-controls={isOpen ? popupId : undefined}
                     data-timeline-trigger
                     className="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                    onFocus={() => setFocusedIndex(i)}
+                    onFocus={(event) => {
+                      if (event.currentTarget.matches(":focus-visible")) {
+                        setFocusedIndex(i)
+                      }
+                    }}
                     onBlur={() => setFocusedIndex((current) => (current === i ? null : current))}
-                    onClick={() =>
+                    onClick={() => {
+                      setFocusedIndex(null)
                       setSelectedIndex((current) => (current === i ? null : i))
-                    }
+                    }}
                   >
                     {isLast && (
                       <span
@@ -208,7 +223,7 @@ export default function Timeline({ events }: TimelineProps) {
 
           {events.map((event, i) => {
             const isLast = i === events.length - 1
-            const isOpen = selectedIndex === i
+            const isOpen = activeIndex === i
             const distance = activeIndex === null ? Infinity : Math.abs(activeIndex - i)
             const scale = distance === 0 ? 1.7 : distance === 1 ? 1.25 : 1
             const popupId = `timeline-event-${i}-mobile`
@@ -227,16 +242,21 @@ export default function Timeline({ events }: TimelineProps) {
                 <div className="absolute left-0 top-1 -translate-x-1/2 flex items-center justify-center">
                   <button
                     type="button"
-                    aria-label={`${isOpen ? "Close" : "Open"} details for ${event.title} (${event.year})`}
+                    aria-label={`View details for ${event.title} (${event.year})`}
                     aria-expanded={isOpen}
                     aria-controls={isOpen ? popupId : undefined}
                     data-timeline-trigger
                     className="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                    onFocus={() => setFocusedIndex(i)}
+                    onFocus={(event) => {
+                      if (event.currentTarget.matches(":focus-visible")) {
+                        setFocusedIndex(i)
+                      }
+                    }}
                     onBlur={() => setFocusedIndex((current) => (current === i ? null : current))}
-                    onClick={() =>
+                    onClick={() => {
+                      setFocusedIndex(null)
                       setSelectedIndex((current) => (current === i ? null : i))
-                    }
+                    }}
                   >
                     {isLast && (
                       <span

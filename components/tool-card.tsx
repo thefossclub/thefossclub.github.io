@@ -56,8 +56,8 @@ export default function ToolCard({ tool, onDialogOpenChange }: ToolCardProps) {
         <button
           type="button"
           aria-label={`View details for ${name}`}
-          className="flex w-full flex-col items-center rounded-2xl p-4 text-center transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-          <span className="mb-3 flex h-20 w-20 items-center justify-center rounded-full border-2 border-white/20 bg-gradient-to-br from-green-500 to-green-400 shadow-lg dark:border-black/20">
+          className="group flex w-full cursor-pointer flex-col items-center rounded-2xl p-4 text-center transition-ui hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+          <span className="mb-3 flex h-20 w-20 items-center justify-center rounded-full border-2 border-white/20 bg-gradient-to-br from-green-500 to-green-400 shadow-lg transition-ui group-hover:shadow-[0_0_16px_rgba(34,179,79,0.28)] group-focus-visible:shadow-[0_0_16px_rgba(34,179,79,0.28)] motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105 dark:border-black/20">
             {getIcon()}
           </span>
           <span className="mb-1 text-base font-bold text-gradient-green">
