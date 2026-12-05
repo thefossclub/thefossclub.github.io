@@ -6,12 +6,6 @@ export const projects = [
     link: "https://github.com/thefossclub/Passvyn",
   },
   {
-    title: "face-recognition",
-    description:
-      "Face Recognition code which detects faces on live cameras implemented using OpenCV and DLib in Python and C++.",
-    link: "https://github.com/thefossclub/face-recognition",
-  },
-  {
     title: "SafePath",
     description:
       "SafePath is an intelligent navigation platform helps users choose safer routes instead of just faster ones.",
@@ -264,75 +258,155 @@ export const coreTeam = [
   },
 ];
 
-export const tools = [
+export type OpenSourceTool = {
+  name: string
+  description: string
+  icon: string
+  category: string
+  whyItMatters: string
+  website: string
+}
+
+export const tools: OpenSourceTool[] = [
   {
     name: "Git",
     description: "Distributed version control system",
     icon: "git-branch",
+    category: "Version control",
+    whyItMatters: "Version history and branching make changes easier to review and collaborate on across shared repositories.",
+    website: "https://git-scm.com/",
   },
   {
     name: "Linux",
     description: "Open-source operating system and ecosystem",
     icon: "terminal",
+    category: "Operating system",
+    whyItMatters: "Its open ecosystem gives people a foundation to learn, customize, and build on the software they run.",
+    website: "https://kernel.org/",
   },
   {
     name: "Neovim",
     description: "Modern, extensible text editor built for power users",
     icon: "terminal",
+    category: "Text editor",
+    whyItMatters: "Its extensibility and keyboard-driven workflow can be adapted to different development styles.",
+    website: "https://neovim.io/",
   },
   {
     name: "Podman",
     description: "Rootless container engine for FOSS-friendly workflows",
     icon: "box",
+    category: "Containers",
+    whyItMatters: "Rootless container workflows provide an option for running isolated workloads without a central daemon.",
+    website: "https://podman.io/",
   },
   {
     name: "Kubernetes",
     description: "Container orchestration for production workloads",
     icon: "layers",
+    category: "Container orchestration",
+    whyItMatters: "It automates deployment, scaling, and management for containerized applications.",
+    website: "https://kubernetes.io/",
   },
   {
     name: "PostgreSQL",
     description: "Advanced open-source relational database",
     icon: "database",
+    category: "Relational database",
+    whyItMatters: "Its relational model and advanced capabilities support structured application data.",
+    website: "https://www.postgresql.org/",
   },
   {
     name: "Redis",
     description: "In-memory datastore and message broker",
     icon: "database",
+    category: "In-memory datastore",
+    whyItMatters: "Its in-memory data structures and messaging provide flexible building blocks for applications.",
+    website: "https://redis.io/",
   },
   {
     name: "Nginx",
     description: "High-performance web server and reverse proxy",
     icon: "server",
+    category: "Web infrastructure",
+    whyItMatters: "Web serving and reverse proxying are common building blocks for web deployments.",
+    website: "https://nginx.org/",
   },
   {
     name: "Terraform",
     description: "Infrastructure as Code for repeatable deployments",
     icon: "layers",
+    category: "Infrastructure as code",
+    whyItMatters: "Describing infrastructure as code helps teams manage and repeat infrastructure changes.",
+    website: "https://developer.hashicorp.com/terraform",
   },
   {
     name: "Ansible",
     description: "Agentless automation and configuration management",
     icon: "server",
+    category: "Automation",
+    whyItMatters: "Agentless automation helps make system setup and configuration repeatable.",
+    website: "https://www.ansible.com/",
   },
   {
     name: "Prometheus",
     description: "Monitoring and alerting toolkit for systems",
     icon: "server",
+    category: "Monitoring and alerting",
+    whyItMatters: "Metrics and alerting help teams observe systems and services.",
+    website: "https://prometheus.io/",
   },
   {
     name: "Grafana",
     description: "Dashboards and observability visualizations",
     icon: "server",
+    category: "Observability",
+    whyItMatters: "Dashboards make metrics and operational data easier to explore.",
+    website: "https://grafana.com/",
   },
 ];
 
 export const timelineEvents = [
-  { year: "2022", title: "Idea Initiated" },
-  { year: "2023", title: "Club Created in DTC" },
-  { year: "2024", title: "Conducted 7+ Major Events" },
-  { year: "2025", title: "Organized 2 (36 Hours) FOSS Hacks" },
-  { year: "2025", title: "Joined FOSS United" },
-  { year: "2025", title: "Conducted 6+ Major Events and OCC" },
-  { year: "2026", title: "Organized FOSS Hack 2026 Month‑Long" },
+  {
+    year: "2022",
+    title: "Idea Initiated",
+    description:
+      "The idea of creating a student community around Free and Open Source Software began, built on the belief that technology should encourage freedom, collaboration, and shared knowledge.",
+  },
+  {
+    year: "2023",
+    title: "Club Created in DTC",
+    description:
+      "The FOSS Club took shape at Delhi Technical Campus, creating a space for students to explore open-source technologies, learn collaboratively, and develop practical engineering skills.",
+  },
+  {
+    year: "2024",
+    title: "Conducted 7+ Major Events",
+    description:
+      "The club expanded its activities through technical workshops, hackathons, and collaborative learning experiences, encouraging students to move beyond classroom learning.",
+  },
+  {
+    year: "2025",
+    title: "Organized 2 (36 Hours) FOSS Hacks",
+    description:
+      "The club continued its focus on collaborative development through intensive hackathons, giving participants opportunities to build, experiment, and work on open-source projects.",
+  },
+  {
+    year: "2025",
+    title: "Joined FOSS United",
+    description:
+      "The club connected its campus community with the wider FOSS ecosystem, extending its commitment to open collaboration and community-driven development.",
+  },
+  {
+    year: "2025",
+    title: "Conducted 6+ Major Events and OCC",
+    description:
+      "Activities across open source, cybersecurity, and technology helped strengthen the club's culture of knowledge sharing and peer learning.",
+  },
+  {
+    year: "2026",
+    title: "Organized FOSS Hack 2026 Month‑Long",
+    description:
+      "The club brought together participants through a month-long open-source programme featuring learning sessions, community interaction, and collaborative hacking.",
+  },
 ];

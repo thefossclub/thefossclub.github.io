@@ -6,11 +6,9 @@ import Link from "next/link"
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react"
 import Navbar from "@/components/navbar"
 import ProjectCard from "@/components/project-card"
-import EventCard from "@/components/event-card"
+import EventCarousel from "@/components/event-carousel"
 import TeamMember from "@/components/team-member"
 // import BlogPost from "@/components/blog-post"
-import GridBackground from "@/components/grid-background"
-import HeroSphere from "@/components/hero-sphere"
 import Timeline from "@/components/timeline"
 import ScrollingTools from "@/components/scrolling-tools"
 import { useTheme } from "next-themes"
@@ -78,7 +76,6 @@ export default function Home() {
     <div
       className="relative min-h-screen overflow-hidden text-black dark:text-white"
     >
-      <GridBackground />
       <Navbar activeSection={activeSection} />
       <ScrollProgressIndicator />
 
@@ -88,10 +85,6 @@ export default function Home() {
         id="home"
         className="relative h-screen flex items-center justify-center overflow-hidden z-10 px-2 sm:px-4 lg:px-8"
       >
-        <div className="absolute inset-0 flex items-center justify-center hidden md:flex">
-          <HeroSphere />
-        </div>
-
         <m.div
           className="container mx-auto z-10 flex flex-col md:flex-row items-center justify-between px-2 sm:px-4 lg:px-8"
           variants={stagger(0.1)}
@@ -104,7 +97,7 @@ export default function Home() {
             variants={stagger()}
           >
             <m.h1
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-gradient-green"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 text-gradient-green"
               variants={fadeRise}
             >
               Welcome to The FOSS Club!
@@ -119,7 +112,7 @@ export default function Home() {
               <Link
                 href="https://chat.whatsapp.com/DvgeodmqhyMBwOvlJqlixu"
                 target="_blank"
-                className="inline-flex items-center px-5 py-2.5 md:px-6 md:py-3 bg-gradient-green text-white rounded-full font-medium text-base md:text-lg shadow-lg shadow-green-500/20 transition-ui hover:opacity-90 active:scale-[0.98]"
+                className="inline-flex items-center px-5 py-2.5 md:px-6 md:py-3 bg-gradient-green text-black rounded-full font-medium text-base md:text-lg shadow-lg shadow-green-500/20 transition-ui hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Join Now <ArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />
               </Link>
@@ -175,12 +168,12 @@ export default function Home() {
         </m.div>
 
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
-          <ScrollIndicator targetSection="about" color="#FFFFFF" />
+          <ScrollIndicator targetSection="about" color="hsl(var(--accent))" />
         </div>
       </section>
 
       {/* About Section */}
-      <section ref={sectionRefs.about} id="about" className="py-10 sm:py-16 md:py-20 relative z-10 px-2 sm:px-4 lg:px-8">
+      <section ref={sectionRefs.about} id="about" className="py-10 sm:py-16 md:py-20 relative z-20 px-2 sm:px-4 lg:px-8" style={{ contain: "layout style" }}>
         <div className="container mx-auto">
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-10 md:mb-12 text-center text-gradient-green">
             About Us
@@ -247,7 +240,7 @@ export default function Home() {
               Our Projects
             </h2>
             <Reveal>
-            <div className="flex overflow-x-auto items-stretch gap-4 sm:gap-6 md:gap-8 pb-6 snap-x snap-proximity scrollbar-hide">
+            <div className="flex overflow-x-auto items-stretch gap-4 sm:gap-6 md:gap-8 pt-2 pb-6 snap-x snap-proximity scrollbar-hide">
               {projects.map((project, index) => (
                 <div
                   key={index}
@@ -302,23 +295,7 @@ export default function Home() {
               Events Concluded
             </h2>
             <Reveal>
-            <div className="flex overflow-x-auto items-stretch gap-4 sm:gap-6 md:gap-8 pb-6 snap-x snap-proximity scrollbar-hide">
-              {[...events].reverse().map((event, index) => (
-                <div 
-                  key={index}
-                  className="flex-none w-[85%] sm:w-[350px] md:w-[400px] snap-start flex flex-col"
-                >
-                  <EventCard
-                    title={event.title}
-                    date={event.date}
-                    description={event.description}
-                    image={event.image}
-                    index={index}
-                    link={event.link}
-                  />
-                </div>
-              ))}
-            </div>
+            <EventCarousel events={[...events].reverse()} />
             </Reveal>
             {/*<m.div
             className="mt-8 sm:mt-12 md:mt-16 p-4 sm:p-6 md:p-8 rounded-3xl border border-green-900/50 bg-gradient-to-r from-green-900/10 to-green-900/30 dark:from-green-900/30 dark:to-green-900/50 shadow-xl shadow-green-500/10"
@@ -375,9 +352,9 @@ export default function Home() {
         </div>
         </section>
         
-        <section ref={sectionRefs.occ} id="occ" className="py-6 sm:py-16 md:py-20 relative overflow-hidden z-10 px-2 sm:px-4 lg:px-8">
+        <section ref={sectionRefs.occ} id="occ" className="py-10 sm:py-16 md:py-20 relative overflow-hidden z-10 px-2 sm:px-4 lg:px-8">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold mb-6 sm:mb-10 md:mb-12 text-center text-gradient-green">
+            <h2 className="text-3xl sm:text-4xl font-extrabold mb-10 md:mb-12 text-center text-gradient-green">
               Open Community Calls
             </h2>
                         

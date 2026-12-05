@@ -1,34 +1,31 @@
 "use client"
 
-import { useMemo } from "react"
+import { useMemo, useState, type CSSProperties } from "react"
 import { useReducedMotion } from "framer-motion"
 import ToolCard from "./tool-card"
+import type { OpenSourceTool } from "@/lib/data"
 
-const CARD_WIDTH = 256 // w-64
-const GAP = 16 // space-x-4
+const CARD_WIDTH = 256
+const GAP = 16
 const STEP = CARD_WIDTH + GAP
 
-interface Tool {
-  name: string
-  description: string
-  icon: string
-}
-
 interface ScrollingToolsProps {
-  tools: Tool[]
+  tools: OpenSourceTool[]
 }
 
 export default function ScrollingTools({ tools }: ScrollingToolsProps) {
   const reducedMotion = useReducedMotion()
-
+  const [dialogOpen, setDialogOpen] = useState(false)
   const extendedTools = useMemo(() => tools.concat(tools), [tools])
-
-  // Single GPU-friendly marquee animation (no JS intervals).
   const marqueeDurationSeconds = useMemo(() => {
     const sequencePx = tools.length * STEP
     const speedPxPerSec = 60
     return sequencePx / speedPxPerSec
   }, [tools.length])
+  const marqueeStyle: CSSProperties & { "--marquee-duration": string } = {
+    "--marquee-duration": `${marqueeDurationSeconds}s`,
+    animationPlayState: dialogOpen ? "paused" : undefined,
+  }
 
   return (
     <div className="relative overflow-hidden py-10 group">
@@ -49,8 +46,10 @@ export default function ScrollingTools({ tools }: ScrollingToolsProps) {
           animation: oss-marquee var(--marquee-duration) linear infinite;
         }
 
-        .group:hover .oss-marqueeTrack {
-          animation-play-state: paused;
+        @media (hover: hover) and (pointer: fine) {
+          .group:hover .oss-marqueeTrack {
+            animation-play-state: paused;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -62,27 +61,25 @@ export default function ScrollingTools({ tools }: ScrollingToolsProps) {
 
       <div className="relative">
         <div
-          className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-r from-background to-transparent"
+          className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-24 bg-gradient-to-r from-background to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-l from-background to-transparent"
+          className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-24 bg-gradient-to-l from-background to-transparent"
           aria-hidden="true"
         />
         <div
-          className="oss-marqueeTrack flex space-x-4 py-4 w-max"
+          className="oss-marqueeTrack flex w-max space-x-4 py-4"
           style={
             reducedMotion
               ? undefined
-              : ({
-                  ["--marquee-duration" as any]: `${marqueeDurationSeconds}s`,
-                } as React.CSSProperties)
+              : marqueeStyle
           }
           aria-label="Open source tools scrolling carousel"
         >
           {extendedTools.map((tool, index) => (
-            <div key={`${tool.name}-${index}`} className="flex-shrink-0 w-64">
-              <ToolCard name={tool.name} description={tool.description} icon={tool.icon} />
+            <div key={`${tool.name}-${index}`} className="w-64 flex-shrink-0">
+              <ToolCard tool={tool} onDialogOpenChange={setDialogOpen} />
             </div>
           ))}
         </div>

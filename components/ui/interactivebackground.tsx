@@ -20,6 +20,10 @@ const REPULSION_RADIUS = 50
 const REPULSION_FORCE = 1.8
 const FRICTION = 0.76
 const BASE_SPEED = 0.09
+const HERO_REPULSION_RADIUS = 72
+const HERO_REPULSION_FORCE = 2.4
+const HERO_MIN_SPEED = 0.16
+const HERO_MAX_SPEED = 0.35
 const STAR_COLOR = "34,197,94"
 const OPACITY_LEVELS = 12
 const MAX_OPACITY = 0.65
@@ -50,6 +54,7 @@ export default function InteractiveBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const starsRef = useRef<Star[]>([])
   const mouseRef = useRef({ x: -9999, y: -9999 })
+  const isHeroHoveredRef = useRef(false)
   const rafRef = useRef<number>(0)
   const sizeRef = useRef({ w: 0, h: 0 })
   const pathname = usePathname()
@@ -78,10 +83,14 @@ export default function InteractiveBackground() {
 
     const onMouseMove = (e: MouseEvent) => {
       mouseRef.current = { x: e.clientX, y: e.clientY }
+      const hero = document.getElementById("home")
+      isHeroHoveredRef.current =
+        !!hero && e.target instanceof Node && hero.contains(e.target)
     }
 
     const onMouseLeave = () => {
       mouseRef.current = { x: -9999, y: -9999 }
+      isHeroHoveredRef.current = false
     }
 
     const levels: Star[][] = Array.from({ length: OPACITY_LEVELS }, () => [])
@@ -90,6 +99,9 @@ export default function InteractiveBackground() {
       const { w, h } = sizeRef.current
       ctx.clearRect(0, 0, w, h)
       const { x: mx, y: my } = mouseRef.current
+      const isHeroHovered = isHeroHoveredRef.current
+      const repulsionRadius = isHeroHovered ? HERO_REPULSION_RADIUS : REPULSION_RADIUS
+      const repulsionForce = isHeroHovered ? HERO_REPULSION_FORCE : REPULSION_FORCE
       for (const level of levels) level.length = 0
 
       for (const s of starsRef.current) {
@@ -97,8 +109,8 @@ export default function InteractiveBackground() {
         const dy = s.y - my
         const dist = Math.sqrt(dx * dx + dy * dy)
 
-        if (dist < REPULSION_RADIUS && dist > 0) {
-          const force = (1 - dist / REPULSION_RADIUS) * REPULSION_FORCE
+        if (dist < repulsionRadius && dist > 0) {
+          const force = (1 - dist / repulsionRadius) * repulsionForce
           s.vx += (dx / dist) * force
           s.vy += (dy / dist) * force
         }
@@ -107,7 +119,20 @@ export default function InteractiveBackground() {
         s.vy *= FRICTION
 
         const speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy)
-        if (speed < BASE_SPEED) {
+        if (isHeroHovered && speed > HERO_MAX_SPEED) {
+          const scale = HERO_MAX_SPEED / speed
+          s.vx *= scale
+          s.vy *= scale
+        } else if (isHeroHovered && speed < HERO_MIN_SPEED) {
+          if (speed > 0) {
+            const scale = HERO_MIN_SPEED / speed
+            s.vx *= scale
+            s.vy *= scale
+          } else {
+            s.vx = HERO_MIN_SPEED
+            s.vy = 0
+          }
+        } else if (!isHeroHovered && speed < BASE_SPEED) {
           s.vx += (s.vx / (speed || 1)) * 0.01
           s.vy += (s.vy / (speed || 1)) * 0.01
         }
