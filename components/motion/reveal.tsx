@@ -1,7 +1,7 @@
 "use client"
 
 import { m, type HTMLMotionProps } from "framer-motion"
-import { VIEWPORT, fadeRise, stagger } from "@/lib/motion"
+import { VIEWPORT, fadeRise } from "@/lib/motion"
 
 type RevealTrigger = "view" | "mount"
 
@@ -17,16 +17,4 @@ function triggerProps(trigger: RevealTrigger) {
 
 export function Reveal({ trigger = "view", ...props }: RevealProps) {
   return <m.div variants={fadeRise} {...triggerProps(trigger)} {...props} />
-}
-
-export function RevealGroup({
-  trigger = "view",
-  delay = 0,
-  ...props
-}: RevealProps & { delay?: number }) {
-  return <m.div variants={stagger(delay)} {...triggerProps(trigger)} {...props} />
-}
-
-export function RevealItem(props: HTMLMotionProps<"div">) {
-  return <m.div variants={fadeRise} {...props} />
 }

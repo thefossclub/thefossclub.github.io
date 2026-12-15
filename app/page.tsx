@@ -8,7 +8,6 @@ import Navbar from "@/components/navbar"
 import ProjectCard from "@/components/project-card"
 import EventCard from "@/components/event-card"
 import TeamMember from "@/components/team-member"
-// import BlogPost from "@/components/blog-post"
 import GridBackground from "@/components/grid-background"
 import HeroSphere from "@/components/hero-sphere"
 import Timeline from "@/components/timeline"
@@ -20,7 +19,6 @@ import OCCScrollCard from "@/components/occ-scroll-card"
 import SiteFooter from "@/components/site-footer"
 import { Reveal } from "@/components/motion"
 import { fadeRise, stagger } from "@/lib/motion"
-// import UpcomingEventCard from "@/components/upcoming-event-card"
 import {projects, events, Mentors, coreTeam, tools, timelineEvents} from "@/lib/data"
 
 export default function Home() {
@@ -265,31 +263,6 @@ export default function Home() {
             </Reveal>
           </div>
         </section>
-        {/* Upcoming Events Section, disabled for now
-        <section className="py-10 sm:py-16 md:py-20 relative z-10 px-2 sm:px-4 lg:px-8">
-          <div className="container mx-auto">
-            <div className="text-center mb-10 md:mb-12">
-              <h2 className="text-3xl sm:text-4xl font-extrabold mb-4 text-center text-gradient-green pb-2">
-                Upcoming Events
-              </h2>
-            </div>
-
-          <div className="max-w-5xl mx-auto">
-            {upcomingEvents.map((event, index) => (
-              <UpcomingEventCard
-                key={index}
-                title={event.title}
-                date={event.date}
-                description={event.description}
-                image={event.image}
-                link={event.link}
-                buttonText={event.buttonText}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-        */}
 
       {/* Events Section */}
       <section
