@@ -95,7 +95,7 @@ export default function Home() {
         <m.div
           className="container mx-auto z-10 flex flex-col md:flex-row items-center justify-between px-2 sm:px-4 lg:px-8"
           variants={stagger(0.1)}
-          initial="hidden"
+          initial={false}
           animate="visible"
         >
           {/* Hero Text Container */}

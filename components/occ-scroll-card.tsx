@@ -198,7 +198,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
       <div
         ref={scrollRef}
         onScroll={checkScroll}
-        className="flex snap-x snap-mandatory gap-3.5 sm:gap-5 overflow-x-auto py-2 px-1 sm:px-0 scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-3.5 sm:gap-5 overflow-x-auto py-2 px-1 sm:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         {cards.map((card) => (
           <article
