@@ -108,13 +108,6 @@ export default function Navbar({ activeSection }: NavbarProps) {
                 >
                   FOSS Hack Archive
                 </Link>
-                {/* <Link
-                  href="/login"
-                  className="px-4 py-2 bg-gradient-green-blue text-white rounded-full text-sm font-medium hover:opacity-90 transition-opacity flex items-center btn-glow"
-                >
-                  <LogIn className="h-4 w-4 mr-1" />
-                  Login
-                </Link> */}
               </li>
             </ul>
 
@@ -218,14 +211,6 @@ export default function Navbar({ activeSection }: NavbarProps) {
                     >
                       FOSS Hack Archive
                     </Link>
-                    {/* <Link
-                      href="/login"
-                      className="px-6 py-2.5 bg-gradient-green-blue text-white rounded-full text-base font-medium hover:opacity-90 transition-opacity inline-flex items-center"
-                      onClick={toggleMenu}
-                    >
-                      <LogIn className="h-5 w-5 mr-2" />
-                      Login
-                    </Link> */}
                   </m.li>
                 </ul>
               </div>
