@@ -22,7 +22,7 @@ export default function GalleryLightbox({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-5xl border-foreground/10 bg-background/95 backdrop-blur-md p-0 overflow-hidden">
+      <DialogContent className="max-w-5xl border-foreground/10 bg-background/95 p-0 overflow-hidden">
         <DialogTitle className="sr-only">{active?.alt ?? "Event photograph"}</DialogTitle>
         <div className="relative w-full">
           <Image

@@ -19,7 +19,6 @@
     --accent-purple: 180 100 255;
     --accent-pink: 255 80 200;
     --card-rgb: 20 20 30;
-    --blur-strength: 80px;
 }
 html.light {
     --background: 250 250 255;
@@ -99,9 +98,7 @@ html.light ::-webkit-scrollbar-thumb:hover {
 }
 
 .glass {
-    background: rgba(var(--card-rgb), 0.25);
-    backdrop-filter: blur(var(--blur-strength));
-    -webkit-backdrop-filter: blur(var(--blur-strength));
+    background: rgba(var(--card-rgb), 0.8);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
 

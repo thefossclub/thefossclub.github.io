@@ -143,25 +143,14 @@
     contain: content;
   }
 
-  /* Lenis smooth scroll - don't use native smooth scroll */
-  html.lenis, html.lenis body {
-    height: auto;
+  html {
+    scroll-behavior: smooth;
   }
 
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
-
-  .lenis.lenis-scrolling iframe {
-    pointer-events: none;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
@@ -296,17 +285,14 @@
 /* Enhanced grid dots */
 .grid-dot-green {
   fill: rgba(34, 179, 79, 0.6);
-  filter: blur(1px);
 }
 
 .grid-dot-green-light {
   fill: rgba(74, 222, 128, 0.6);
-  filter: blur(1px);
 }
 
 .grid-dot-green-dark {
   fill: rgba(22, 101, 52, 0.6);
-  filter: blur(1px);
 }
 
 /* Team grid layout */

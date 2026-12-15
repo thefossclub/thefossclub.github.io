@@ -143,7 +143,7 @@ function TiltCard({
         transformPerspective: 1000,
         boxShadow: "0 10px 30px -15px rgba(0, 0, 0, 0.5)",
       }}
-      className={`group relative rounded-2xl border border-foreground/10 bg-background/60 backdrop-blur will-change-transform ${className}`}
+      className={`group relative rounded-2xl border border-foreground/10 bg-background/85 will-change-transform ${className}`}
       {...motionProps}
     >
       {children}
@@ -508,7 +508,7 @@ export default function Home() {
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll to top"
-          className="fixed bottom-10 right-6 z-30 flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-md transition-all bg-background/80 text-foreground border border-foreground/20 shadow-lg hover:bg-background"
+          className="fixed bottom-10 right-6 z-30 flex h-11 w-11 items-center justify-center rounded-full transition-all bg-background/95 text-foreground border border-foreground/20 shadow-lg hover:bg-background"
         >
           <IconArrowUp className="h-4 w-4" />
         </button>
@@ -583,7 +583,7 @@ export default function Home() {
               </Link>
               <Link
                 href="#winners"
-                className="group relative inline-flex items-center gap-2 px-8 py-3.5 text-base font-semibold rounded-full overflow-hidden text-foreground border border-foreground/20 bg-background/50 backdrop-blur transition-all duration-300 hover:border-foreground/50 hover:bg-background/80 hover:-translate-y-0.5"
+                className="group relative inline-flex items-center gap-2 px-8 py-3.5 text-base font-semibold rounded-full overflow-hidden text-foreground border border-foreground/20 bg-background/85 transition-all duration-300 hover:border-foreground/50 hover:bg-background/95 hover:-translate-y-0.5"
               >
                 <span className="relative flex items-center gap-2">
                   <IconTrophy className="w-4 h-4" />
@@ -604,7 +604,7 @@ export default function Home() {
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </picture>
-              <span className="absolute top-4 right-4 rounded-full border border-accent-purple/30 bg-accent-purple/20 px-3 py-1 text-xs font-semibold text-accent-purple backdrop-blur">
+              <span className="absolute top-4 right-4 rounded-full border border-accent-purple/30 bg-accent-purple/20 px-3 py-1 text-xs font-semibold text-accent-purple">
                 Hybrid
               </span>
             </div>
@@ -673,7 +673,7 @@ export default function Home() {
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         <span
-                          className={`absolute top-4 right-4 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur ${
+                          className={`absolute top-4 right-4 rounded-full px-2.5 py-1 text-xs font-semibold ${
                             event.tag === "Online"
                               ? "bg-accent-light-green/20 text-accent-light-green border border-accent-light-green/30"
                               : "bg-accent-green/20 text-accent-green border border-accent-green/30"
@@ -774,7 +774,7 @@ export default function Home() {
               >
                 <button
                   onClick={() => setShowAllGallery(true)}
-                  className="pointer-events-auto mb-8 flex items-center gap-2 rounded-full border border-foreground/20 px-6 py-2.5 text-sm font-semibold text-foreground bg-background/80 backdrop-blur transition-all duration-300 hover:border-foreground/40 hover:bg-background shadow-sm"
+                  className="pointer-events-auto mb-8 flex items-center gap-2 rounded-full border border-foreground/20 px-6 py-2.5 text-sm font-semibold text-foreground bg-background/95 transition-all duration-300 hover:border-foreground/40 hover:bg-background shadow-sm"
                 >
                   Show More
                   <IconArrowDown className="h-4 w-4" />
@@ -788,7 +788,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.6 }}
-                className="mx-auto mt-8 flex items-center gap-2 rounded-full border border-foreground/20 px-6 py-2.5 text-sm font-semibold text-foreground bg-background/50 backdrop-blur transition-all duration-300 hover:border-foreground/40 hover:bg-background shadow-sm"
+                className="mx-auto mt-8 flex items-center gap-2 rounded-full border border-foreground/20 px-6 py-2.5 text-sm font-semibold text-foreground bg-background/85 transition-all duration-300 hover:border-foreground/40 hover:bg-background shadow-sm"
               >
                 Show Less
                 <IconArrowUp className="h-4 w-4" />
@@ -825,7 +825,7 @@ export default function Home() {
             {testimonials.map((t, index) => (
               <div
                 key={index}
-                className="flex-none w-[85vw] sm:w-[350px] snap-center rounded-2xl border border-foreground/10 bg-background/60 backdrop-blur p-6 sm:p-8 flex flex-col shadow-sm"
+                className="flex-none w-[85vw] sm:w-[350px] snap-center rounded-2xl border border-foreground/10 bg-background/85 p-6 sm:p-8 flex flex-col shadow-sm"
               >
                 <IconQuote className="h-6 w-6 mb-4 text-accent-light-green opacity-80" />
                 <p className="flex-1 text-base leading-relaxed text-foreground/80 italic">
@@ -864,7 +864,7 @@ export default function Home() {
                 href={post.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-none w-[85vw] sm:w-[320px] snap-center group rounded-2xl border border-foreground/10 bg-background/60 backdrop-blur overflow-hidden hover:border-foreground/30 transition-all duration-300 flex flex-col shadow-sm hover:shadow-md"
+                className="flex-none w-[85vw] sm:w-[320px] snap-center group rounded-2xl border border-foreground/10 bg-background/85 overflow-hidden hover:border-foreground/30 transition-all duration-300 flex flex-col shadow-sm hover:shadow-md"
               >
                 <div className="overflow-hidden aspect-square relative border-b border-foreground/5">
                   <Image
@@ -934,7 +934,7 @@ export default function Home() {
             {communities.map((community, index) => (
               <div
                 key={index}
-                className="flex-none w-[140px] sm:w-[160px] snap-center rounded-xl bg-background/50 backdrop-blur flex flex-col items-center justify-center border border-foreground/10 p-4 shadow-sm transition-transform hover:-translate-y-0.5"
+                className="flex-none w-[140px] sm:w-[160px] snap-center rounded-xl bg-background/85 flex flex-col items-center justify-center border border-foreground/10 p-4 shadow-sm transition-transform hover:-translate-y-0.5"
               >
                 <div className="relative w-full h-12 mb-2">
                   <Image
@@ -1020,7 +1020,7 @@ export default function Home() {
       </Section>
 
       <m.footer
-          className="relative z-10 border-t border-foreground/10 bg-background/80 backdrop-blur-md py-10 sm:py-14 px-6"
+          className="relative z-10 border-t border-foreground/10 bg-background/95 py-10 sm:py-14 px-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1 }}

@@ -11,7 +11,7 @@ export default function FosshackArchivePage() {
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[680px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(var(--accent-light-green),0.15),transparent_65%)]" />
       <section className="mx-auto flex min-h-[calc(100svh-8rem)] max-w-6xl -translate-y-16 items-center">
         <div className="max-w-4xl">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background/50 px-4 py-2 text-sm text-foreground/65 backdrop-blur">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background/85 px-4 py-2 text-sm text-foreground/65">
             <span className="h-2 w-2 rounded-full bg-accent-light-green shadow-[0_0_12px_rgba(var(--accent-light-green),0.8)]" />
             FOSS Hack Archive
           </p>
@@ -34,7 +34,7 @@ export default function FosshackArchivePage() {
             <Link
               key={edition.year}
               href={`/fosshack/${edition.year}`}
-              className="group relative flex min-h-[470px] flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-background/60 shadow-[0_18px_60px_-35px_rgba(0,0,0,0.8)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-accent-light-green/50 hover:shadow-[0_24px_70px_-35px_rgba(var(--accent-light-green),0.35)]"
+              className="group relative flex min-h-[470px] flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-background/85 shadow-[0_18px_60px_-35px_rgba(0,0,0,0.8)] transition duration-300 hover:-translate-y-1 hover:border-accent-light-green/50 hover:shadow-[0_24px_70px_-35px_rgba(var(--accent-light-green),0.35)]"
             >
               <div className="relative h-56 overflow-hidden">
                 <Image
@@ -46,7 +46,7 @@ export default function FosshackArchivePage() {
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent" />
-                <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/35 px-3 py-1 text-xs font-medium text-white backdrop-blur">{edition.edition}</span>
+                <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-xs font-medium text-white">{edition.edition}</span>
                 <span className="absolute bottom-2 left-5 text-6xl font-bold tracking-tight text-white drop-shadow-lg">{edition.year}</span>
               </div>
               <div className="flex flex-1 flex-col p-6 pt-3">

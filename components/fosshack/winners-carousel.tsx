@@ -88,7 +88,7 @@ function TiltCard({
         transformPerspective: 900,
         boxShadow: "0 12px 40px -18px rgba(0, 0, 0, 0.6)",
       }}
-      className={`group relative rounded-2xl border border-foreground/10 bg-background/60 backdrop-blur will-change-transform ${className}`}
+      className={`group relative rounded-2xl border border-foreground/10 bg-background/85 will-change-transform ${className}`}
       {...motionProps}
     >
       {children}
@@ -184,7 +184,7 @@ export default function WinnersCarousel() {
             type="button"
             onClick={() => winnersApi?.scrollPrev()}
             aria-label="Previous winner"
-            className="absolute left-1 sm:left-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/70 text-foreground backdrop-blur-md transition-colors duration-300 hover:border-accent-light-green/60 hover:text-accent-light-green"
+            className="absolute left-1 sm:left-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/90 text-foreground transition-colors duration-300 hover:border-accent-light-green/60 hover:text-accent-light-green"
           >
             <IconArrowLeft className="h-5 w-5" />
           </button>
@@ -192,7 +192,7 @@ export default function WinnersCarousel() {
             type="button"
             onClick={() => winnersApi?.scrollNext()}
             aria-label="Next winner"
-            className="absolute right-1 sm:right-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/70 text-foreground backdrop-blur-md transition-colors duration-300 hover:border-accent-light-green/60 hover:text-accent-light-green"
+            className="absolute right-1 sm:right-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/90 text-foreground transition-colors duration-300 hover:border-accent-light-green/60 hover:text-accent-light-green"
           >
             <IconArrowRight className="h-5 w-5" />
           </button>

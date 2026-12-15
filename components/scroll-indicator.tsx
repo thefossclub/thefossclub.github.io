@@ -1,7 +1,6 @@
 "use client"
 
 import { m } from "framer-motion"
-import { useLenis } from "lenis/react"
 
 interface ScrollIndicatorProps {
   targetSection?: string
@@ -12,16 +11,10 @@ export default function ScrollIndicator({
   targetSection = "about",
   color = "#FFFFFF",
 }: ScrollIndicatorProps) {
-  const lenis = useLenis()
-
   const handleClick = () => {
     const el = document.getElementById(targetSection)
     if (!el) return
-    if (lenis) {
-      lenis.scrollTo(el)
-    } else {
-      el.scrollIntoView({ behavior: "smooth" })
-    }
+    el.scrollIntoView({ behavior: "smooth" })
   }
 
   return (

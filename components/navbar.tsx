@@ -43,7 +43,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
 
   const navbarBg = scrolled
     ? isDark
-      ? "bg-black/90 border-white/15"
+      ? "bg-black/95 border-white/15"
       : "bg-white border-gray-200 shadow-md"
     : isDark
       ? "bg-gray-950/40 border-transparent"
@@ -156,7 +156,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
           <>
             {/* Backdrop */}
             <m.div
-              className="fixed inset-0 bg-black/60 z-[100] backdrop-blur-sm md:hidden"
+              className="fixed inset-0 bg-black/60 z-[100] md:hidden"
               variants={overlay}
               initial="hidden"
               animate="visible"

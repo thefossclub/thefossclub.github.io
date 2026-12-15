@@ -348,7 +348,7 @@ export default function WhitepaperPage() {
           </p>
 
           {/* Provenance Metadata: Author attribution, publication chronology, and campus origin */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 p-4 sm:p-5 rounded-2xl bg-card/90 border border-border/80 text-xs sm:text-sm backdrop-blur-sm shadow-sm mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 p-4 sm:p-5 rounded-2xl bg-card/90 border border-border/80 text-xs sm:text-sm shadow-sm mb-6">
             <div className="flex items-center gap-2.5">
               <IconUser className="w-4 h-4 text-green-500 flex-shrink-0" />
               <div>

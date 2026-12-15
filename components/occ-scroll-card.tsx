@@ -176,7 +176,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
           type="button"
           aria-label="Scroll cards left"
           onClick={() => scrollCards("left")}
-          className="absolute -left-3 top-1/2 z-40 hidden sm:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md backdrop-blur-sm transition-ui hover:text-green-500 sm:-left-5"
+          className="absolute -left-3 top-1/2 z-40 hidden sm:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md transition-ui hover:text-green-500 sm:-left-5"
         >
           <IconChevronLeft className="h-4 w-4" />
         </button>
@@ -187,7 +187,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
           type="button"
           aria-label="Scroll cards right"
           onClick={() => scrollCards("right")}
-          className="absolute -right-3 top-1/2 z-40 hidden sm:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md backdrop-blur-sm transition-ui hover:text-green-500 sm:-right-5"
+          className="absolute -right-3 top-1/2 z-40 hidden sm:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md transition-ui hover:text-green-500 sm:-right-5"
         >
           <IconChevronRight className="h-4 w-4" />
         </button>
@@ -226,8 +226,8 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
               />
 
               {/* Click to enlarge overlay */}
-              <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 backdrop-blur-[2px] transition-ui duration-200 group-hover:opacity-100">
-                <span className="flex items-center gap-1 rounded-full border border-white/20 bg-black/75 px-2 py-0.5 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-medium text-white shadow-lg backdrop-blur-md">
+              <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0-[2px] transition-ui duration-200 group-hover:opacity-100">
+                <span className="flex items-center gap-1 rounded-full border border-white/20 bg-black/75 px-2 py-0.5 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-medium text-white shadow-lg">
                   <IconZoomIn className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-green-400" />
                   View Full Flyer
                 </span>

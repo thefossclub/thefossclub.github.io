@@ -40,7 +40,7 @@ export default function FosshackArchiveNavbar({ sections: sectionOverride }: { s
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-foreground/10 bg-background/80 px-2 py-2.5 shadow-lg shadow-black/5 backdrop-blur-xl sm:gap-3 sm:rounded-full sm:px-5">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-foreground/10 bg-background/95 px-2 py-2.5 shadow-lg shadow-black/5 sm:gap-3 sm:rounded-full sm:px-5">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <Link href="/" prefetch={false} aria-label="The FOSS Club home" className="flex h-7 w-7 shrink-0 items-center justify-center bg-white sm:h-8 sm:w-8">
             <img src="/LogoFOSS-small.webp" alt="" width={32} height={32} className="h-7 w-7 object-contain sm:h-8 sm:w-8" />
@@ -96,7 +96,7 @@ export default function FosshackArchiveNavbar({ sections: sectionOverride }: { s
         </div>
       </nav>
       {open && (
-        <div className="mx-auto mt-2 max-w-6xl rounded-2xl border border-foreground/10 bg-background/95 p-3 shadow-xl backdrop-blur-xl lg:hidden">
+        <div className="mx-auto mt-2 max-w-6xl rounded-2xl border border-foreground/10 bg-background/95 p-3 shadow-xl lg:hidden">
           <Link href="/" onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-sm font-medium text-foreground/75 hover:bg-foreground/8">The FOSS Club home</Link>
           <Link href="/fosshack" onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-sm font-medium text-foreground/75 hover:bg-foreground/8">FOSSHACK archive</Link>
           {onEditionPage && sections.map((section) => (

@@ -11,7 +11,6 @@ import { IconBrandDiscord, IconBrandGithub, IconBrandInstagram, IconBrandLinkedi
 export default function SiteFooter() {
   return (
     <footer className="py-8 md:py-12 border-t border-border px-2 sm:px-4 lg:px-8 bg-background relative overflow-hidden">
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-32 bg-green-500/5 blur-[100px] pointer-events-none"></div>
 
       <div className="container mx-auto relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-center md:items-start mb-10 md:mb-16 gap-8">
@@ -109,14 +108,7 @@ export default function SiteFooter() {
           </p>
 
           <button
-            onClick={() => {
-              if (window.lenis) {
-                // @ts-expect-error - lenis is added to window by SmoothScroll component
-                window.lenis.scrollTo(0, { duration: 1.5 });
-              } else {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }
-            }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 group bg-muted hover:bg-green-500/10 border border-transparent hover:border-green-500/30 p-2.5 rounded-xl text-foreground hover:text-green-500 transition-ui items-center justify-center"
             aria-label="Back to top"
           >

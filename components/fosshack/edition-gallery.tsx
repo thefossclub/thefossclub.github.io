@@ -69,7 +69,7 @@ function MorePhotos({
       <button
         type="button"
         onClick={onClick}
-        className="pointer-events-auto mb-8 flex items-center gap-2 rounded-full border border-white/30 bg-black/40 px-6 py-3 font-semibold text-white backdrop-blur transition hover:border-accent-light-green hover:text-accent-light-green"
+        className="pointer-events-auto mb-8 flex items-center gap-2 rounded-full border border-white/30 bg-black/60 px-6 py-3 font-semibold text-white transition hover:border-accent-light-green hover:text-accent-light-green"
       >
         See more photos <IconArrowDown className="h-4 w-4" />
       </button>
@@ -109,7 +109,7 @@ export default function EditionGallery({
             {description}
           </p>
         </div>
-        <span className="shrink-0 rounded-full border border-foreground/10 bg-background/60 px-4 py-2 text-sm text-foreground/55">
+        <span className="shrink-0 rounded-full border border-foreground/10 bg-background/85 px-4 py-2 text-sm text-foreground/55">
           {photos.length} photos
         </span>
       </div>
@@ -134,7 +134,7 @@ export default function EditionGallery({
             <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white sm:gap-3 sm:p-5">
               <span className="text-xs font-semibold leading-snug sm:text-base">{photo.caption}</span>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white backdrop-blur transition group-hover:border-accent-light-green group-hover:bg-accent-light-green group-hover:text-black sm:h-9 sm:w-9">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 bg-black/50 text-white transition group-hover:border-accent-light-green group-hover:bg-accent-light-green group-hover:text-black sm:h-9 sm:w-9">
                 <IconArrowRight className="h-4 w-4" />
               </span>
             </span>
@@ -167,7 +167,7 @@ export default function EditionGallery({
         open={activePhoto !== null}
         onOpenChange={(open) => !open && setActivePhoto(null)}
       >
-        <DialogContent className="max-w-6xl overflow-hidden border-foreground/10 bg-background/95 p-0 backdrop-blur-xl">
+        <DialogContent className="max-w-6xl overflow-hidden border-foreground/10 bg-background/95 p-0">
           <DialogTitle className="sr-only">{selectedPhoto?.caption ?? title}</DialogTitle>
           {selectedPhoto && activePhoto !== null && (
             <div className="relative">
@@ -188,7 +188,7 @@ export default function EditionGallery({
                       type="button"
                       onClick={() => movePhoto(-1)}
                       aria-label="Previous photo"
-                      className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-accent-light-green/50 bg-black/55 text-white backdrop-blur transition hover:bg-accent-light-green hover:text-black sm:left-5"
+                      className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-accent-light-green/50 bg-black/55 text-white transition hover:bg-accent-light-green hover:text-black sm:left-5"
                     >
                       <IconArrowLeft className="h-5 w-5" />
                     </button>
@@ -196,7 +196,7 @@ export default function EditionGallery({
                       type="button"
                       onClick={() => movePhoto(1)}
                       aria-label="Next photo"
-                      className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-accent-light-green/50 bg-black/55 text-white backdrop-blur transition hover:bg-accent-light-green hover:text-black sm:right-5"
+                      className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-accent-light-green/50 bg-black/55 text-white transition hover:bg-accent-light-green hover:text-black sm:right-5"
                     >
                       <IconArrowRight className="h-5 w-5" />
                     </button>

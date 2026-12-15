@@ -707,7 +707,7 @@ export default function Home() {
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-10 md:mb-12 text-center text-gradient-green">
             Get in Touch
           </h2>
-          <Reveal className="mx-auto max-w-4xl p-6 sm:p-8 md:p-10 rounded-3xl border border-border bg-card/70 backdrop-blur-md shadow-xl">
+          <Reveal className="mx-auto max-w-4xl p-6 sm:p-8 md:p-10 rounded-3xl border border-border bg-card/95 shadow-xl">
             <p className="text-base sm:text-lg md:text-xl leading-relaxed text-center text-foreground">
               Have questions, ideas, or just want to collaborate?
               <br className="hidden sm:block" />

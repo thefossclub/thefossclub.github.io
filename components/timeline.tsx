@@ -44,7 +44,7 @@ export default function Timeline({ events }: TimelineProps) {
             />
             {/* Glow behind the line */}
             <div
-              className="absolute inset-0 bg-gradient-to-r from-green-500/0 via-green-500/50 to-green-400/80 blur-sm origin-left transition-transform duration-700 ease-smooth"
+              className="absolute inset-0 bg-gradient-to-r from-green-500/0 via-green-500/50 to-green-400/80 origin-left transition-transform duration-700 ease-smooth"
               style={{ transform: visible ? "scaleX(1)" : "scaleX(0)" }}
             />
           </div>
@@ -102,7 +102,7 @@ export default function Timeline({ events }: TimelineProps) {
             style={{ transform: visible ? "scaleY(1)" : "scaleY(0)" }}
           >
             <div className="w-full h-full bg-gradient-to-b from-green-500/20 via-green-500 to-green-400" />
-            <div className="absolute inset-0 bg-gradient-to-b from-green-500/0 via-green-500/50 to-green-400/80 blur-sm" />
+            <div className="absolute inset-0 bg-gradient-to-b from-green-500/0 via-green-500/50 to-green-400/80" />
           </div>
 
           {events.map((event, i) => {

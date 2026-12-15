@@ -3,7 +3,6 @@ import "./globals.css"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
-import SmoothScroll from "@/components/smooth-scroll"
 import { MotionProvider } from "@/components/motion"
 import InteractiveBackground from "@/components/ui/interactivebackground";
 
@@ -45,9 +44,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <MotionProvider>
-            <SmoothScroll>
-              {children}
-            </SmoothScroll>
+            {children}
           </MotionProvider>
         </ThemeProvider>
       </body>
