@@ -147,6 +147,11 @@
     scroll-behavior: smooth;
   }
 
+  /* Leave room for the fixed navbar when jumping to a #section */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

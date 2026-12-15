@@ -264,68 +264,6 @@ export const coreTeam = [
   },
 ];
 
-export const tools = [
-  {
-    name: "Git",
-    description: "Distributed version control system",
-    icon: "git-branch",
-  },
-  {
-    name: "Linux",
-    description: "Open-source operating system and ecosystem",
-    icon: "terminal",
-  },
-  {
-    name: "Neovim",
-    description: "Modern, extensible text editor built for power users",
-    icon: "terminal",
-  },
-  {
-    name: "Podman",
-    description: "Rootless container engine for FOSS-friendly workflows",
-    icon: "box",
-  },
-  {
-    name: "Kubernetes",
-    description: "Container orchestration for production workloads",
-    icon: "layers",
-  },
-  {
-    name: "PostgreSQL",
-    description: "Advanced open-source relational database",
-    icon: "database",
-  },
-  {
-    name: "Redis",
-    description: "In-memory datastore and message broker",
-    icon: "database",
-  },
-  {
-    name: "Nginx",
-    description: "High-performance web server and reverse proxy",
-    icon: "server",
-  },
-  {
-    name: "Terraform",
-    description: "Infrastructure as Code for repeatable deployments",
-    icon: "layers",
-  },
-  {
-    name: "Ansible",
-    description: "Agentless automation and configuration management",
-    icon: "server",
-  },
-  {
-    name: "Prometheus",
-    description: "Monitoring and alerting toolkit for systems",
-    icon: "server",
-  },
-  {
-    name: "Grafana",
-    description: "Dashboards and observability visualizations",
-    icon: "server",
-  },
-];
 
 export const timelineEvents = [
   { year: "2022", title: "Idea Initiated" },

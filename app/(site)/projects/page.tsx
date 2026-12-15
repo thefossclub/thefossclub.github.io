@@ -2,13 +2,13 @@ import type { Metadata } from "next"
 import PageHeading from "@/components/sections/page-heading"
 import Section from "@/components/sections/section"
 import ProjectCard from "@/components/project-card"
-import ScrollingTools from "@/components/scrolling-tools"
+import ResourcesPreview from "@/components/sections/resources-preview"
 import { Reveal } from "@/components/motion"
-import { projects, tools } from "@/lib/data"
+import { projects } from "@/lib/data"
 
 export const metadata: Metadata = {
   title: "Projects | The FOSS Club",
-  description: "Open source projects built by members of The FOSS Club, and the tools we love.",
+  description: "Open source projects built by members of The FOSS Club, and resources to learn from.",
 }
 
 export default function ProjectsPage() {
@@ -28,8 +28,8 @@ export default function ProjectsPage() {
           ))}
         </Reveal>
       </Section>
-      <Section id="tools" title="Open Source Tools We Love">
-        <ScrollingTools tools={tools} />
+      <Section id="resources" title="Learning Resources">
+        <ResourcesPreview />
       </Section>
     </main>
   )
