@@ -3,10 +3,10 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { m, AnimatePresence } from "framer-motion"
-import { Menu, X, Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useScrolled } from "@/hooks/use-scrolled"
 import { DURATION, fadeRise, menuPanel, overlay } from "@/lib/motion"
+import { IconMenu2, IconMoon, IconSun, IconX } from "@/components/icons"
 
 interface NavbarProps {
   activeSection: string
@@ -124,9 +124,9 @@ export default function Navbar({ activeSection }: NavbarProps) {
               >
                 {mounted ? (
                   isDark ? (
-                    <Sun className="h-5 w-5" />
+                    <IconSun className="h-5 w-5" />
                   ) : (
-                    <Moon className="h-5 w-5" />
+                    <IconMoon className="h-5 w-5" />
                   )
                 ) : (
                   <div className="h-5 w-5" />
@@ -143,7 +143,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
                 aria-label="Toggle menu"
                 aria-expanded={isOpen}
               >
-                {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                {isOpen ? <IconX className="h-6 w-6" /> : <IconMenu2 className="h-6 w-6" />}
               </button>
             </div>
           </nav>
@@ -188,7 +188,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
                   }`}
                   aria-label="Close menu"
                 >
-                  <X className="h-5 w-5" />
+                  <IconX className="h-5 w-5" />
                 </button>
 
                 <ul className="flex flex-col items-center space-y-5 mt-4 w-full">

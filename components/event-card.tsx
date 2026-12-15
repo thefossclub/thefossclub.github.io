@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Calendar } from "lucide-react"
+import { IconCalendar } from "@/components/icons"
 
 interface EventCardProps {
   title: string
@@ -30,7 +30,7 @@ export default function EventCard({ title, date, description, image, link }: Eve
       </div>
       <div className="p-6 flex-grow flex flex-col">
         <div className="flex items-center text-emerald-600 dark:text-emerald-500 mb-2">
-          <Calendar className="h-4 w-4 mr-2" />
+          <IconCalendar className="h-4 w-4 mr-2" />
           <span className="text-sm font-medium">{date}</span>
         </div>
         <h3 className="text-2xl font-bold mb-3 text-foreground drop-shadow-sm">

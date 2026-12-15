@@ -1,7 +1,7 @@
-import { Download, Palette, Type, Layers } from "lucide-react"
 import OrgContentSection from "@/components/organisation/org-content-section"
 import OrgCard from "@/components/organisation/org-card"
 import OrgListItem from "@/components/organisation/org-list-item"
+import { IconDownload, IconPalette, IconStack2, IconTypography } from "@/components/icons"
 
 export const metadata = {
   title: "Branding | The FOSS Club",
@@ -122,7 +122,7 @@ export default function BrandingPage() {
       >
         <OrgCard>
           <div className="flex items-center gap-2 mb-3">
-            <Palette className="w-4 h-4 text-green-500" />
+            <IconPalette className="w-4 h-4 text-green-500" />
             <h3 className="text-base sm:text-lg font-bold text-foreground">
               Primary Colors
             </h3>
@@ -151,7 +151,7 @@ export default function BrandingPage() {
           </div>
 
           <div className="flex items-center gap-2 mb-3">
-            <Layers className="w-4 h-4 text-muted-foreground" />
+            <IconStack2 className="w-4 h-4 text-muted-foreground" />
             <h3 className="text-base sm:text-lg font-bold text-foreground">
               Neutral Shades
             </h3>
@@ -189,7 +189,7 @@ export default function BrandingPage() {
       >
         <OrgCard>
           <div className="flex items-center gap-2 mb-4">
-            <Type className="w-4 h-4 text-green-500" />
+            <IconTypography className="w-4 h-4 text-green-500" />
             <h3 className="text-base sm:text-lg font-bold text-foreground">
               Main Font: Inter
             </h3>
@@ -263,7 +263,7 @@ export default function BrandingPage() {
                 download={asset.filename}
                 className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border bg-background hover:bg-card hover:border-green-500/40 text-foreground transition-ui"
               >
-                <Download className="w-4 h-4 text-green-500" />
+                <IconDownload className="w-4 h-4 text-green-500" />
                 <span>Download File</span>
               </a>
             </OrgCard>

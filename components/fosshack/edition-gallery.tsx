@@ -2,12 +2,12 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Camera, ExternalLink } from "lucide-react"
 import {
   Dialog,
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { IconArrowDown, IconArrowLeft, IconArrowRight, IconArrowUp, IconCamera, IconExternalLink } from "@/components/icons"
 
 interface EditionGalleryProps {
   year: number
@@ -71,7 +71,7 @@ function MorePhotos({
         onClick={onClick}
         className="pointer-events-auto mb-8 flex items-center gap-2 rounded-full border border-white/30 bg-black/40 px-6 py-3 font-semibold text-white backdrop-blur transition hover:border-accent-light-green hover:text-accent-light-green"
       >
-        See more photos <ArrowDown className="h-4 w-4" />
+        See more photos <IconArrowDown className="h-4 w-4" />
       </button>
     </div>
   )
@@ -102,7 +102,7 @@ export default function EditionGallery({
       <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
           <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent-light-green">
-            <Camera className="h-4 w-4" /> FOSSHACK {year} photos
+            <IconCamera className="h-4 w-4" /> FOSSHACK {year} photos
           </p>
           <h2 className="text-3xl font-bold sm:text-5xl">Photo gallery</h2>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground/60 sm:text-lg">
@@ -135,7 +135,7 @@ export default function EditionGallery({
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white sm:gap-3 sm:p-5">
               <span className="text-xs font-semibold leading-snug sm:text-base">{photo.caption}</span>
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white backdrop-blur transition group-hover:border-accent-light-green group-hover:bg-accent-light-green group-hover:text-black sm:h-9 sm:w-9">
-                <ArrowRight className="h-4 w-4" />
+                <IconArrowRight className="h-4 w-4" />
               </span>
             </span>
           </button>
@@ -159,7 +159,7 @@ export default function EditionGallery({
           onClick={() => setPage(1)}
           className="mx-auto mt-8 flex items-center gap-2 rounded-full border border-foreground/20 px-6 py-3 text-sm font-semibold text-foreground/70 transition hover:border-accent-light-green hover:text-accent-light-green"
         >
-          Show Less <ArrowUp className="h-4 w-4" />
+          Show Less <IconArrowUp className="h-4 w-4" />
         </button>
       )}
 
@@ -190,7 +190,7 @@ export default function EditionGallery({
                       aria-label="Previous photo"
                       className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-accent-light-green/50 bg-black/55 text-white backdrop-blur transition hover:bg-accent-light-green hover:text-black sm:left-5"
                     >
-                      <ArrowLeft className="h-5 w-5" />
+                      <IconArrowLeft className="h-5 w-5" />
                     </button>
                     <button
                       type="button"
@@ -198,7 +198,7 @@ export default function EditionGallery({
                       aria-label="Next photo"
                       className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-accent-light-green/50 bg-black/55 text-white backdrop-blur transition hover:bg-accent-light-green hover:text-black sm:right-5"
                     >
-                      <ArrowRight className="h-5 w-5" />
+                      <IconArrowRight className="h-5 w-5" />
                     </button>
                   </>
                 )}
@@ -215,7 +215,7 @@ export default function EditionGallery({
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 text-sm font-medium text-accent-light-green hover:underline"
                   >
-                    Photo source <ExternalLink className="h-4 w-4" />
+                    Photo source <IconExternalLink className="h-4 w-4" />
                   </a>
                 )}
               </div>

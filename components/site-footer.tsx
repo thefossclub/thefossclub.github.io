@@ -1,9 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ChevronUp } from "lucide-react"
-import { FaDiscord, FaMastodon, FaGithub, FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa"
-import { PiMatrixLogoFill } from "react-icons/pi"
+import { IconBrandDiscord, IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconBrandMastodon, IconBrandMatrix, IconBrandX, IconChevronUp } from "@/components/icons"
 
 /**
  * Shared site-wide footer used on the homepage and all organisation subpages.
@@ -37,31 +35,31 @@ export default function SiteFooter() {
             </p>
             <div className="flex flex-wrap justify-center md:justify-start gap-2">
               <a href="https://github.com/thefossclub" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <FaGithub className="h-4 w-4" />
+                <IconBrandGithub className="h-4 w-4" />
                 <span className="sr-only">GitHub</span>
               </a>
               <a href="https://discord.gg/BgHwhRZg3r" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <FaDiscord className="h-4 w-4" />
+                <IconBrandDiscord className="h-4 w-4" />
                 <span className="sr-only">Discord</span>
               </a>
               <a href="https://twitter.com/thefossclub" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <FaTwitter className="h-4 w-4" />
+                <IconBrandX className="h-4 w-4" />
                 <span className="sr-only">Twitter</span>
               </a>
               <a href="https://linkedin.com/company/thefossclub" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <FaLinkedin className="h-4 w-4" />
+                <IconBrandLinkedin className="h-4 w-4" />
                 <span className="sr-only">LinkedIn</span>
               </a>
               <a href="https://instagram.com/thefossclub" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <FaInstagram className="h-4 w-4" />
+                <IconBrandInstagram className="h-4 w-4" />
                 <span className="sr-only">Instagram</span>
               </a>
               <a href="https://matrix.to/#/#thefossclub:matrix.org" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <PiMatrixLogoFill className="h-4 w-4" />
+                <IconBrandMatrix className="h-4 w-4" />
                 <span className="sr-only">Matrix</span>
               </a>
               <a href="https://mas.to/@thefossclub" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <FaMastodon className="h-4 w-4" />
+                <IconBrandMastodon className="h-4 w-4" />
                 <span className="sr-only">Mastodon</span>
               </a>
             </div>
@@ -122,7 +120,7 @@ export default function SiteFooter() {
             className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 group bg-muted hover:bg-green-500/10 border border-transparent hover:border-green-500/30 p-2.5 rounded-xl text-foreground hover:text-green-500 transition-ui items-center justify-center"
             aria-label="Back to top"
           >
-            <ChevronUp className="h-4 w-4 transition-ui group-hover:-translate-y-0.5" />
+            <IconChevronUp className="h-4 w-4 transition-ui group-hover:-translate-y-0.5" />
           </button>
         </div>
       </div>

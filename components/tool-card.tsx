@@ -1,5 +1,5 @@
 "use client"
-import { Code, Database, GitBranch, Terminal, Box, Layers, Server, Code2 } from "lucide-react"
+import { IconBox, IconBraces, IconCode, IconDatabase, IconGitBranch, IconServer, IconStack2, IconTerminal2 } from "@/components/icons"
 
 interface ToolCardProps {
   name: string
@@ -11,23 +11,23 @@ export default function ToolCard({ name, description, icon }: ToolCardProps) {
   const getIcon = () => {
     switch (icon) {
       case "git-branch":
-        return <GitBranch className="h-8 w-8 text-white" />
+        return <IconGitBranch className="h-8 w-8 text-white" />
       case "terminal":
-        return <Terminal className="h-8 w-8 text-white" />
+        return <IconTerminal2 className="h-8 w-8 text-white" />
       case "code":
-        return <Code className="h-8 w-8 text-white" />
+        return <IconCode className="h-8 w-8 text-white" />
       case "database":
-        return <Database className="h-8 w-8 text-white" />
+        return <IconDatabase className="h-8 w-8 text-white" />
       case "box":
-        return <Box className="h-8 w-8 text-white" />
+        return <IconBox className="h-8 w-8 text-white" />
       case "layers":
-        return <Layers className="h-8 w-8 text-white" />
+        return <IconStack2 className="h-8 w-8 text-white" />
       case "server":
-        return <Server className="h-8 w-8 text-white" />
+        return <IconServer className="h-8 w-8 text-white" />
       case "code-2":
-        return <Code2 className="h-8 w-8 text-white" />
+        return <IconBraces className="h-8 w-8 text-white" />
       default:
-        return <Code className="h-8 w-8 text-white" />
+        return <IconCode className="h-8 w-8 text-white" />
     }
   }
 

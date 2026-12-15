@@ -2,9 +2,9 @@
 
 import { useState } from "react"
 import { m } from "framer-motion"
-import { User, Settings, BarChart2, LogOut } from "lucide-react"
 import Link from "next/link"
 import { fadeRise } from "@/lib/motion"
+import { IconChartBar, IconLogout, IconSettings, IconUser } from "@/components/icons"
 
 const mockUser = {
   name: "John Doe",
@@ -53,12 +53,12 @@ export default function Dashboard() {
           <span className="text-2xl font-bold tracking-tight">FOSS Club</span>
         </div>
         <nav className="flex flex-col space-y-4">
-          <Link href="#" className="flex items-center gap-2 font-medium transition-ui hover:text-green-200"><User className="w-5 h-5" /> Account</Link>
-          <Link href="#" className="flex items-center gap-2 font-medium transition-ui hover:text-green-200"><Settings className="w-5 h-5" /> Settings</Link>
-          <Link href="#" className="flex items-center gap-2 font-medium transition-ui hover:text-green-200"><BarChart2 className="w-5 h-5" /> Activity</Link>
+          <Link href="#" className="flex items-center gap-2 font-medium transition-ui hover:text-green-200"><IconUser className="w-5 h-5" /> Account</Link>
+          <Link href="#" className="flex items-center gap-2 font-medium transition-ui hover:text-green-200"><IconSettings className="w-5 h-5" /> Settings</Link>
+          <Link href="#" className="flex items-center gap-2 font-medium transition-ui hover:text-green-200"><IconChartBar className="w-5 h-5" /> Activity</Link>
         </nav>
         <div className="mt-auto">
-          <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-green text-white font-semibold shadow transition-ui hover:opacity-90"><LogOut className="w-4 h-4" /> Logout</button>
+          <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-green text-white font-semibold shadow transition-ui hover:opacity-90"><IconLogout className="w-4 h-4" /> Logout</button>
         </div>
       </aside>
 

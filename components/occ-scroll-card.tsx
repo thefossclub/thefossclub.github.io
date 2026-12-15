@@ -1,8 +1,6 @@
 "use client"
 
-import { CalendarDays, Mic2, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
-import { FaAngleLeft, FaAngleRight } from "react-icons/fa"
 import {
   Dialog,
   DialogContent,
@@ -10,6 +8,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog"
+import { IconCalendarEvent, IconChevronLeft, IconChevronRight, IconMicrophone, IconZoomIn } from "@/components/icons"
 
 export type OCCCardItem = {
   id: string
@@ -179,7 +178,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
           onClick={() => scrollCards("left")}
           className="absolute -left-3 top-1/2 z-40 hidden sm:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md backdrop-blur-sm transition-ui hover:text-green-500 sm:-left-5"
         >
-          <FaAngleLeft className="h-4 w-4" />
+          <IconChevronLeft className="h-4 w-4" />
         </button>
       )}
 
@@ -190,7 +189,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
           onClick={() => scrollCards("right")}
           className="absolute -right-3 top-1/2 z-40 hidden sm:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md backdrop-blur-sm transition-ui hover:text-green-500 sm:-right-5"
         >
-          <FaAngleRight className="h-4 w-4" />
+          <IconChevronRight className="h-4 w-4" />
         </button>
       )}
 
@@ -229,7 +228,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
               {/* Click to enlarge overlay */}
               <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 backdrop-blur-[2px] transition-ui duration-200 group-hover:opacity-100">
                 <span className="flex items-center gap-1 rounded-full border border-white/20 bg-black/75 px-2 py-0.5 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-medium text-white shadow-lg backdrop-blur-md">
-                  <ZoomIn className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-green-400" />
+                  <IconZoomIn className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-green-400" />
                   View Full Flyer
                 </span>
               </div>
@@ -243,12 +242,12 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
                 </h3>
 
                 <div className="flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs md:text-sm text-muted-foreground">
-                  <CalendarDays className="h-3 w-3 shrink-0 text-green-500 sm:h-4 sm:w-4" />
+                  <IconCalendarEvent className="h-3 w-3 shrink-0 text-green-500 sm:h-4 sm:w-4" />
                   <span>{card.date}</span>
                 </div>
 
                 <div className="flex items-start gap-1 sm:gap-1.5 text-[11px] sm:text-xs md:text-sm text-muted-foreground line-clamp-2">
-                  <Mic2 className="mt-0.5 h-3 w-3 shrink-0 text-green-500 sm:h-4 sm:w-4" />
+                  <IconMicrophone className="mt-0.5 h-3 w-3 shrink-0 text-green-500 sm:h-4 sm:w-4" />
                   <span>{card.speakers}</span>
                 </div>
               </div>
@@ -285,7 +284,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
                   {selectedCard.title}
                 </DialogTitle>
                 <DialogDescription className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
-                  <CalendarDays className="h-3.5 w-3.5 text-green-500 shrink-0" />
+                  <IconCalendarEvent className="h-3.5 w-3.5 text-green-500 shrink-0" />
                   <span>{selectedCard.date}</span>
                 </DialogDescription>
               </DialogHeader>
@@ -301,7 +300,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
 
               {/* Speakers list in modal */}
               <div className="flex items-start gap-1.5 text-xs sm:text-sm text-muted-foreground pt-1">
-                <Mic2 className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-green-500" />
+                <IconMicrophone className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-green-500" />
                 <span>{selectedCard.speakers}</span>
               </div>
 
@@ -313,7 +312,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
                   disabled={!hasPrev}
                   className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs sm:text-sm font-medium text-muted-foreground transition-ui hover:text-foreground disabled:opacity-40 disabled:pointer-events-none"
                 >
-                  <ChevronLeft className="h-4 w-4" />
+                  <IconChevronLeft className="h-4 w-4" />
                   <span>Previous</span>
                 </button>
                 <span className="text-xs text-muted-foreground">
@@ -326,7 +325,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
                   className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs sm:text-sm font-medium text-muted-foreground transition-ui hover:text-foreground disabled:opacity-40 disabled:pointer-events-none"
                 >
                   <span>Next</span>
-                  <ChevronRight className="h-4 w-4" />
+                  <IconChevronRight className="h-4 w-4" />
                 </button>
               </div>
             </div>

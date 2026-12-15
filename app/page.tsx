@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react"
 import { m } from "framer-motion"
 import Link from "next/link"
-import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react"
 import Navbar from "@/components/navbar"
 import ProjectCard from "@/components/project-card"
 import EventCard from "@/components/event-card"
@@ -20,6 +19,7 @@ import SiteFooter from "@/components/site-footer"
 import { Reveal } from "@/components/motion"
 import { fadeRise, stagger } from "@/lib/motion"
 import {projects, events, Mentors, coreTeam, tools, timelineEvents} from "@/lib/data"
+import { IconArrowRight, IconCalendar, IconChevronDown, IconChevronUp, IconMapPin } from "@/components/icons"
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("home")
@@ -119,7 +119,7 @@ export default function Home() {
                 target="_blank"
                 className="inline-flex items-center px-5 py-2.5 md:px-6 md:py-3 bg-gradient-green text-white rounded-full font-medium text-base md:text-lg shadow-lg shadow-green-500/20 transition-ui hover:opacity-90 active:scale-[0.98]"
               >
-                Join Now <ArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />
+                Join Now <IconArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />
               </Link>
             </m.div>
           </m.div>
@@ -312,11 +312,11 @@ export default function Home() {
                 </h3>
                 <div className="mb-4 flex flex-wrap gap-4 text-gray-600 dark:text-gray-400 text-sm sm:text-base">
                   <span className="inline-flex items-center gap-1">
-                    <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <IconCalendar className="w-4 h-4 text-green-500" />
                     Oct 8, 2025
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M17 20h5V4a2 2 0 00-2-2H4a2 2 0 00-2 2v16h5"/></svg>
+                    <IconMapPin className="w-4 h-4 text-green-500" />
                     Offline
                   </span>
                 </div>
@@ -400,12 +400,12 @@ export default function Home() {
                 {MentorsExpanded ? (
                   <>
                     <span>Collapse</span>
-                    <ChevronUp className="h-4 w-4" />
+                    <IconChevronUp className="h-4 w-4" />
                   </>
                 ) : (
                   <>
                     <span>Expand</span>
-                    <ChevronDown className="h-4 w-4" />
+                    <IconChevronDown className="h-4 w-4" />
                   </>
                 )}
               </button>
@@ -456,12 +456,12 @@ export default function Home() {
                 {coreTeamExpanded ? (
                   <>
                     <span>Collapse</span>
-                    <ChevronUp className="h-4 w-4" />
+                    <IconChevronUp className="h-4 w-4" />
                   </>
                 ) : (
                   <>
                     <span>Expand</span>
-                    <ChevronDown className="h-4 w-4" />
+                    <IconChevronDown className="h-4 w-4" />
                   </>
                 )}
               </button>
@@ -518,12 +518,12 @@ export default function Home() {
                 {membersExpanded ? (
                   <>
                     <span>Collapse</span>
-                    <ChevronUp className="h-4 w-4" />
+                    <IconChevronUp className="h-4 w-4" />
                   </>
                 ) : (
                   <>
                     <span>Expand</span>
-                    <ChevronDown className="h-4 w-4" />
+                    <IconChevronDown className="h-4 w-4" />
                   </>
                 )}
               </button>
@@ -562,7 +562,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="flex items-center p-3 md:p-4 rounded-2xl text-base sm:text-lg text-foreground font-medium transition-ui hover:text-primary"
                 >
-                  <ArrowRight className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                  <IconArrowRight className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
                   Web Development Fundamentals (Frontend & Backend)
                 </Link>
               </li>
@@ -573,7 +573,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="flex items-center p-3 md:p-4 rounded-2xl text-base sm:text-lg text-foreground font-medium transition-ui hover:text-primary"
                 >
-                  <ArrowRight className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                  <IconArrowRight className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
                   Introduction to Game Development Concepts
                 </Link>
               </li>
@@ -584,7 +584,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="flex items-center p-3 md:p-4 rounded-2xl text-base sm:text-lg text-foreground font-medium transition-ui hover:text-primary"
                 >
-                  <ArrowRight className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                  <IconArrowRight className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
                   Mobile Application Development Resources
                 </Link>
               </li>
@@ -595,7 +595,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="flex items-center p-3 md:p-4 rounded-2xl text-base sm:text-lg text-foreground font-medium transition-ui hover:text-primary"
                 >
-                  <ArrowRight className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                  <IconArrowRight className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
                   Linux, Command Line Interface, and Git Essentials
                 </Link>
               </li>
@@ -606,7 +606,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="flex items-center p-3 md:p-4 rounded-2xl text-base sm:text-lg text-foreground font-medium transition-ui hover:text-primary"
                 >
-                  <ArrowRight className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                  <IconArrowRight className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
                   Cybersecurity and Ethical Hacking Principles
                 </Link>
               </li>
@@ -628,7 +628,7 @@ export default function Home() {
                 <summary className="flex items-center justify-between p-4 md:p-6 cursor-pointer">
                   <h3 className="text-lg sm:text-xl font-semibold text-foreground">What is FOSS?</h3>
                   <span className="transition-transform duration-200 ease-smooth group-open:rotate-180">
-                    <ArrowRight className="h-5 w-5 rotate-90 text-green-500" />
+                    <IconArrowRight className="h-5 w-5 rotate-90 text-green-500" />
                   </span>
                 </summary>
                 <div className="p-4 md:p-6 pt-0 border-t border-border text-sm sm:text-base">
@@ -647,7 +647,7 @@ export default function Home() {
                     How can I join the FOSS Club?
                   </h3>
                   <span className="transition-transform duration-200 ease-smooth group-open:rotate-180">
-                    <ArrowRight className="h-5 w-5 rotate-90 text-green-500" />
+                    <IconArrowRight className="h-5 w-5 rotate-90 text-green-500" />
                   </span>
                 </summary>
                 <div className="p-4 md:p-6 pt-0 border-t border-border text-sm sm:text-base">
@@ -666,7 +666,7 @@ export default function Home() {
                     Do I need programming experience to join?
                   </h3>
                   <span className="transition-transform duration-200 ease-smooth group-open:rotate-180">
-                    <ArrowRight className="h-5 w-5 rotate-90 text-green-500" />
+                    <IconArrowRight className="h-5 w-5 rotate-90 text-green-500" />
                   </span>
                 </summary>
                 <div className="p-4 md:p-6 pt-0 border-t border-border text-sm sm:text-base">
@@ -686,7 +686,7 @@ export default function Home() {
                     How often does the club meet?
                   </h3>
                   <span className="transition-transform duration-200 ease-smooth group-open:rotate-180">
-                    <ArrowRight className="h-5 w-5 rotate-90 text-green-500" />
+                    <IconArrowRight className="h-5 w-5 rotate-90 text-green-500" />
                   </span>
                 </summary>
                 <div className="p-4 md:p-6 pt-0 border-t border-border text-sm sm:text-base">

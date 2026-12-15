@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { m, useMotionValue, useSpring, type MotionProps } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel";
+import { IconArrowLeft, IconArrowRight } from "@/components/icons"
 
 const winners = [
   {
@@ -186,7 +186,7 @@ export default function WinnersCarousel() {
             aria-label="Previous winner"
             className="absolute left-1 sm:left-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/70 text-foreground backdrop-blur-md transition-colors duration-300 hover:border-accent-light-green/60 hover:text-accent-light-green"
           >
-            <ArrowLeft className="h-5 w-5" />
+            <IconArrowLeft className="h-5 w-5" />
           </button>
           <button
             type="button"
@@ -194,7 +194,7 @@ export default function WinnersCarousel() {
             aria-label="Next winner"
             className="absolute right-1 sm:right-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/70 text-foreground backdrop-blur-md transition-colors duration-300 hover:border-accent-light-green/60 hover:text-accent-light-green"
           >
-            <ArrowRight className="h-5 w-5" />
+            <IconArrowRight className="h-5 w-5" />
           </button>
         </div>
 
@@ -227,7 +227,7 @@ export default function WinnersCarousel() {
           className="inline-flex items-center gap-2 rounded-full border border-foreground/30 px-6 py-3 text-base font-semibold text-foreground transition-colors duration-300 hover:border-foreground/60"
         >
           View Full Results
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
       </m.div>
     </>

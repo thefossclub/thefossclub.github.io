@@ -1,7 +1,7 @@
 "use client"
 
-import { FaGithub } from "react-icons/fa"
 import Link from "next/link"
+import { IconBrandGithub } from "@/components/icons"
 
 interface ProjectCardProps {
   title: string
@@ -28,7 +28,7 @@ export default function ProjectCard({ title, description, link, index }: Project
           rel="noopener noreferrer"
           className="group/link inline-flex items-center self-start text-sm font-medium text-gradient-green-dark transition-ui hover:opacity-80"
         >
-          <FaGithub className="mr-2 h-4 w-4" />
+          <IconBrandGithub className="mr-2 h-4 w-4" />
           View on GitHub
           <span className="ml-1 transition-ui group-hover/link:translate-x-1">→</span>
         </Link>

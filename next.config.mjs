@@ -10,7 +10,7 @@ const nextConfig = {
     webpackBuildWorker: true,
     parallelServerBuildTraces: true,
     parallelServerCompiles: true,
-    optimizePackageImports: ['lucide-react', 'react-icons'],
+    optimizePackageImports: ['@tabler/icons-react'],
   },
   ...(isDev ? {} : { output: 'export' }),
 }

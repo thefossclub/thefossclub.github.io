@@ -3,9 +3,9 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useScrolled } from "@/hooks/use-scrolled"
+import { IconMoon, IconSun } from "@/components/icons"
 
 interface OrgTopBarProps {
   pageTitle?: string
@@ -104,9 +104,9 @@ export default function OrgTopBar({ pageTitle: customPageTitle, backHref = "/" }
             >
               {mounted ? (
                 isDark ? (
-                  <Sun className="h-5 w-5" />
+                  <IconSun className="h-5 w-5" />
                 ) : (
-                  <Moon className="h-5 w-5" />
+                  <IconMoon className="h-5 w-5" />
                 )
               ) : (
                 <div className="h-5 w-5" />

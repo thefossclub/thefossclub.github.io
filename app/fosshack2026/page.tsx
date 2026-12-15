@@ -4,25 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { LazyMotion, domAnimation, m, useMotionValue, useSpring, type MotionProps } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Link from "next/link";
-import {
-  ArrowUp,
-  ArrowRight,
-  ArrowDown,
-  Calendar,
-  Camera,
-  Link2,
-  MapPin,
-  MessageCircle,
-  Play,
-  Quote,
-  Send,
-  Trophy,
-  Users,
-} from "lucide-react";
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import FosshackArchiveNavbar from "@/components/fosshack/archive-navbar";
+import { IconArrowDown, IconArrowRight, IconArrowUp, IconBrandDiscord, IconBrandInstagram, IconBrandLinkedin, IconBrandLinktree, IconBrandTelegram, IconBrandX, IconCalendar, IconCamera, IconMapPin, IconPlayerPlay, IconQuote, IconTrophy, IconUsers } from "@/components/icons"
 
 const DynamicGeometricShapes = dynamic(
   () =>
@@ -106,12 +92,12 @@ const AnimatedTitle = ({ children }: { children: React.ReactNode }) => {
   );
 };
 const stats = [
-  { label: "Registrations", value: "5430", icon: Users },
-  { label: "Projects Submitted", value: "800", icon: Trophy },
-  { label: "Prize Pool", value: "₹5,00,000", icon: Trophy },
-  { label: "Community Partners", value: "10+", icon: Users },
-  { label: "Sponsors", value: "5+", icon: Trophy },
-  { label: "Cities Represented", value: "20+", icon: MapPin },
+  { label: "Registrations", value: "5430", icon: IconUsers },
+  { label: "Projects Submitted", value: "800", icon: IconTrophy },
+  { label: "Prize Pool", value: "₹5,00,000", icon: IconTrophy },
+  { label: "Community Partners", value: "10+", icon: IconUsers },
+  { label: "Sponsors", value: "5+", icon: IconTrophy },
+  { label: "Cities Represented", value: "20+", icon: IconMapPin },
 ];
 
 function TiltCard({
@@ -332,66 +318,45 @@ const testimonials = [
   },
 ];
 
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zm0 2c-3.2 0-3.5 0-4.7.1-2.1.1-3 1-3.1 3.1-.1 1.2-.1 1.5-.1 4.6s0 3.5.1 4.6c.1 2.1 1 3 3.1 3.1 1.2.1 1.5.1 4.6.1s3.5 0 4.6-.1c2.1-.1 3-1 3.1-3.1.1-1.2.1-1.5.1-4.6s0-3.5-.1-4.6c-.1-2.1-1-3-3.1-3.1-1.1-.1-1.4-.1-4.5-.1zm0 3.4a5.4 5.4 0 1 1 0 10.8 5.4 5.4 0 0 1 0-10.8zm0 2a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm5.6-3.5a1.3 1.3 0 1 1 0 2.5 1.3 1.3 0 0 1 0-2.5z" />
-    </svg>
-  );
-}
 
-function XIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M18.9 1.2h3.7l-8.1 9.2L24 22.8h-7.5l-5.8-7.6-6.7 7.6H.3l8.6-9.9L0 1.2h7.7l5.3 7 5.9-7zm-1.3 19.4h2L6.6 3.3H4.4l13.2 17.3z" />
-    </svg>
-  );
-}
 
-function LinkedInIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.3zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.4H3.6V9h3.5v11.4z" />
-    </svg>
-  );
-}
 
 const presenceLinks = [
   {
     title: "Instagram",
     desc: "Photos, reels and stories from the event",
     url: "https://instagram.com/thefossclub",
-    icon: InstagramIcon,
+    icon: IconBrandInstagram,
   },
   {
     title: "X / Twitter",
     desc: "Live updates and highlights",
     url: "https://x.com/TheFOSSClub",
-    icon: XIcon,
+    icon: IconBrandX,
   },
   {
     title: "LinkedIn",
     desc: "Professional recaps and announcements",
     url: "https://linkedin.com/company/thefossclub",
-    icon: LinkedInIcon,
+    icon: IconBrandLinkedin,
   },
   {
     title: "Discord Server",
     desc: "Join our community",
     url: "https://discord.gg/sjKNEYQPnk",
-    icon: MessageCircle,
+    icon: IconBrandDiscord,
   },
   {
     title: "Telegram Group",
     desc: "Join our telegram group",
     url: "https://t.me/TheFOSSClub",
-    icon: Send,
+    icon: IconBrandTelegram,
   },
   {
     title: "LinkTree",
     desc: "Access all our links",
     url: "https://linktr.ee/thefossclub",
-    icon: Link2,
+    icon: IconBrandLinktree,
   },
 ];
 
@@ -545,7 +510,7 @@ export default function Home() {
           aria-label="Scroll to top"
           className="fixed bottom-10 right-6 z-30 flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-md transition-all bg-background/80 text-foreground border border-foreground/20 shadow-lg hover:bg-background"
         >
-          <ArrowUp className="h-4 w-4" />
+          <IconArrowUp className="h-4 w-4" />
         </button>
       )}
 
@@ -580,12 +545,12 @@ export default function Home() {
               transition={{ delay: 0.2, duration: 1 }}
             >
               <div className="flex items-center gap-2">
-                <Calendar className="w-5 h-5" />
+                <IconCalendar className="w-5 h-5" />
                 <span>March 1-31, 2026</span>
               </div>
               <div className="hidden sm:block text-xl opacity-50">•</div>
               <div className="flex items-start gap-2">
-                <MapPin className="w-5 h-5" />
+                <IconMapPin className="w-5 h-5" />
                 <span>Delhi Technical Campus</span>
               </div>
             </m.div>
@@ -611,9 +576,9 @@ export default function Home() {
               >
                 <span className="absolute inset-0 rounded-full bg-foreground" />
                 <span className="relative flex items-center gap-2">
-                  <Camera className="w-4 h-4" />
+                  <IconCamera className="w-4 h-4" />
                   View Highlights
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <IconArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </Link>
               <Link
@@ -621,7 +586,7 @@ export default function Home() {
                 className="group relative inline-flex items-center gap-2 px-8 py-3.5 text-base font-semibold rounded-full overflow-hidden text-foreground border border-foreground/20 bg-background/50 backdrop-blur transition-all duration-300 hover:border-foreground/50 hover:bg-background/80 hover:-translate-y-0.5"
               >
                 <span className="relative flex items-center gap-2">
-                  <Trophy className="w-4 h-4" />
+                  <IconTrophy className="w-4 h-4" />
                   See Winners
                 </span>
               </Link>
@@ -719,7 +684,7 @@ export default function Home() {
                       </div>
                       <div className="p-6 flex-grow flex flex-col">
                         <div className="flex items-center gap-2 text-xs text-foreground/60 mb-3 uppercase tracking-wider">
-                          <Calendar className="w-3.5 h-3.5" />
+                          <IconCalendar className="w-3.5 h-3.5" />
                           <span>{event.date}</span>
                           <span>•</span>
                           <span>{event.time}</span>
@@ -729,13 +694,13 @@ export default function Home() {
                         </h4>
                         {event.speaker && (
                           <div className="flex items-center gap-2 text-sm text-foreground/70 mb-2">
-                            <Users className="w-3.5 h-3.5 text-accent-light-green" />
+                            <IconUsers className="w-3.5 h-3.5 text-accent-light-green" />
                             <span>{event.speaker}</span>
                           </div>
                         )}
                         {event.venue && (
                           <div className="flex items-center gap-2 text-sm text-foreground/70 mb-3">
-                            <MapPin className="w-3.5 h-3.5 text-accent-green" />
+                            <IconMapPin className="w-3.5 h-3.5 text-accent-green" />
                             <span>{event.venue}</span>
                           </div>
                         )}
@@ -749,7 +714,7 @@ export default function Home() {
                             rel="noopener noreferrer"
                             className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-light-green transition-colors hover:text-foreground"
                           >
-                            <Play className="h-3.5 w-3.5" />
+                            <IconPlayerPlay className="h-3.5 w-3.5" />
                             Watch the session
                           </a>
                         )}
@@ -812,7 +777,7 @@ export default function Home() {
                   className="pointer-events-auto mb-8 flex items-center gap-2 rounded-full border border-foreground/20 px-6 py-2.5 text-sm font-semibold text-foreground bg-background/80 backdrop-blur transition-all duration-300 hover:border-foreground/40 hover:bg-background shadow-sm"
                 >
                   Show More
-                  <ArrowDown className="h-4 w-4" />
+                  <IconArrowDown className="h-4 w-4" />
                 </button>
               </m.div>
             )}
@@ -826,7 +791,7 @@ export default function Home() {
                 className="mx-auto mt-8 flex items-center gap-2 rounded-full border border-foreground/20 px-6 py-2.5 text-sm font-semibold text-foreground bg-background/50 backdrop-blur transition-all duration-300 hover:border-foreground/40 hover:bg-background shadow-sm"
               >
                 Show Less
-                <ArrowUp className="h-4 w-4" />
+                <IconArrowUp className="h-4 w-4" />
               </m.button>
             )}
           </div>
@@ -862,7 +827,7 @@ export default function Home() {
                 key={index}
                 className="flex-none w-[85vw] sm:w-[350px] snap-center rounded-2xl border border-foreground/10 bg-background/60 backdrop-blur p-6 sm:p-8 flex flex-col shadow-sm"
               >
-                <Quote className="h-6 w-6 mb-4 text-accent-light-green opacity-80" />
+                <IconQuote className="h-6 w-6 mb-4 text-accent-light-green opacity-80" />
                 <p className="flex-1 text-base leading-relaxed text-foreground/80 italic">
                   &ldquo;{t.quote}&rdquo;
                 </p>
@@ -919,7 +884,7 @@ export default function Home() {
                   </p>
                   <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-foreground/50 group-hover:text-foreground transition-colors">
                     View Post
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    <IconArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </div>
               </a>
@@ -1010,7 +975,7 @@ export default function Home() {
             {team.map((member, i) => (
               <div key={i} className="flex-none w-[120px] sm:w-[140px] snap-start text-center group">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 rounded-full flex items-center justify-center bg-foreground/5 border border-foreground/10 transition-all duration-300 group-hover:scale-105 group-hover:bg-foreground/10 group-hover:border-foreground/20">
-                  <Users className="w-6 h-6 sm:w-8 sm:h-8 text-foreground/70 group-hover:text-foreground" />
+                  <IconUsers className="w-6 h-6 sm:w-8 sm:h-8 text-foreground/70 group-hover:text-foreground" />
                 </div>
                 <h3 className="text-sm font-semibold mb-0.5 text-foreground leading-snug">
                   {member.name}
@@ -1042,7 +1007,7 @@ export default function Home() {
             {volunteers.map((member, i) => (
               <div key={i} className="flex-none w-[120px] sm:w-[140px] snap-start text-center group">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 rounded-full flex items-center justify-center bg-foreground/5 border border-foreground/10 transition-all duration-300 group-hover:scale-105 group-hover:bg-foreground/10 group-hover:border-foreground/20">
-                  <Users className="w-6 h-6 sm:w-8 sm:h-8 text-foreground/70 group-hover:text-foreground" />
+                  <IconUsers className="w-6 h-6 sm:w-8 sm:h-8 text-foreground/70 group-hover:text-foreground" />
                 </div>
                 <h3 className="text-sm font-semibold mb-0.5 text-foreground leading-snug">
                   {member.name}

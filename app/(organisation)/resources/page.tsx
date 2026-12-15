@@ -1,7 +1,7 @@
 import Link from "next/link"
-import { ExternalLink, BookOpen, Video, Globe, Lightbulb, Code2, FileCode, GitPullRequest } from "lucide-react"
 import OrgContentSection from "@/components/organisation/org-content-section"
 import OrgCard from "@/components/organisation/org-card"
+import { IconBook, IconBraces, IconBulb, IconExternalLink, IconFileCode, IconGitPullRequest, IconVideo, IconWorld } from "@/components/icons"
 
 export const metadata = {
   title: "Resources | The FOSS Club",
@@ -17,12 +17,12 @@ type ResourceItem = {
 }
 
 const typeIconMap = {
-  book: <BookOpen className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
-  course: <Video className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
-  docs: <Globe className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
-  projects: <Lightbulb className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
-  practice: <Code2 className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
-  cheatsheet: <FileCode className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
+  book: <IconBook className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
+  course: <IconVideo className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
+  docs: <IconWorld className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
+  projects: <IconBulb className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
+  practice: <IconBraces className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
+  cheatsheet: <IconFileCode className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
 }
 
 const typeLabelMap = {
@@ -56,7 +56,7 @@ function ResourceList({ items }: { items: ResourceItem[] }) {
         >
           <div className="flex items-start justify-between gap-2 mb-2">
             <ResourceBadge type={item.type} />
-            <ExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-green-500 dark:group-hover:text-green-400 transition-ui flex-shrink-0" />
+            <IconExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-green-500 dark:group-hover:text-green-400 transition-ui flex-shrink-0" />
           </div>
           <div>
             <span className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-green-500 dark:group-hover:text-green-400 transition-ui block">
@@ -336,7 +336,7 @@ export default function ResourcesPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gradient-green text-white shadow-md shadow-green-500/20 hover:opacity-95 transition-ui"
             >
-              <ExternalLink className="w-4 h-4" />
+              <IconExternalLink className="w-4 h-4" />
               <span>View on GitHub</span>
             </a>
 
@@ -346,7 +346,7 @@ export default function ResourcesPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-green-500/40 text-foreground transition-ui"
             >
-              <GitPullRequest className="w-4 h-4 text-green-500" />
+              <IconGitPullRequest className="w-4 h-4 text-green-500" />
               <span>Suggest a Resource</span>
             </a>
           </div>
@@ -460,7 +460,7 @@ export default function ResourcesPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gradient-green text-white shadow-md shadow-green-500/20 hover:opacity-95 transition-ui"
             >
-              <ExternalLink className="w-4 h-4" />
+              <IconExternalLink className="w-4 h-4" />
               <span>Edit on GitHub</span>
             </a>
             <Link

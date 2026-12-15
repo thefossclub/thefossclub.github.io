@@ -1,8 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDownRight, ArrowRight, CalendarDays } from "lucide-react"
 import { fosshackEditions } from "@/lib/fosshack-data"
 import FosshackArchiveNavbar from "@/components/fosshack/archive-navbar"
+import { IconArrowDownRight, IconArrowRight, IconCalendarEvent } from "@/components/icons"
 
 export default function FosshackArchivePage() {
   return (
@@ -23,7 +23,7 @@ export default function FosshackArchivePage() {
               Three editions. Thousands of hackers. A growing community building in the open.
             </p>
             <Link href="#editions" className="inline-flex items-center gap-2 self-start text-sm font-semibold text-accent-light-green transition-transform hover:translate-x-1 sm:self-auto">
-              Explore Editions <ArrowDownRight className="h-4 w-4" />
+              Explore Editions <IconArrowDownRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -51,7 +51,7 @@ export default function FosshackArchivePage() {
               </div>
               <div className="flex flex-1 flex-col p-6 pt-3">
                 <div className="flex items-center gap-2 text-sm text-foreground/55">
-                  <CalendarDays className="h-4 w-4 text-accent-light-green" />
+                  <IconCalendarEvent className="h-4 w-4 text-accent-light-green" />
                   {edition.date} <span className="text-foreground/30">/</span> {edition.mode}
                 </div>
                 <p className="mt-4 flex-1 leading-relaxed text-foreground/70">{edition.description}</p>
@@ -65,7 +65,7 @@ export default function FosshackArchivePage() {
                 <div className="mt-6 flex items-center justify-between text-sm font-semibold">
                   <span className="text-accent-light-green">View {edition.year} archive</span>
                   <span className="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/15 transition group-hover:border-accent-light-green group-hover:bg-accent-light-green group-hover:text-background">
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </div>

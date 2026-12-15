@@ -1,7 +1,7 @@
-import { ExternalLink, FileText, Download, GitBranch, Calendar, User } from "lucide-react"
 import OrgContentSection from "@/components/organisation/org-content-section"
 import OrgCard from "@/components/organisation/org-card"
 import OrgListItem from "@/components/organisation/org-list-item"
+import { IconCalendar, IconDownload, IconExternalLink, IconFileText, IconGitBranch, IconUser } from "@/components/icons"
 
 export const metadata = {
   title: "Whitepaper | The FOSS Club",
@@ -350,7 +350,7 @@ export default function WhitepaperPage() {
           {/* Provenance Metadata: Author attribution, publication chronology, and campus origin */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 p-4 sm:p-5 rounded-2xl bg-card/90 border border-border/80 text-xs sm:text-sm backdrop-blur-sm shadow-sm mb-6">
             <div className="flex items-center gap-2.5">
-              <User className="w-4 h-4 text-green-500 flex-shrink-0" />
+              <IconUser className="w-4 h-4 text-green-500 flex-shrink-0" />
               <div>
                 <span className="block text-muted-foreground text-[11px] uppercase tracking-wider">Author</span>
                 <span className="font-semibold text-foreground">Vaibhav Pratap Singh</span>
@@ -358,7 +358,7 @@ export default function WhitepaperPage() {
             </div>
 
             <div className="flex items-center gap-2.5">
-              <Calendar className="w-4 h-4 text-green-500 flex-shrink-0" />
+              <IconCalendar className="w-4 h-4 text-green-500 flex-shrink-0" />
               <div>
                 <span className="block text-muted-foreground text-[11px] uppercase tracking-wider">First Published</span>
                 <span className="font-semibold text-foreground">10-10-23</span>
@@ -366,7 +366,7 @@ export default function WhitepaperPage() {
             </div>
 
             <div className="flex items-center gap-2.5">
-              <GitBranch className="w-4 h-4 text-green-500 flex-shrink-0" />
+              <IconGitBranch className="w-4 h-4 text-green-500 flex-shrink-0" />
               <div>
                 <span className="block text-muted-foreground text-[11px] uppercase tracking-wider">Last Updated</span>
                 <span className="font-semibold text-foreground">22-04-2025</span>
@@ -374,7 +374,7 @@ export default function WhitepaperPage() {
             </div>
 
             <div className="flex items-center gap-2.5">
-              <FileText className="w-4 h-4 text-green-500 flex-shrink-0" />
+              <IconFileText className="w-4 h-4 text-green-500 flex-shrink-0" />
               <div>
                 <span className="block text-muted-foreground text-[11px] uppercase tracking-wider">Campus</span>
                 <span className="font-semibold text-foreground">Delhi Technical Campus</span>
@@ -390,7 +390,7 @@ export default function WhitepaperPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gradient-green text-white shadow-md shadow-green-500/20 hover:opacity-95 transition-ui"
             >
-              <Download className="w-4 h-4" />
+              <IconDownload className="w-4 h-4" />
               <span>Download PDF</span>
             </a>
 
@@ -400,7 +400,7 @@ export default function WhitepaperPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-green-500/40 text-foreground transition-ui"
             >
-              <ExternalLink className="w-4 h-4" />
+              <IconExternalLink className="w-4 h-4" />
               <span>GitHub Repository</span>
             </a>
 
@@ -410,7 +410,7 @@ export default function WhitepaperPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-green-500/40 text-muted-foreground hover:text-foreground transition-ui"
             >
-              <FileText className="w-4 h-4" />
+              <IconFileText className="w-4 h-4" />
               <span>LaTeX Source (main.tex)</span>
             </a>
           </div>
@@ -844,7 +844,7 @@ export default function WhitepaperPage() {
                     </span>
                   </div>
                 </div>
-                <ExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-green-500 transition-ui flex-shrink-0 mt-0.5" />
+                <IconExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-green-500 transition-ui flex-shrink-0 mt-0.5" />
               </a>
             ))}
           </div>

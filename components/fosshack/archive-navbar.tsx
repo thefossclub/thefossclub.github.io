@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "next-themes"
+import { IconMenu2, IconMoon, IconSun, IconX } from "@/components/icons"
 
 const editions = [2024, 2025, 2026]
 const editionSections = [
@@ -82,7 +82,7 @@ export default function FosshackArchiveNavbar({ sections: sectionOverride }: { s
             aria-label="Toggle theme"
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-foreground/70 transition hover:bg-foreground/8 hover:text-foreground sm:h-9 sm:w-9"
           >
-            {mounted ? resolvedTheme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" /> : <span className="h-4 w-4" />}
+            {mounted ? resolvedTheme === "dark" ? <IconSun className="h-4 w-4" /> : <IconMoon className="h-4 w-4" /> : <span className="h-4 w-4" />}
           </button>
           <button
             type="button"
@@ -91,7 +91,7 @@ export default function FosshackArchiveNavbar({ sections: sectionOverride }: { s
             aria-expanded={open}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-foreground/70 transition hover:bg-foreground/8 hover:text-foreground lg:hidden"
           >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {open ? <IconX className="h-4 w-4" /> : <IconMenu2 className="h-4 w-4" />}
           </button>
         </div>
       </nav>
