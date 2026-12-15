@@ -7,8 +7,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import FosshackArchiveNavbar from "@/components/fosshack/archive-navbar";
 import { IconArrowDown, IconArrowRight, IconArrowUp, IconBrandDiscord, IconBrandInstagram, IconBrandLinkedin, IconBrandLinktree, IconBrandTelegram, IconBrandX, IconCalendar, IconCamera, IconMapPin, IconPlayerPlay, IconQuote, IconTrophy, IconUsers } from "@/components/icons"
+import EditionLinks from "@/components/fosshack/edition-links";
 
 const DynamicGeometricShapes = dynamic(
   () =>
@@ -496,7 +496,6 @@ export default function Home() {
   return (
     <LazyMotion features={domAnimation} strict>
     <div className="bg-background text-foreground text-lg relative overflow-hidden">
-      <FosshackArchiveNavbar />
 
       {bgReady && (
         <Suspense fallback={<div>Loading...</div>}>
@@ -522,6 +521,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.6, -0.05, 0.01, 0.99] }}
           >
+            <EditionLinks activeYear={2026} />
             <m.h1
               className="text-5xl sm:text-7xl md:text-8xl font-extrabold text-foreground tracking-tight"
               initial={{ opacity: 0, scale: 0.9 }}

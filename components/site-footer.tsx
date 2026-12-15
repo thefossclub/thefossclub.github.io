@@ -1,10 +1,11 @@
 "use client"
 
 import Link from "next/link"
-import { IconBrandDiscord, IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconBrandMastodon, IconBrandMatrix, IconBrandX, IconChevronUp } from "@/components/icons"
+import { IconChevronUp } from "@/components/icons"
+import { socials } from "@/lib/socials"
 
 /**
- * Shared site-wide footer used on the homepage and all organisation subpages.
+ * Shared footer for every main site page.
  * Contains the FOSS Club branding, social links, quick links, organisation
  * document links, contact info, copyright, and a scroll-to-top button.
  */
@@ -33,34 +34,12 @@ export default function SiteFooter() {
               software.
             </p>
             <div className="flex flex-wrap justify-center md:justify-start gap-2">
-              <a href="https://github.com/thefossclub" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <IconBrandGithub className="h-4 w-4" />
-                <span className="sr-only">GitHub</span>
-              </a>
-              <a href="https://discord.gg/BgHwhRZg3r" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <IconBrandDiscord className="h-4 w-4" />
-                <span className="sr-only">Discord</span>
-              </a>
-              <a href="https://twitter.com/thefossclub" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <IconBrandX className="h-4 w-4" />
-                <span className="sr-only">Twitter</span>
-              </a>
-              <a href="https://linkedin.com/company/thefossclub" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <IconBrandLinkedin className="h-4 w-4" />
-                <span className="sr-only">LinkedIn</span>
-              </a>
-              <a href="https://instagram.com/thefossclub" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <IconBrandInstagram className="h-4 w-4" />
-                <span className="sr-only">Instagram</span>
-              </a>
-              <a href="https://matrix.to/#/#thefossclub:matrix.org" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <IconBrandMatrix className="h-4 w-4" />
-                <span className="sr-only">Matrix</span>
-              </a>
-              <a href="https://mas.to/@thefossclub" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
-                <IconBrandMastodon className="h-4 w-4" />
-                <span className="sr-only">Mastodon</span>
-              </a>
+              {socials.map(({ name, href, icon: Icon }) => (
+                <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground shadow-sm transition-ui hover:text-green-500 hover:bg-muted">
+                  <Icon className="h-4 w-4" />
+                  <span className="sr-only">{name}</span>
+                </a>
+              ))}
             </div>
           </div>
 
@@ -70,10 +49,11 @@ export default function SiteFooter() {
                 Quick Links
               </h3>
               <ul className="space-y-3 text-sm">
-                <li><Link href="/#home" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Home</Link></li>
-                <li><Link href="/#about" className="inline-block text-muted-foreground transition-ui hover:text-green-500">About</Link></li>
-                <li><Link href="/#projects" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Projects</Link></li>
-                <li><Link href="/#events" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Events</Link></li>
+                <li><Link href="/" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Home</Link></li>
+                <li><Link href="/about/" className="inline-block text-muted-foreground transition-ui hover:text-green-500">About</Link></li>
+                <li><Link href="/projects/" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Projects</Link></li>
+                <li><Link href="/events/" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Events</Link></li>
+                <li><Link href="/contact/" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Contact</Link></li>
               </ul>
             </div>
             <div className="flex flex-col">
@@ -81,10 +61,10 @@ export default function SiteFooter() {
                 Organization
               </h3>
               <ul className="space-y-3 text-sm">
-                <li><Link href="/coc" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Code of Conduct</Link></li>
-                <li><Link href="/branding" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Branding</Link></li>
-                <li><Link href="/whitepaper" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Whitepaper</Link></li>
-                <li><Link href="/resources" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Resources</Link></li>
+                <li><Link href="/coc/" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Code of Conduct</Link></li>
+                <li><Link href="/branding/" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Branding</Link></li>
+                <li><Link href="/whitepaper/" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Whitepaper</Link></li>
+                <li><Link href="/resources/" className="inline-block text-muted-foreground transition-ui hover:text-green-500">Resources</Link></li>
               </ul>
             </div>
             <div className="flex flex-col col-span-2 md:col-span-1">

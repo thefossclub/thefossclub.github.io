@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { MotionProvider } from "@/components/motion"
+import SiteNavbar from "@/components/site-navbar"
 import InteractiveBackground from "@/components/ui/interactivebackground";
 
 const inter = Inter({
@@ -43,6 +44,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
+          <SiteNavbar />
           <MotionProvider>
             {children}
           </MotionProvider>

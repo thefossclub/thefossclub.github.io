@@ -6,8 +6,8 @@ import { LazyMotion, domAnimation, m, useMotionValue, useSpring, type MotionProp
 import { useInView } from "react-intersection-observer"
 import { useEffect, useState } from "react"
 import dynamic from "next/dynamic"
-import FosshackArchiveNavbar from "@/components/fosshack/archive-navbar"
 import type { FosshackEdition } from "@/lib/fosshack-data"
+import EditionLinks from "@/components/fosshack/edition-links"
 import { IconArrowRight, IconArrowUp, IconBrandDiscord, IconBrandInstagram, IconBrandLinkedin, IconBrandLinktree, IconBrandTelegram, IconBrandX, IconCalendar, IconCamera, IconExternalLink, IconMapPin, IconTrophy, IconUsers } from "@/components/icons"
 
 const GeometricShapes = dynamic(
@@ -126,16 +126,6 @@ export default function ArchiveRecap({ edition }: { edition: FosshackEdition }) 
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
   const statIcons = [IconUsers, IconTrophy, IconMapPin, IconCalendar]
-  const recapSections = [
-    ["Overview", "#overview"],
-    edition.stats?.length ? ["Stats", "#stats"] : null,
-    edition.timeline?.length ? ["Journey", "#journey"] : null,
-    edition.gallery ? ["Gallery", "#gallery"] : null,
-    edition.links?.length ? ["Links", "#credits"] : null,
-    edition.team?.length ? ["Team", "#team"] : null,
-  ]
-    .filter((entry): entry is string[] => entry !== null)
-    .map(([label, href]) => ({ label, href }))
 
   useEffect(() => {
     function syncHash(event: Event) {
@@ -155,7 +145,6 @@ export default function ArchiveRecap({ edition }: { edition: FosshackEdition }) 
   return (
     <LazyMotion features={domAnimation} strict>
     <div className="relative overflow-hidden bg-background text-lg text-foreground">
-      <FosshackArchiveNavbar sections={recapSections} />
       {bgReady && <GeometricShapes />}
       {showScrollTop && <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Scroll to top" className="fixed bottom-8 right-6 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-foreground/20 bg-background/95 text-foreground shadow-lg"><IconArrowUp className="h-4 w-4" /></button>}
 
@@ -163,6 +152,7 @@ export default function ArchiveRecap({ edition }: { edition: FosshackEdition }) 
       <Section id="overview" immediate>
         <div className="relative z-10 mx-auto w-full max-w-5xl pt-16 text-center md:pt-20">
           <div className="space-y-8">
+            <EditionLinks activeYear={edition.year} />
             <m.h1 className="text-5xl font-bold text-foreground sm:text-8xl" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, ease: [0.6, -0.05, 0.01, 0.99] }}>FOSSHACK {edition.year}</m.h1>
             <m.p className="bg-gradient-to-r from-accent-green to-accent-light-green bg-clip-text text-3xl font-semibold text-transparent sm:text-4xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 1 }}>{edition.year === 2024 ? "Ended on a High." : "Memorable 36 Hours."}</m.p>
             <m.div className="flex flex-col items-center justify-center gap-4 text-base text-foreground/60 sm:flex-row sm:gap-6 sm:text-xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 1 }}>

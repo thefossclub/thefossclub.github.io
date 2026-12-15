@@ -1,19 +1,17 @@
 import Image from "next/image"
 import Link from "next/link"
 import { fosshackEditions } from "@/lib/fosshack-data"
-import FosshackArchiveNavbar from "@/components/fosshack/archive-navbar"
 import { IconArrowDownRight, IconArrowRight, IconCalendarEvent } from "@/components/icons"
 
-export default function FosshackArchivePage() {
+export default function FosshackPage() {
   return (
     <main className="relative min-h-screen overflow-hidden px-5 pb-20 pt-32 text-foreground sm:px-8">
-      <FosshackArchiveNavbar />
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[680px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(var(--accent-light-green),0.15),transparent_65%)]" />
       <section className="mx-auto flex min-h-[calc(100svh-8rem)] max-w-6xl -translate-y-16 items-center">
         <div className="max-w-4xl">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background/85 px-4 py-2 text-sm text-foreground/65">
             <span className="h-2 w-2 rounded-full bg-accent-light-green shadow-[0_0_12px_rgba(var(--accent-light-green),0.8)]" />
-            FOSS Hack Archive
+            By The FOSS Club
           </p>
           <h1 className="text-6xl font-bold tracking-tight sm:text-8xl">
             FOSS Hack<span className="text-accent-light-green">.</span>
@@ -63,7 +61,7 @@ export default function FosshackArchivePage() {
                   </div>
                 )}
                 <div className="mt-6 flex items-center justify-between text-sm font-semibold">
-                  <span className="text-accent-light-green">View {edition.year} archive</span>
+                  <span className="text-accent-light-green">View FOSS Hack {edition.year}</span>
                   <span className="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/15 transition group-hover:border-accent-light-green group-hover:bg-accent-light-green group-hover:text-background">
                     <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
@@ -75,8 +73,8 @@ export default function FosshackArchivePage() {
       </section>
       <footer className="mx-auto mt-20 max-w-6xl border-t border-foreground/10 pt-6 text-sm text-foreground/55">
         <div className="flex flex-col justify-between gap-3 sm:flex-row">
-          <span>FOSS Hack archive by The FOSS Club</span>
-          <Link href="/" className="hover:text-foreground">The FOSS Club Home</Link>
+          <span>FOSS Hack by The FOSS Club</span>
+          <a href="/" className="hover:text-foreground">The FOSS Club Home</a>
         </div>
       </footer>
     </main>

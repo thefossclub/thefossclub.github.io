@@ -17,6 +17,7 @@ export {
   IconBrandMastodon,
   IconBrandMatrix,
   IconBrandTelegram,
+  IconBrandWhatsapp,
   IconBrandX,
   IconBulb,
   IconCalendar,
