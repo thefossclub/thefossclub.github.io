@@ -1,5 +1,4 @@
 import Link from "next/link"
-import HeroSphere from "@/components/hero-sphere"
 import ScrollIndicator from "@/components/scroll-indicator"
 import EventCard from "@/components/event-card"
 import ProjectCard from "@/components/project-card"
@@ -7,7 +6,9 @@ import Section from "@/components/sections/section"
 import { Reveal } from "@/components/motion"
 import { IconArrowRight } from "@/components/icons"
 import { events, projects } from "@/lib/data"
-import { joinLink } from "@/lib/socials"
+import { joinLink, socials } from "@/lib/socials"
+
+const heroSocials = socials.filter(({ name }) => ["GitHub", "Discord", "Instagram", "LinkedIn", "Matrix"].includes(name))
 
 function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -32,81 +33,49 @@ export default function Home() {
       {/* Hero */}
       <section
         id="home"
-        className="relative h-screen flex items-center justify-center overflow-hidden z-10 px-2 sm:px-4 lg:px-8"
+        className="relative z-10 flex min-h-screen items-center justify-center overflow-hidden px-4 pt-24 pb-28"
       >
-        <div className="absolute inset-0 flex items-center justify-center hidden md:flex">
-          <HeroSphere />
-        </div>
-
-        <div className="container mx-auto z-10 flex flex-col md:flex-row items-center justify-between px-2 sm:px-4 lg:px-8">
-          <div className="w-full md:w-1/2 text-center md:text-left mb-8 md:mb-0 px-2 sm:px-4">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-gradient-green">
-              Welcome to The FOSS Club!
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl mb-6 md:mb-8 text-foreground leading-relaxed max-w-xl mx-auto md:mx-0">
-              We&apos;re a student community at Delhi Technical Campus. We run workshops, talks and hackathons on open
-              source, cybersecurity and hardware.{" "}
-              <Link href="/about/" className="font-medium text-green-500 underline underline-offset-4 hover:text-green-400">
-                Read more about us
-              </Link>
-              .
-            </p>
+        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+          <h1 className="mb-6 text-4xl font-bold leading-[1.1] text-gradient-green sm:text-5xl md:text-6xl lg:text-7xl pb-2">
+            Welcome to <span className="whitespace-nowrap">The FOSS Club!</span>
+          </h1>
+          <p className="mb-8 max-w-2xl text-base leading-relaxed text-foreground sm:text-lg md:text-xl">
+            We&apos;re a student community at Delhi Technical Campus. We run workshops, talks and hackathons on open
+            source, cybersecurity and hardware.{" "}
+            <Link href="/about/" className="font-medium text-green-500 underline underline-offset-4 hover:text-green-400">
+              Read more about us
+            </Link>
+            .
+          </p>
+          <div className="flex flex-col items-center gap-7">
+            <ul className="flex items-center gap-7">
+              {heroSocials.map(({ name, href, icon: Icon }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name}
+                    className="block text-muted-foreground transition-ui hover:text-green-500"
+                  >
+                    <Icon className="h-7 w-7" />
+                  </a>
+                </li>
+              ))}
+            </ul>
             <a
               href={joinLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-5 py-2.5 md:px-6 md:py-3 bg-gradient-green text-white rounded-full font-medium text-base md:text-lg shadow-lg shadow-green-500/20 transition-ui hover:opacity-90 active:scale-[0.98]"
+              className="inline-flex items-center px-6 py-3 md:px-7 md:py-3.5 bg-gradient-green text-white rounded-full font-semibold text-base md:text-lg shadow-lg shadow-green-500/20 transition-ui hover:opacity-90 active:scale-[0.98]"
             >
               Join Now <IconArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />
             </a>
           </div>
-
-          <div className="w-full md:w-1/2 mt-8 md:mt-0 relative px-2 sm:px-4">
-            <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 mx-auto">
-              <div
-                className="absolute inset-0 rounded-full shadow-xl shadow-green-400/30 overflow-hidden"
-                style={{
-                  // Use #17a54b as the main highlight color
-                  background: 'radial-gradient(circle, #17a54b 0%, rgba(15, 100, 50, 1) 100%)',
-                }}
-              >
-                {/* Static Metallic Sheen - Adjusted angle */}
-                <div className="absolute inset-0" style={{ background: 'linear-gradient(120deg, rgba(255,255,255,0.15) 0%, transparent 50%)' }}></div>
-
-                {/* Wafer Pattern Overlay */}
-                <div
-                  className="absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage: `
-                      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0, rgba(0, 0, 0, 0.4) 15px, transparent 15px, transparent 30px),
-                      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0, rgba(0, 0, 0, 0.4) 15px, transparent 15px, transparent 30px),
-                      repeating-linear-gradient(0deg, rgba(20, 80, 45, 0.6) 0, rgba(20, 80, 45, 0.6) 1px, transparent 1px, transparent 5px),
-                      repeating-linear-gradient(90deg, rgba(20, 80, 45, 0.6) 0, rgba(20, 80, 45, 0.6) 1px, transparent 1px, transparent 5px)
-                    `,
-                    backgroundSize: '30px 30px, 30px 30px, 5px 5px, 5px 5px',
-                  }}
-                ></div>
-                {/* Refined Edge - Subtle dark inner shadow */}
-                <div
-                  className="absolute inset-0 rounded-full"
-                  style={{
-                    boxShadow: 'inset 0 0 10px rgba(0,0,0,0.2)'
-                  }}
-                ></div>
-              </div>
-              {/* Text container */}
-              <div className="absolute inset-0 flex items-center justify-center text-center p-6 z-10"> {/* Restored padding */}
-                {/* Restored text size */}
-                <h2 className="text-2xl md:text-3xl font-bold leading-tight text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
-                  Free & Open Source and Hacker Culture at DTC
-                </h2>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
-          <ScrollIndicator targetSection="events" color="#FFFFFF" />
+          <ScrollIndicator targetSection="events" />
         </div>
       </section>
 

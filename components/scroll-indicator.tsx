@@ -9,7 +9,7 @@ interface ScrollIndicatorProps {
 
 export default function ScrollIndicator({
   targetSection = "about",
-  color = "#FFFFFF",
+  color = "currentColor",
 }: ScrollIndicatorProps) {
   const handleClick = () => {
     const el = document.getElementById(targetSection)
@@ -22,7 +22,7 @@ export default function ScrollIndicator({
       type="button"
       onClick={handleClick}
       aria-label={`Scroll to ${targetSection}`}
-      className="flex items-center justify-center rounded-full p-1 opacity-50 transition-ui hover:opacity-80"
+      className="flex items-center justify-center rounded-full p-1 text-foreground opacity-50 transition-ui hover:opacity-80"
     >
       <span
         className="flex h-[42px] w-[26px] justify-center rounded-[20px] border-2 pt-2"
