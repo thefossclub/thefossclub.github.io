@@ -40,7 +40,7 @@ export default function FosshackArchiveNavbar({ sections: sectionOverride }: { s
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-foreground/10 bg-background/95 px-2 py-2.5 shadow-lg shadow-black/5 sm:gap-3 sm:rounded-full sm:px-5">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-foreground/10 bg-background/90 px-2 py-2.5 shadow-lg backdrop-blur-xl shadow-black/5 sm:gap-3 sm:rounded-full sm:px-5">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <Link href="/" prefetch={false} aria-label="The FOSS Club home" className="flex h-7 w-7 shrink-0 items-center justify-center bg-white sm:h-8 sm:w-8">
             <img src="/LogoFOSS-small.webp" alt="" width={32} height={32} className="h-7 w-7 object-contain sm:h-8 sm:w-8" />

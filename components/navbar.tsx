@@ -43,8 +43,8 @@ export default function Navbar({ activeSection }: NavbarProps) {
 
   const navbarBg = scrolled
     ? isDark
-      ? "bg-black/95 border-white/15"
-      : "bg-white border-gray-200 shadow-md"
+      ? "bg-black/90 border-white/15"
+      : "bg-white/90 border-gray-200 shadow-md"
     : isDark
       ? "bg-gray-950/40 border-transparent"
       : "bg-white/80 border-transparent"
@@ -58,7 +58,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 px-4 py-3">
         <div
-          className={`container mx-auto px-4 py-2 rounded-full border transition-ui duration-200 ${navbarBg}`}
+          className={`container mx-auto px-4 py-2 rounded-full border backdrop-blur-xl transition-ui duration-200 ${navbarBg}`}
         >
           <nav className="flex justify-center items-center">
             {/* Logo and Title - left aligned */}
