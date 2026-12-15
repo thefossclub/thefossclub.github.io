@@ -78,28 +78,28 @@ export const events = [
     title: "Lumexis: Interactive session on Git & Open-Source Alternatives",
     date: "September 2, 2025",
     description:
-      "We presented our vision, explored FOSS principles, and demonstrated open-source alternatives to proprietary software, ending with a live demo of basic Git workflows.",
+      "We shared our vision, covered FOSS principles and open-source alternatives, and ended with a live Git demo.",
     image: "/lumexis.webp?=300&width=400",
   },
   {
     title: "SecureCon",
     date: "October 8, 2025",
     description:
-      " A Cybersecurity Event having an Speaker session and Hands-on covering Port-Scanning, SQLinjection and Brute-Force.",
+      "A cybersecurity event with a talk and hands-on practice in port scanning, SQL injection and brute force.",
     image: "/SecureCon.webp?height=300&width=400",
   },
   {
     title: "Unlocking TUX: Linux Installation Party",
     date: "October 15, 2025",
     description:
-      "A hands-on session where you’ll install Linux, learn how it works, and understand why so many developers swear by it.",
+      "A hands-on session to install Linux, learn how it works, and see why developers love it.",
     image: "/Unlocking-TUX-Linux-Installation-Party.webp?=300&width=400",
   },
   {
     title: "FOSS Hack 2026",
     date: "March 1-31, 2026",
     description:
-      "A month-long hackathon focused on innovation and open-source development in India's biggest FOSS hackathon. Build a new project, contribute to existing work, learn from mentors, and connect with the community.",
+      "India's biggest FOSS hackathon, a month long. Build something new or contribute to existing projects.",
     image: "/fosshack/FOSSHack2026.webp?height=300&width=400",
     link: "/fosshack",
   },
@@ -107,14 +107,14 @@ export const events = [
     title: "The COMMIT Theory",
     date: "September 19, 2026",
     description:
-      "An introductory session where participants participated in an interactive discussion about Git, Github, OSM, Linux, AI and starting open-source contributions, making first repository and contributing to the community in a meaningful way",
+      "An interactive session on Git, GitHub, OSM, Linux and AI, and how to start contributing to open source.",
     image: "/the-commit-theory.webp",
   },
   {
     title: "KDE 30th Anniversary Celebration",
     date: "October 13, 2026",
     description:
-      "An engaging session celebrating the 30th anniversary of KDE, featuring interactive discussions on KDE’s history, Linux desktop environments, and the open-source software ecosystem, followed by guidance on navigating the KDE community and making meaningful first contributions.",
+      "Celebrating 30 years of KDE: its history, Linux desktops, and how to make your first KDE contribution.",
     image: "/kde-30th-anniversary-2.webp",
   },
 ];

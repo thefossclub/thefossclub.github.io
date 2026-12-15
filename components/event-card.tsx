@@ -33,10 +33,10 @@ export default function EventCard({ title, date, description, image, link }: Eve
           <IconCalendar className="h-4 w-4 mr-2" />
           <span className="text-sm font-medium">{date}</span>
         </div>
-        <h3 className="text-2xl font-bold mb-3 text-foreground drop-shadow-sm">
+        <h3 className="text-2xl font-bold mb-3 text-foreground drop-shadow-sm line-clamp-2">
           {title}
         </h3>
-        <p className="text-muted-foreground">{description}</p>
+        <p className="text-muted-foreground line-clamp-3">{description}</p>
       </div>
     </div>
   )

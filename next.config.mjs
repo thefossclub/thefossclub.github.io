@@ -10,7 +10,7 @@ const nextConfig = {
     webpackBuildWorker: true,
     parallelServerBuildTraces: true,
     parallelServerCompiles: true,
-    optimizePackageImports: ['@tabler/icons-react'],
+    optimizePackageImports: ['@tabler/icons-react', '@fortawesome/free-brands-svg-icons'],
   },
   ...(isDev ? {} : { output: 'export' }),
 }

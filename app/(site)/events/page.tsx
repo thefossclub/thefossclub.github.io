@@ -19,24 +19,23 @@ export default function EventsPage() {
     <main className="relative min-h-screen overflow-hidden">
       <PageHeading title="Events" intro="Hackathons, workshops, talks and community calls." />
 
-      <Section id="fosshack">
+      <Section id="fosshack" title="Flagship Event">
         {/* FOSS Hack pages load their own stylesheet, so this is a plain link (full page load). */}
         <a
           href="/fosshack/"
-          className="group mx-auto flex max-w-5xl flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-lg transition-ui hover:border-green-500/40 md:flex-row"
+          className="group mx-auto flex max-w-5xl flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-lg transition-ui hover:border-green-500/40 md:min-h-[340px] md:flex-row"
         >
-          <div className="relative md:w-1/2">
+          <div className="relative md:w-3/5">
             <img
               src="/fosshack2026-banner.webp"
               alt="FOSS Hack 2026"
               width={1200}
               height={630}
-              className="h-56 w-full object-cover md:h-full"
+              className="h-56 w-full object-cover sm:h-72 md:absolute md:inset-0 md:h-full"
             />
           </div>
-          <div className="flex flex-col justify-center gap-4 p-6 sm:p-8 md:w-1/2">
-            <p className="text-sm font-semibold text-green-500">Our flagship hackathon</p>
-            <h2 className="text-3xl font-extrabold text-foreground">FOSS Hack</h2>
+          <div className="flex flex-col justify-center gap-4 p-6 sm:p-10 md:w-2/5">
+            <h3 className="text-3xl sm:text-4xl font-extrabold text-foreground">FOSS Hack</h3>
             <p className="text-muted-foreground">
               A month-long open source hackathon. Build something new, contribute to existing projects and learn from
               mentors. See the 2024, 2025 and 2026 editions.

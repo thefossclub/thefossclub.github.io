@@ -1,8 +1,9 @@
 import Link from "next/link"
-import ScrollIndicator from "@/components/scroll-indicator"
 import EventCard from "@/components/event-card"
 import ProjectCard from "@/components/project-card"
 import Section from "@/components/sections/section"
+import HeroIcons from "@/components/sections/hero-icons"
+import CardRow from "@/components/sections/card-row"
 import { Reveal } from "@/components/motion"
 import { IconArrowRight } from "@/components/icons"
 import { events, projects } from "@/lib/data"
@@ -10,32 +11,20 @@ import { joinLink, socials } from "@/lib/socials"
 
 const heroSocials = socials.filter(({ name }) => ["GitHub", "Discord", "Instagram", "LinkedIn", "Matrix"].includes(name))
 
-function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <div className="mt-8 flex justify-center">
-      <Link
-        href={href}
-        className="inline-flex items-center gap-2 rounded-full border border-green-500/40 px-5 py-2.5 font-medium text-green-500 transition-ui hover:bg-green-500/10"
-      >
-        {children}
-        <IconArrowRight className="h-4 w-4" />
-      </Link>
-    </div>
-  )
-}
 
 export default function Home() {
-  const latestEvents = [...events].reverse().slice(0, 3)
-  const featuredProjects = projects.slice(0, 3)
+  const latestEvents = [...events].reverse().slice(0, 5)
+  const featuredProjects = projects.slice(0, 5)
 
   return (
     <main className="relative min-h-screen overflow-hidden text-black dark:text-white">
       {/* Hero */}
       <section
         id="home"
-        className="relative z-10 flex min-h-screen items-center justify-center overflow-hidden px-4 pt-24 pb-28"
+        className="relative z-10 flex min-h-[85vh] items-center justify-center overflow-hidden px-4 pt-28 pb-16"
       >
-        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        <HeroIcons />
+        <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
           <h1 className="mb-6 text-4xl font-bold leading-[1.1] text-gradient-green sm:text-5xl md:text-6xl lg:text-7xl pb-2">
             Welcome to <span className="whitespace-nowrap">The FOSS Club!</span>
           </h1>
@@ -58,7 +47,7 @@ export default function Home() {
                     aria-label={name}
                     className="block text-muted-foreground transition-ui hover:text-green-500"
                   >
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-6 w-6" />
                   </a>
                 </li>
               ))}
@@ -73,16 +62,13 @@ export default function Home() {
             </a>
           </div>
         </div>
-
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
-          <ScrollIndicator targetSection="events" />
-        </div>
       </section>
 
 
       {/* Latest events */}
       <Section id="events" title="Latest Events">
-        <Reveal className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal>
+          <CardRow seeAllHref="/events/" seeAllLabel="See all events">
           {latestEvents.map((event, index) => (
             <EventCard
               key={event.title}
@@ -94,13 +80,14 @@ export default function Home() {
               link={event.link}
             />
           ))}
+          </CardRow>
         </Reveal>
-        <MoreLink href="/events/">See all events</MoreLink>
       </Section>
 
       {/* Projects */}
       <Section id="projects" title="Our Projects">
-        <Reveal className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal>
+          <CardRow seeAllHref="/projects/" seeAllLabel="See all projects">
           {featuredProjects.map((project, index) => (
             <ProjectCard
               key={project.title}
@@ -110,8 +97,8 @@ export default function Home() {
               index={index}
             />
           ))}
+          </CardRow>
         </Reveal>
-        <MoreLink href="/projects/">See all projects</MoreLink>
       </Section>
 
       {/* Join */}

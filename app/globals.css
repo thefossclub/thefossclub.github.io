@@ -388,3 +388,18 @@
 
 /* Text contrast improvements - using theme-defined gray colors */
 
+/* Hero logos drift up and down. Only transform moves, so it stays cheap. */
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+
+.hero-float {
+  animation: hero-float 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float {
+    animation: none;
+  }
+}
