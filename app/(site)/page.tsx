@@ -25,11 +25,11 @@ export default function Home() {
       >
         <HeroIcons />
         <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
-          <h1 className="mb-6 text-4xl font-bold leading-[1.1] text-foreground sm:text-5xl md:text-6xl lg:text-7xl pb-2">
-            Welcome to <span className="whitespace-nowrap">The FOSS Club!</span>
+          <h1 className="mb-6 text-4xl font-bold tracking-tight leading-[1.1] text-foreground sm:text-5xl md:text-6xl lg:text-7xl pb-2">
+            The FOSS Club
           </h1>
           <p className="mb-8 max-w-2xl text-base leading-relaxed text-foreground sm:text-lg md:text-xl">
-            We&apos;re a student community at Delhi Technical Campus. We run workshops, talks and hackathons on open
+            We&apos;re a student led community at Delhi Technical Campus. We conduct events, workshops, talks and hackathons on open
             source, cybersecurity and hardware.{" "}
             <Link href="/about/" className="font-medium text-primary underline underline-offset-4 hover:text-primary">
               Read more about us
@@ -103,8 +103,8 @@ export default function Home() {
 
       {/* Join */}
       <Section id="join">
-        <Reveal className="mx-auto max-w-3xl rounded-3xl border border-border bg-card/95 p-6 text-center shadow-xl sm:p-10">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground pb-2">Want to join?</h2>
+        <Reveal className="mx-auto max-w-2xl rounded-3xl border border-border bg-card p-6 text-center sm:p-10">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-foreground pb-2">Want to join?</h2>
           <p className="mt-4 text-base sm:text-lg text-foreground">
             Anyone curious about open source is welcome, no experience needed.
           </p>

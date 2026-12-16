@@ -15,7 +15,7 @@ export default function WhitepaperPage() {
       {/* Document Provenance: Official FOSS Club Whitepaper authored by founder Vaibhav Pratap Singh */}
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-foreground tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 text-foreground tracking-tight">
             The FOSS Club Whitepaper
           </h1>
 

@@ -83,7 +83,7 @@ const Shape = ({
         style={{
           width: responsiveSize,
           height: responsiveSize,
-          boxShadow: "0 6px 20px rgba(0, 0, 0, 0.08)",
+          boxShadow: "0 6px 20px color-mix(in srgb, var(--color-shadow) 8%, transparent)",
           filter: showBlur ? "blur(6px)" : "none",
         }}
       />
@@ -118,7 +118,7 @@ export const GeometricShapes = () => {
       <Shape
         width={width}
         scrollYProgress={scrollYProgress}
-        color="bg-[#4AE54A]/55"
+        color="bg-primary/55"
         size={80}
         initialX={10}
         initialY={15}
@@ -128,7 +128,7 @@ export const GeometricShapes = () => {
       <Shape
         width={width}
         scrollYProgress={scrollYProgress}
-        color="bg-[#3B82F6]/55"
+        color="bg-secondary/55"
         size={60}
         initialX={85}
         initialY={25}
@@ -137,7 +137,7 @@ export const GeometricShapes = () => {
       <Shape
         width={width}
         scrollYProgress={scrollYProgress}
-        color="bg-[#4AE54A]/55"
+        color="bg-primary/55"
         size={70}
         initialX={75}
         initialY={45}
@@ -147,7 +147,7 @@ export const GeometricShapes = () => {
       <Shape
         width={width}
         scrollYProgress={scrollYProgress}
-        color="bg-[#3B82F6]/55"
+        color="bg-secondary/55"
         size={65}
         initialX={15}
         initialY={55}
@@ -156,7 +156,7 @@ export const GeometricShapes = () => {
       <Shape
         width={width}
         scrollYProgress={scrollYProgress}
-        color="bg-[#4AE54A]/55"
+        color="bg-primary/55"
         size={55}
         initialX={45}
         initialY={75}
@@ -166,7 +166,7 @@ export const GeometricShapes = () => {
       <Shape
         width={width}
         scrollYProgress={scrollYProgress}
-        color="bg-[#3B82F6]/55"
+        color="bg-secondary/55"
         size={75}
         initialX={65}
         initialY={85}
@@ -175,7 +175,7 @@ export const GeometricShapes = () => {
       <Shape
         width={width}
         scrollYProgress={scrollYProgress}
-        color="bg-[#4AE54A]/55"
+        color="bg-primary/55"
         size={45}
         initialX={25}
         initialY={35}
@@ -184,7 +184,7 @@ export const GeometricShapes = () => {
       <Shape
         width={width}
         scrollYProgress={scrollYProgress}
-        color="bg-[#3B82F6]/55"
+        color="bg-secondary/55"
         size={50}
         initialX={92}
         initialY={65}

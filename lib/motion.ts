@@ -9,7 +9,7 @@ export const DURATION = {
   slow: 0.6,
 } as const
 
-export const VIEWPORT = { once: true, amount: 0.15 } as const
+export const VIEWPORT = { once: true, amount: "some", margin: "0px 0px -10% 0px" } as const
 
 const enter: Transition = { duration: DURATION.enter, ease: EASE_OUT }
 

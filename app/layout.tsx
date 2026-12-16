@@ -6,7 +6,6 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { MotionProvider } from "@/components/motion"
 import SiteNavbar from "@/components/site-navbar"
 import SiteFooter from "@/components/site-footer"
-import InteractiveBackground from "@/components/ui/interactivebackground";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -37,7 +36,6 @@ export default function RootLayout({
         <link rel="icon" href="/FOSS.ico" />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased">
-        <InteractiveBackground />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

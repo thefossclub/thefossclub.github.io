@@ -22,6 +22,10 @@
   --color-destructive: var(--color-destructive);
   --color-destructive-foreground: var(--color-destructive-foreground);
   --color-ring: var(--color-ring);
+  --color-paper: var(--color-paper);
+  --color-scrim: var(--color-scrim);
+  --color-on-scrim: var(--color-on-scrim);
+  --color-shadow: var(--color-shadow);
 
   /* Border radius */
   --radius-sm: 0.25rem;
@@ -108,4 +112,15 @@ html {
   .hero-float {
     animation: none;
   }
+}
+
+.grid-background {
+  --grid-size: 40px;
+  --grid-line: color-mix(in srgb, var(--color-foreground) 5%, transparent);
+  background-color: var(--color-background);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  mask-image: radial-gradient(ellipse 120% 100% at 50% 0%, black 40%, transparent 100%);
 }

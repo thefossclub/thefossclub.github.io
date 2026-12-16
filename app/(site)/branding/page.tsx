@@ -1,276 +1,195 @@
 import OrgContentSection from "@/components/organisation/org-content-section"
-import OrgCard from "@/components/organisation/org-card"
-import OrgListItem from "@/components/organisation/org-list-item"
-import { IconDownload, IconPalette, IconStack2, IconTypography } from "@/components/icons"
+import { IconDownload } from "@/components/icons"
 
 export const metadata = {
   title: "Branding | The FOSS Club",
   description:
-    "The FOSS Club branding guidelines — logo files, color codes, typography recommendations, and downloadable assets.",
+    "The FOSS Club branding guidelines: logo files, color codes, typography and downloadable assets.",
 }
+
+const logoRules = [
+  "Leave enough breathing room around the logo so it stays easy to recognize.",
+  "Do not stretch, squeeze or rotate the logo out of proportion.",
+  "Avoid placing the logo on busy or low-contrast backgrounds.",
+  "Keep the original colors intact whenever possible.",
+  "Use the highest resolution file available for print.",
+]
+
+const colors = [
+  { name: "Primary green", token: "--color-primary", swatch: "bg-primary", light: "#15803D", dark: "#22B34F" },
+  { name: "Background", token: "--color-background", swatch: "bg-background", light: "#FAFAFA", dark: "#000000" },
+  { name: "Card", token: "--color-card", swatch: "bg-card", light: "#FFFFFF", dark: "#09090B" },
+  { name: "Muted", token: "--color-muted", swatch: "bg-muted", light: "#F4F4F5", dark: "#18181B" },
+  { name: "Border", token: "--color-border", swatch: "bg-border", light: "#E4E4E7", dark: "#27272A" },
+  { name: "Text", token: "--color-foreground", swatch: "bg-foreground", light: "#18181B", dark: "#FAFAFA" },
+  { name: "Secondary text", token: "--color-muted-foreground", swatch: "bg-muted-foreground", light: "#52525B", dark: "#A1A1AA" },
+]
+
+const typeSamples = [
+  {
+    label: "Headings, Inter Semibold",
+    sample: "The FOSS Club at Delhi Technical Campus",
+    className: "text-2xl sm:text-3xl font-semibold text-foreground",
+  },
+  {
+    label: "Subheadings, Inter Semibold",
+    sample: "Free and Open Source Software for Everyone",
+    className: "text-lg sm:text-xl font-semibold text-foreground",
+  },
+  {
+    label: "Body text, Inter Regular",
+    sample:
+      "We help students learn, build and share open source software together. Our workshops and events focus on programming, cybersecurity and open hardware.",
+    className: "text-base leading-relaxed text-foreground",
+  },
+  {
+    label: "Code and terminal, system monospace",
+    sample: "git clone https://github.com/thefossclub/thefossclub.github.io.git",
+    className: "font-mono text-sm text-foreground break-all",
+  },
+]
 
 const brandAssets = [
   {
-    name: "Standard Club Logo",
+    name: "Club logo",
     filename: "LogoFOSS.webp",
     href: "/LogoFOSS.webp",
-    format: "WebP (High-Res)",
-    desc: "Our primary square logo with the terminal FOSS emblem.",
+    format: "WebP",
+    desc: "The primary square logo with the terminal FOSS emblem.",
   },
   {
-    name: "Dark Theme Banner",
+    name: "Banner for dark backgrounds",
     filename: "The FOSS Club Logo Dark.webp",
     href: "/The%20FOSS%20Club%20Logo%20Dark.webp",
-    format: "WebP (Banner)",
-    desc: "Horizontal banner with text, designed for dark backgrounds and presentations.",
+    format: "WebP",
+    desc: "Horizontal banner with the club name, for slides and dark posters.",
   },
   {
-    name: "Favicon / Shortcut Icon",
+    name: "Small icon",
+    filename: "LogoFOSS-small.webp",
+    href: "/LogoFOSS-small.webp",
+    format: "WebP",
+    desc: "Compact icon for avatars, headers and social profiles.",
+  },
+  {
+    name: "Favicon",
     filename: "FOSS.ico",
     href: "/FOSS.ico",
     format: "ICO",
-    desc: "Standard icon for browser tabs and web application bookmarks.",
-  },
-  {
-    name: "Small Icon",
-    filename: "LogoFOSS-small.webp",
-    href: "/LogoFOSS-small.webp",
-    format: "WebP (Icon)",
-    desc: "Compact icon for small avatars, headers, and social icons.",
+    desc: "Icon for browser tabs and bookmarks.",
   },
 ]
+
+function LogoOn({ theme, label, note }: { theme: "light" | "dark"; label: string; note: string }) {
+  return (
+    <figure className={`${theme} flex flex-col items-center gap-4 rounded-2xl border border-border bg-background p-8`}>
+      <div className="flex h-24 w-24 items-center justify-center rounded-xl border border-border bg-paper p-2">
+        <img src="/LogoFOSS.webp" alt={`The FOSS Club logo on a ${theme} background`} className="h-20 w-20 object-contain" />
+      </div>
+      <figcaption className="text-center">
+        <span className="block text-sm font-medium text-foreground">{label}</span>
+        <span className="block text-sm text-muted-foreground">{note}</span>
+      </figcaption>
+    </figure>
+  )
+}
 
 export default function BrandingPage() {
   return (
     <main className="relative min-h-screen text-foreground">
-      {/* Brand Identity Intro: Official visual standards for posters, presentations, websites, and hackathons */}
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-foreground tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 text-foreground tracking-tight">
             Branding and Assets
           </h1>
-
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-4xl mb-6">
-            These guidelines help keep our visual identity clear and consistent across event posters,
-            presentations, websites, and community materials. You can find our logo files, color codes,
-            and font choices below.
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
+            Logo files, colors and fonts for event posters, slides, websites and anything else made for the
+            club, so it all looks like it came from the same place.
           </p>
         </div>
       </section>
 
-      {/* Section 1: Logo Application — Contrast rules, aspect ratio preservation, and clear-space standards */}
-      <OrgContentSection
-        title="1. Logo and Usage"
-        description="How to use our logo properly across different backgrounds."
-        id="logo"
-      >
-        <OrgCard>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-            {/* High-contrast dark presentation: Emphasizes the white badge container on dark canvases */}
-            <div className="flex flex-col items-center justify-center gap-4 p-8 rounded-2xl bg-gray-950 border border-white/10 shadow-inner">
-              <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center p-2 shadow-lg">
-                <img
-                  src="/LogoFOSS.webp"
-                  alt="The FOSS Club Logo on Dark"
-                  className="w-20 h-20 object-contain"
-                />
-              </div>
-              <div className="text-center">
-                <span className="text-xs font-semibold text-gray-200 block">Dark Background</span>
-                <span className="text-[11px] text-gray-400">Keep the white backing container for clear contrast</span>
-              </div>
-            </div>
-
-            {/* Clean light presentation: Demonstrates clean border containment on light backgrounds */}
-            <div className="flex flex-col items-center justify-center gap-4 p-8 rounded-2xl bg-gray-50 border border-gray-200 shadow-inner">
-              <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center p-2 shadow-md">
-                <img
-                  src="/LogoFOSS.webp"
-                  alt="The FOSS Club Logo on Light"
-                  className="w-20 h-20 object-contain"
-                />
-              </div>
-              <div className="text-center">
-                <span className="text-xs font-semibold text-gray-800 block">Light Background</span>
-                <span className="text-[11px] text-gray-500">Works cleanly with a subtle border</span>
-              </div>
-            </div>
-          </div>
-
-          <h3 className="text-base sm:text-lg font-bold mb-3 text-foreground">
-            Guidelines:
-          </h3>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            {[
-              "Leave enough breathing room around the logo so it stays easy to recognize.",
-              "Do not stretch, squeeze, or rotate the logo out of proportion.",
-              "Avoid placing the logo on busy or low-contrast backgrounds.",
-              "Keep the original colors intact whenever possible.",
-              "Use the highest resolution files available when creating print materials.",
-            ].map((rule) => (
-              <OrgListItem key={rule}>{rule}</OrgListItem>
-            ))}
-          </ul>
-        </OrgCard>
+      <OrgContentSection title="Logo" description="Keep the white tile behind the logo on every background." id="logo">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <LogoOn theme="dark" label="Dark background" note="The white tile keeps the emblem readable" />
+          <LogoOn theme="light" label="Light background" note="A thin border separates the tile from the page" />
+        </div>
+        <ul className="mt-8 list-disc space-y-2 pl-6 marker:text-primary text-base text-foreground">
+          {logoRules.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ul>
       </OrgContentSection>
 
-      {/* Section 2: Color Palette — Primary brand greens (#22B34F, #4ADE80) and neutral surface tokens */}
       <OrgContentSection
-        title="2. Color Palette"
-        description="Our primary green accents and neutral background shades."
+        title="Colors"
+        description="The same values the website uses. Green is the only accent, everything else is neutral."
         id="colors"
       >
-        <OrgCard>
-          <div className="flex items-center gap-2 mb-3">
-            <IconPalette className="w-4 h-4 text-primary" />
-            <h3 className="text-base sm:text-lg font-bold text-foreground">
-              Primary Colors
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-8">
-            {[
-              { name: "FOSS Green (Primary)", hex: "#22B34F", rgb: "34, 179, 79", text: "text-white" },
-              { name: "Dark Green", hex: "#15803D", rgb: "21, 128, 61", text: "text-white" },
-              { name: "Light Green", hex: "#4ADE80", rgb: "74, 222, 128", text: "text-gray-900" },
-              { name: "Accent Cyan", hex: "#0EA5E9", rgb: "14, 165, 233", text: "text-white" },
-            ].map((col) => (
-              <div key={col.hex} className="flex flex-col gap-1.5">
-                <div
-                  className={`h-20 sm:h-24 rounded-2xl shadow-md p-3 flex flex-col justify-between ${col.text}`}
-                  style={{ backgroundColor: col.hex }}
-                >
-                  <span className="text-[10px] font-mono opacity-80 uppercase">RGB: {col.rgb}</span>
-                  <span className="text-xs font-mono font-bold">{col.hex}</span>
-                </div>
-                <div>
-                  <span className="text-xs font-semibold text-foreground block">{col.name}</span>
-                </div>
+        <div className="hidden grid-cols-[1fr_8rem_8rem] gap-4 border-b border-border pb-2 text-sm text-muted-foreground sm:grid">
+          <span>Color</span>
+          <span>Light theme</span>
+          <span>Dark theme</span>
+        </div>
+        <ul>
+          {colors.map((color) => (
+            <li
+              key={color.token}
+              className="grid grid-cols-2 items-center gap-x-4 gap-y-3 border-b border-border py-4 sm:grid-cols-[1fr_8rem_8rem]"
+            >
+              <div className="col-span-2 sm:col-span-1">
+                <span className="block font-medium text-foreground">{color.name}</span>
+                <code className="text-sm text-muted-foreground">{color.token}</code>
               </div>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-2 mb-3">
-            <IconStack2 className="w-4 h-4 text-muted-foreground" />
-            <h3 className="text-base sm:text-lg font-bold text-foreground">
-              Neutral Shades
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            {[
-              { name: "Black", hex: "#000000", role: "Dark Canvas", text: "text-white", border: "border-white/10" },
-              { name: "Dark Surface", hex: "#0B0F19", role: "Dark Cards", text: "text-white", border: "border-white/10" },
-              { name: "Light Gray", hex: "#F9FAFB", role: "Light Cards", text: "text-gray-900", border: "border-gray-200" },
-              { name: "White", hex: "#FFFFFF", role: "Light Canvas", text: "text-gray-900", border: "border-gray-200" },
-            ].map((col) => (
-              <div key={col.hex} className="flex flex-col gap-1.5">
-                <div
-                  className={`h-20 sm:h-24 rounded-2xl shadow-sm border p-3 flex flex-col justify-between ${col.border} ${col.text}`}
-                  style={{ backgroundColor: col.hex }}
-                >
-                  <span className="text-[10px] font-mono opacity-70">{col.role}</span>
-                  <span className="text-xs font-mono font-bold">{col.hex}</span>
+              {(["light", "dark"] as const).map((theme) => (
+                <div key={theme} className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={`${theme} h-8 w-8 shrink-0 rounded-lg border border-foreground/10 ${color.swatch}`}
+                  />
+                  <span className="sr-only">{theme} theme</span>
+                  <code className="text-sm tabular-nums text-foreground">{color[theme]}</code>
                 </div>
-                <div>
-                  <span className="text-xs font-semibold text-foreground block">{col.name}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </OrgCard>
+              ))}
+            </li>
+          ))}
+        </ul>
       </OrgContentSection>
 
-      {/* Section 3: Typography — Inter font hierarchy, weight conventions, and monospace terminal styling */}
-      <OrgContentSection
-        title="3. Typography"
-        description="The font choices we use across our web pages and documents."
-        id="typography"
-      >
-        <OrgCard>
-          <div className="flex items-center gap-2 mb-4">
-            <IconTypography className="w-4 h-4 text-primary" />
-            <h3 className="text-base sm:text-lg font-bold text-foreground">
-              Main Font: Inter
-            </h3>
-          </div>
-
-          <div className="space-y-3">
-            <div className="p-4 sm:p-5 rounded-2xl bg-background/60 border border-border/80">
-              <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono block mb-1">
-                Main Heading — Inter Extrabold
-              </span>
-              <p className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-                The FOSS Club at Delhi Technical Campus
-              </p>
+      <OrgContentSection title="Typography" description="Inter for everything we write, a monospace font for code." id="typography">
+        <dl className="divide-y divide-border border-y border-border">
+          {typeSamples.map((item) => (
+            <div key={item.label} className="py-5">
+              <dt className="mb-2 text-sm text-muted-foreground">{item.label}</dt>
+              <dd className={item.className}>{item.sample}</dd>
             </div>
-
-            <div className="p-4 sm:p-5 rounded-2xl bg-background/60 border border-border/80">
-              <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono block mb-1">
-                Section Heading — Inter Bold
-              </span>
-              <p className="text-lg sm:text-xl font-bold text-foreground">
-                Free and Open Source Software for Everyone
-              </p>
-            </div>
-
-            <div className="p-4 sm:p-5 rounded-2xl bg-background/60 border border-border/80">
-              <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono block mb-1">
-                Body Text — Inter Regular
-              </span>
-              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
-                We help students learn, build, and share open source software together.
-                Our workshops and events focus on programming, cybersecurity, and open hardware.
-              </p>
-            </div>
-
-            <div className="p-4 sm:p-5 rounded-2xl bg-background/60 border border-border/80">
-              <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono block mb-1">
-                Monospace — Code and Terminal
-              </span>
-              <p className="font-mono text-xs sm:text-sm text-primary">
-                git clone https://github.com/thefossclub/thefossclub.github.io.git
-              </p>
-            </div>
-          </div>
-        </OrgCard>
+          ))}
+        </dl>
       </OrgContentSection>
 
-      {/* Section 4: Official Assets — Direct downloads for high-resolution WebP and ICO files in /public */}
-      <OrgContentSection
-        title="4. Download Brand Assets"
-        description="Official logo files and icons ready for download."
-        id="downloads"
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <OrgContentSection title="Downloads" description="Official logo files and icons." id="downloads">
+        <ul className="divide-y divide-border border-y border-border">
           {brandAssets.map((asset) => (
-            <OrgCard key={asset.filename} className="flex flex-col justify-between">
+            <li key={asset.filename} className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
-                    {asset.format}
-                  </span>
-                  <span className="text-[11px] text-muted-foreground font-mono">{asset.filename}</span>
-                </div>
-                <h3 className="text-base font-bold text-foreground mb-1">{asset.name}</h3>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
-                  {asset.desc}
-                </p>
+                <span className="block font-medium text-foreground">{asset.name}</span>
+                <p className="text-sm text-muted-foreground">{asset.desc}</p>
+                <span className="mt-1 block font-mono text-sm text-muted-foreground">
+                  {asset.format} · {asset.filename}
+                </span>
               </div>
-
               <a
                 href={asset.href}
                 download={asset.filename}
-                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border bg-background hover:bg-card hover:border-primary/40 text-foreground transition-ui"
+                className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-ui hover:border-primary/40 hover:text-primary sm:self-center"
               >
-                <IconDownload className="w-4 h-4 text-primary" />
-                <span>Download File</span>
+                <IconDownload className="h-4 w-4" />
+                Download
               </a>
-            </OrgCard>
+            </li>
           ))}
-        </div>
+        </ul>
       </OrgContentSection>
-
     </main>
   )
 }

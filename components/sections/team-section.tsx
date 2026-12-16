@@ -8,7 +8,7 @@ function Group({ title, people, open }: { title: string; people: Person[]; open?
   return (
     <details open={open} className="group/team mb-8 sm:mb-12">
       <summary className="mb-6 flex cursor-pointer list-none items-center justify-between md:mb-8 [&::-webkit-details-marker]:hidden">
-        <h3 className="text-xl sm:text-2xl font-bold text-primary">{title}</h3>
+        <h3 className="text-xl sm:text-2xl font-semibold text-primary">{title}</h3>
         <span className="flex items-center gap-2 rounded-full bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground sm:px-4 sm:py-2 sm:text-sm">
           <span className="group-open/team:hidden">Expand</span>
           <span className="hidden group-open/team:inline">Collapse</span>

@@ -301,7 +301,7 @@ export default function ResourcesPage() {
       {/* Resource Pack Intro */}
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-foreground tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 text-foreground tracking-tight">
             Ultimate Resource Pack for Tech Beginners
           </h1>
 
@@ -362,7 +362,7 @@ export default function ResourcesPage() {
         <div className="space-y-4 sm:space-y-6">
           {programmingLanguages.map((lang) => (
             <OrgCard key={lang.name}>
-              <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground">
+              <h3 className="text-lg sm:text-xl font-semibold mb-3 text-foreground">
                 {lang.name}
               </h3>
               <ResourceList items={lang.items} />
@@ -380,7 +380,7 @@ export default function ResourcesPage() {
         <div className="space-y-4 sm:space-y-6">
           {gameDev3D.map((engine) => (
             <OrgCard key={engine.name}>
-              <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground">
+              <h3 className="text-lg sm:text-xl font-semibold mb-3 text-foreground">
                 {engine.name}
               </h3>
               <ResourceList items={engine.items} />
@@ -397,7 +397,7 @@ export default function ResourcesPage() {
       >
         <div className="space-y-4 sm:space-y-6">
           <OrgCard>
-            <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground">
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 text-foreground">
               Frontend Development (HTML, CSS, JavaScript)
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground mb-4">
@@ -407,7 +407,7 @@ export default function ResourcesPage() {
           </OrgCard>
 
           <OrgCard>
-            <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground">
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 text-foreground">
               Frontend Frameworks (React, Angular, Vue.js)
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground mb-4">
@@ -417,7 +417,7 @@ export default function ResourcesPage() {
           </OrgCard>
 
           <OrgCard>
-            <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground">
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 text-foreground">
               Backend Development (Node.js and Express)
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground mb-4">

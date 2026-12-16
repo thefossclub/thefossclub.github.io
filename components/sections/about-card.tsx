@@ -23,7 +23,7 @@ export default function AboutCard() {
         and mentoring students to achieve excellence in various fields of Computer Science.
       </p>
 
-      <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">Core Pillars</h3>
+      <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">Core Pillars</h3>
       <ul className="space-y-2 sm:space-y-3 md:space-y-4 text-foreground">
         <li className="p-3 md:p-4 bg-primary/5 dark:bg-primary/10 rounded-2xl border border-primary/20 text-sm sm:text-base">
           <strong className="text-foreground mr-1">Open Source:</strong> The FOSS Club promotes open-source software,

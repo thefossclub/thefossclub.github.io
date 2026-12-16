@@ -29,7 +29,7 @@ export default function SiteFooter() {
         <div className="flex flex-col items-center gap-8 text-center md:flex-row md:items-start md:justify-between md:gap-12 md:text-left">
           <div className="flex max-w-sm flex-col items-center md:items-start">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-white">
+              <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-paper">
                 <img src="/LogoFOSS.webp" alt="" width={36} height={36} className="h-9 w-9 object-contain" />
               </span>
               <span className="text-lg font-bold text-foreground">The FOSS Club</span>

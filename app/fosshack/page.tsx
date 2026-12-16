@@ -34,7 +34,7 @@ export default function FosshackPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent" />
                 <span className="absolute bottom-2 left-5 text-6xl font-bold tracking-tight text-foreground">{edition.year}</span>
                 <div className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-background to-transparent" />
-                <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-xs font-medium text-white">{edition.edition}</span>
+                <span className="absolute left-5 top-5 rounded-full border border-on-scrim/20 bg-scrim/60 px-3 py-1 text-xs font-medium text-on-scrim">{edition.edition}</span>
               </div>
               <div className="flex flex-1 flex-col p-6 pt-3">
                 <div className="flex items-center gap-2 text-sm text-foreground/55">

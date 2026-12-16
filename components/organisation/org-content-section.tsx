@@ -32,7 +32,7 @@ export default function OrgContentSection({
     >
       <div className="container mx-auto max-w-5xl">
         <div className="mb-5 sm:mb-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
             {title}
           </h2>
           {description && (

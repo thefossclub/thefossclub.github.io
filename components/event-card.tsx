@@ -26,14 +26,14 @@ export default function EventCard({ title, date, description, image, link }: Eve
           className="w-full h-full object-cover transition-transform duration-300 ease-smooth group-hover:scale-[1.03]"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent pointer-events-none"></div>
       </div>
       <div className="p-6 flex-grow flex flex-col">
         <div className="flex items-center text-primary mb-2">
           <IconCalendar className="h-4 w-4 mr-2" />
           <span className="text-sm font-medium">{date}</span>
         </div>
-        <h3 className="text-2xl font-bold mb-3 text-foreground drop-shadow-sm line-clamp-2">
+        <h3 className="text-2xl font-semibold mb-3 text-foreground drop-shadow-sm line-clamp-2">
           {title}
         </h3>
         <p className="text-muted-foreground line-clamp-3">{description}</p>

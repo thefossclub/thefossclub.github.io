@@ -280,7 +280,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
           {selectedCard && (
             <div className="space-y-3 sm:space-y-4">
               <DialogHeader className="space-y-1 text-left pr-6">
-                <DialogTitle className="text-base sm:text-xl font-bold leading-snug text-foreground">
+                <DialogTitle className="text-base sm:text-xl font-semibold leading-snug text-foreground">
                   {selectedCard.title}
                 </DialogTitle>
                 <DialogDescription className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground">

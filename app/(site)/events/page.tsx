@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import PageHeading from "@/components/sections/page-heading"
 import Section from "@/components/sections/section"
-import EventCard from "@/components/event-card"
+import PastEvents from "@/components/past-events"
 import OCCScrollCard from "@/components/occ-scroll-card"
 import { Reveal } from "@/components/motion"
 import { IconArrowRight } from "@/components/icons"
@@ -35,7 +35,7 @@ export default function EventsPage() {
             />
           </div>
           <div className="flex flex-col justify-center gap-4 p-6 sm:p-10 md:w-2/5">
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-foreground">FOSS Hack</h3>
+            <h3 className="text-3xl sm:text-4xl font-semibold text-foreground">FOSS Hack</h3>
             <p className="text-muted-foreground">
               A month-long open source hackathon. Build something new, contribute to existing projects and learn from
               mentors. See the 2024, 2025 and 2026 editions.
@@ -49,19 +49,7 @@ export default function EventsPage() {
       </Section>
 
       <Section id="past-events" title="Past Events">
-        <Reveal className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {newestFirst.map((event, index) => (
-            <EventCard
-              key={event.title}
-              title={event.title}
-              date={event.date}
-              description={event.description}
-              image={event.image}
-              index={index}
-              link={event.link}
-            />
-          ))}
-        </Reveal>
+        <PastEvents events={newestFirst} />
       </Section>
 
       <Section id="occ" title="Open Community Calls">

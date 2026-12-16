@@ -12,7 +12,7 @@ export default function CodeOfConductPage() {
       {/* Document Intro: Sets welcoming baseline and foundational expectations for all club engagements */}
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-foreground tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 text-foreground tracking-tight">
             Code of Conduct
           </h1>
           <p className="text-base sm:text-lg md:text-xl leading-relaxed text-muted-foreground max-w-4xl">
@@ -36,7 +36,7 @@ export default function CodeOfConductPage() {
             welcomed and valued.
           </p>
 
-          <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
+          <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
             Who Should Follow This Code?
           </h3>
           <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -69,7 +69,7 @@ export default function CodeOfConductPage() {
         <div className="space-y-10">
           {/* Guideline 1: Professional communication across code reviews, discussion channels, and talks */}
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               1. Professional Conduct
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -94,7 +94,7 @@ export default function CodeOfConductPage() {
 
           {/* Guideline 2: Comprehensive inclusion criteria protecting diversity across all identities and skill levels */}
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               2. Inclusion and Respect for All
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -129,7 +129,7 @@ export default function CodeOfConductPage() {
 
           {/* Guideline 3: Explicit anti-harassment safeguards protecting psychological and physical safety */}
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               3. Harassment-Free Environment
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -155,7 +155,7 @@ export default function CodeOfConductPage() {
 
           {/* Guideline 4: Constructive technical critique focused on ideas rather than personal attacks */}
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               4. Appropriate Communication
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -180,7 +180,7 @@ export default function CodeOfConductPage() {
 
           {/* Guideline 5: Promoting mentorship, peer code reviews, and community-first teamwork */}
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               5. Collaboration and Support
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -205,7 +205,7 @@ export default function CodeOfConductPage() {
 
           {/* Guideline 6: Anti-disruption rules safeguarding presentations, workshops, and official channels */}
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               6. No Disruption or Unwanted Behavior
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -230,7 +230,7 @@ export default function CodeOfConductPage() {
 
           {/* Guideline 7: Standards for social media representation and external public communications */}
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               7. Responsible Social Media Use
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">

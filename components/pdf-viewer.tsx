@@ -64,7 +64,7 @@ function PdfPage({ pdf, pageNumber, width }: { pdf: PDFDocumentProxy; pageNumber
   return (
     <div
       ref={holderRef}
-      className="w-full overflow-hidden rounded-lg border border-border bg-white"
+      className="w-full overflow-hidden rounded-lg border border-border bg-paper"
       style={{ aspectRatio: `1 / ${ratio}` }}
     >
       <canvas ref={canvasRef} className="block h-full w-full" aria-label={`Page ${pageNumber}`} />

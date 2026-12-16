@@ -139,7 +139,7 @@ function TiltCard({
         rotateX,
         rotateY,
         transformPerspective: 1000,
-        boxShadow: "0 10px 30px -15px rgba(0, 0, 0, 0.5)",
+        boxShadow: "0 10px 30px -15px color-mix(in srgb, var(--color-shadow) 50%, transparent)",
       }}
       className={`group relative rounded-2xl border border-foreground/10 bg-background/85 will-change-transform ${className}`}
       {...motionProps}
@@ -862,7 +862,7 @@ export default function Home() {
             {sponsors.map((sponsor, index) => (
               <div
                 key={index}
-                className="rounded-2xl border border-foreground/10 bg-white p-4 flex items-center justify-center min-h-[70px] w-[calc(33.33%-12px)] sm:w-[calc(25%-18px)] shadow-sm"
+                className="rounded-2xl border border-foreground/10 bg-paper p-4 flex items-center justify-center min-h-[70px] w-[calc(33.33%-12px)] sm:w-[calc(25%-18px)] shadow-sm"
               >
                 {sponsor.url ? (
                   <Link

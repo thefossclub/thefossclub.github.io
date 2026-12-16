@@ -91,7 +91,7 @@ export default function SiteNavbar() {
         <nav className="flex items-center justify-between gap-4 md:gap-12" aria-label="Main">
           <div className="flex items-center min-w-0">
             <NavLink href="/" pathname={pathname} className={`flex items-center gap-2.5 min-w-0 text-base font-bold ${textColor}`}>
-              <span className="w-7 h-7 md:w-8 md:h-8 bg-white flex items-center justify-center flex-shrink-0 rounded-lg overflow-hidden">
+              <span className="w-7 h-7 md:w-8 md:h-8 bg-paper flex items-center justify-center flex-shrink-0 rounded-lg overflow-hidden">
                 <img src="/LogoFOSS.webp" alt="" width={32} height={32} className="w-7 h-7 md:w-8 md:h-8 object-contain" />
               </span>
               <span className="truncate">The FOSS Club</span>
@@ -107,15 +107,9 @@ export default function SiteNavbar() {
                     href={link.href}
                     pathname={pathname}
                     ariaCurrent={active ? "page" : undefined}
-                    className={`relative text-sm font-medium transition-ui hover:text-primary ${active ? "text-primary" : textColor}`}
+                    className={`text-sm font-medium transition-ui hover:text-foreground ${active ? "text-foreground" : "text-muted-foreground"}`}
                   >
                     {link.name}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-primary origin-center transition-ui duration-200 ${
-                        active ? "scale-x-100" : "scale-x-0"
-                      }`}
-                    />
                   </NavLink>
                 </li>
               )
@@ -172,8 +166,8 @@ export default function SiteNavbar() {
                   pathname={pathname}
                   onClick={closeMenu}
                   ariaCurrent={active ? "page" : undefined}
-                  className={`block rounded-2xl px-4 py-3 text-lg font-medium transition-ui hover:text-primary ${
-                    active ? "text-primary" : ""
+                  className={`block rounded-2xl px-4 py-3 text-lg font-medium transition-ui hover:text-foreground ${
+                    active ? "text-foreground" : "text-muted-foreground"
                   }`}
                 >
                   {link.name}

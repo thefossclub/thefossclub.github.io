@@ -1,4 +1,5 @@
-:root {
+:root,
+.light {
   --color-background: #fafafa;
   --color-foreground: #18181b;
   --color-card: #ffffff;
@@ -17,6 +18,11 @@
   --color-destructive-foreground: #ffffff;
 
   --color-ring: var(--color-primary);
+
+  --color-paper: #ffffff;
+  --color-scrim: #000000;
+  --color-on-scrim: #ffffff;
+  --color-shadow: #000000;
 }
 
 .dark {
