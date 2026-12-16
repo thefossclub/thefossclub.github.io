@@ -30,6 +30,38 @@
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
 
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--type-display-leading);
+  --text-display--letter-spacing: var(--type-display-tracking);
+  --text-display--font-weight: var(--type-display-weight);
+  --text-h1: var(--type-h1);
+  --text-h1--line-height: var(--type-h1-leading);
+  --text-h1--letter-spacing: var(--type-h1-tracking);
+  --text-h1--font-weight: var(--type-heading-weight);
+  --text-h2: var(--type-h2);
+  --text-h2--line-height: var(--type-h2-leading);
+  --text-h2--letter-spacing: var(--type-h2-tracking);
+  --text-h2--font-weight: var(--type-heading-weight);
+  --text-h3: var(--type-h3);
+  --text-h3--line-height: var(--type-h3-leading);
+  --text-h3--letter-spacing: var(--type-h3-tracking);
+  --text-h3--font-weight: var(--type-heading-weight);
+  --text-h4: var(--type-h4);
+  --text-h4--line-height: var(--type-h4-leading);
+  --text-h4--font-weight: var(--type-heading-weight);
+  --text-lead: var(--type-lead);
+  --text-lead--line-height: var(--type-lead-leading);
+  --text-body: var(--type-body);
+  --text-body--line-height: var(--type-body-leading);
+  --text-small: var(--type-small);
+  --text-small--line-height: var(--type-small-leading);
+  --text-caption: var(--type-caption);
+  --text-caption--line-height: var(--type-caption-leading);
+
+  --container-lead: var(--measure-lead);
+  --container-prose: var(--measure-prose);
+
+
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -117,6 +149,15 @@ html {
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: var(--grid-size) var(--grid-size);
   mask-image: radial-gradient(ellipse 120% 100% at 50% 0%, black 40%, transparent 100%);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
 }
 
 .reveal {

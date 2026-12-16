@@ -26,7 +26,7 @@ export default function ResourcesPreview() {
             href={`/resources/#${category.id}`}
             className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-ui hover:border-primary/40"
           >
-            <h3 className="font-semibold text-foreground transition-ui group-hover:text-primary">{category.title}</h3>
+            <h3 className="text-h4 text-foreground transition-ui group-hover:text-primary">{category.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{category.desc}</p>
           </Link>
         ))}

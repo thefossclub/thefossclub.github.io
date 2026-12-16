@@ -24,7 +24,7 @@ export default function Home() {
       >
         <HeroIcons />
         <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
-          <h1 className="mb-6 text-4xl font-bold tracking-tight leading-[1.1] text-foreground sm:text-5xl md:text-6xl lg:text-7xl pb-2">
+          <h1 className="mb-6 text-display text-foreground">
             The FOSS Club
           </h1>
           <p className="mb-8 max-w-2xl text-base leading-relaxed text-foreground sm:text-lg md:text-xl">
@@ -100,8 +100,8 @@ export default function Home() {
 
       <Section id="join">
         <Reveal className="mx-auto max-w-2xl rounded-3xl border border-border bg-card p-6 text-center sm:p-10">
-          <h2 className="text-3xl sm:text-4xl font-semibold text-foreground pb-2">Want to join?</h2>
-          <p className="mt-4 text-base sm:text-lg text-foreground">
+          <h2 className="text-h2 text-foreground">Want to join?</h2>
+          <p className="mt-4 text-lead text-foreground">
             Anyone curious about open source is welcome, no experience needed.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">

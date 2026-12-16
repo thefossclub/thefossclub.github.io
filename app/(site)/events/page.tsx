@@ -34,7 +34,7 @@ export default function EventsPage() {
             />
           </div>
           <div className="flex flex-col justify-center gap-4 p-6 sm:p-10 md:w-2/5">
-            <h3 className="text-3xl sm:text-4xl font-semibold text-foreground">FOSS Hack</h3>
+            <h3 className="text-h2 text-foreground">FOSS Hack</h3>
             <p className="text-muted-foreground">
               A month-long open source hackathon. Build something new, contribute to existing projects and learn from
               mentors. See the 2024, 2025 and 2026 editions.

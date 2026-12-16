@@ -17,7 +17,7 @@ export default function ProjectCard({ title, description, link, index }: Project
     >
       <div className="h-full flex flex-col">
         <h3 
-          className="text-2xl font-semibold mb-3 text-foreground"
+          className="text-h3 mb-3 text-foreground"
         >
           {title}
         </h3>

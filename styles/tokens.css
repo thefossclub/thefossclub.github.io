@@ -1,4 +1,41 @@
 :root {
+  --type-display: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --type-display-leading: 1.05;
+  --type-display-tracking: -0.03em;
+  --type-display-weight: 700;
+
+  --type-h1: clamp(2.25rem, 1.75rem + 2vw, 3rem);
+  --type-h1-leading: 1.1;
+  --type-h1-tracking: -0.02em;
+
+  --type-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  --type-h2-leading: 1.15;
+  --type-h2-tracking: -0.02em;
+
+  --type-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --type-h3-leading: 1.25;
+  --type-h3-tracking: -0.01em;
+
+  --type-h4: 1.125rem;
+  --type-h4-leading: 1.4;
+
+  --type-heading-weight: 600;
+
+  --type-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  --type-lead-leading: 1.6;
+  --type-body: 1rem;
+  --type-body-leading: 1.6;
+  --type-small: 0.875rem;
+  --type-small-leading: 1.5;
+  --type-caption: 0.75rem;
+  --type-caption-leading: 1.4;
+
+  --measure-lead: 42rem;
+  --measure-prose: 68ch;
+
+  --space-section: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  --space-title: clamp(2.5rem, 2rem + 2vw, 3rem);
+
   --duration-enter: 400ms;
   --reveal-rise: 8px;
 }

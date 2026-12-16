@@ -11,7 +11,7 @@ export default function CodeOfConductPage() {
     <main className="relative min-h-screen text-foreground">
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 text-foreground tracking-tight">
+          <h1 className="text-h1 mb-4 text-foreground">
             Code of Conduct
           </h1>
           <p className="text-base sm:text-lg md:text-xl leading-relaxed text-muted-foreground max-w-4xl">
@@ -34,7 +34,7 @@ export default function CodeOfConductPage() {
             welcomed and valued.
           </p>
 
-          <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
+          <h3 className="text-h3 mb-4 text-foreground">
             Who Should Follow This Code?
           </h3>
           <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -65,7 +65,7 @@ export default function CodeOfConductPage() {
       <OrgContentSection title="Guidelines">
         <div className="space-y-10">
           <div>
-            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
+            <h3 className="text-h3 mb-4 text-foreground">
               1. Professional Conduct
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -89,7 +89,7 @@ export default function CodeOfConductPage() {
           </div>
 
           <div>
-            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
+            <h3 className="text-h3 mb-4 text-foreground">
               2. Inclusion and Respect for All
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -123,7 +123,7 @@ export default function CodeOfConductPage() {
           </div>
 
           <div>
-            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
+            <h3 className="text-h3 mb-4 text-foreground">
               3. Harassment-Free Environment
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -148,7 +148,7 @@ export default function CodeOfConductPage() {
           </div>
 
           <div>
-            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
+            <h3 className="text-h3 mb-4 text-foreground">
               4. Appropriate Communication
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -172,7 +172,7 @@ export default function CodeOfConductPage() {
           </div>
 
           <div>
-            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
+            <h3 className="text-h3 mb-4 text-foreground">
               5. Collaboration and Support
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -196,7 +196,7 @@ export default function CodeOfConductPage() {
           </div>
 
           <div>
-            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
+            <h3 className="text-h3 mb-4 text-foreground">
               6. No Disruption or Unwanted Behavior
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -220,7 +220,7 @@ export default function CodeOfConductPage() {
           </div>
 
           <div>
-            <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
+            <h3 className="text-h3 mb-4 text-foreground">
               7. Responsible Social Media Use
             </h3>
             <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">

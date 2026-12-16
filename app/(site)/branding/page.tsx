@@ -26,26 +26,25 @@ const colors = [
 ]
 
 const typeSamples = [
+  { label: "Display, hero only", sample: "The FOSS Club", className: "text-display text-foreground" },
+  { label: "Heading 1, page titles", sample: "Code of Conduct", className: "text-h1 text-foreground" },
+  { label: "Heading 2, section titles", sample: "Latest Events", className: "text-h2 text-foreground" },
+  { label: "Heading 3, card and subsection titles", sample: "Unlocking TUX: Linux Installation Party", className: "text-h3 text-foreground" },
   {
-    label: "Headings, Inter Semibold",
-    sample: "The FOSS Club at Delhi Technical Campus",
-    className: "text-2xl sm:text-3xl font-semibold text-foreground",
+    label: "Lead, intros under titles",
+    sample: "Hackathons, workshops, talks and community calls.",
+    className: "text-lead text-muted-foreground",
   },
   {
-    label: "Subheadings, Inter Semibold",
-    sample: "Free and Open Source Software for Everyone",
-    className: "text-lg sm:text-xl font-semibold text-foreground",
-  },
-  {
-    label: "Body text, Inter Regular",
+    label: "Body",
     sample:
       "We help students learn, build and share open source software together. Our workshops and events focus on programming, cybersecurity and open hardware.",
-    className: "text-base leading-relaxed text-foreground",
+    className: "text-body text-foreground",
   },
   {
     label: "Code and terminal, system monospace",
     sample: "git clone https://github.com/thefossclub/thefossclub.github.io.git",
-    className: "font-mono text-sm text-foreground break-all",
+    className: "font-mono text-small text-foreground break-all",
   },
 ]
 
@@ -99,7 +98,7 @@ export default function BrandingPage() {
     <main className="relative min-h-screen text-foreground">
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 text-foreground tracking-tight">
+          <h1 className="text-h1 mb-4 text-foreground">
             Branding and Assets
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
@@ -156,7 +155,7 @@ export default function BrandingPage() {
         </ul>
       </OrgContentSection>
 
-      <OrgContentSection title="Typography" description="Inter for everything we write, a monospace font for code." id="typography">
+      <OrgContentSection title="Typography" description="Inter for everything we write, a monospace font for code. Sizes come from the type tokens in tokens.css." id="typography">
         <dl className="divide-y divide-border border-y border-border">
           {typeSamples.map((item) => (
             <div key={item.label} className="py-5">

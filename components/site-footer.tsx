@@ -57,7 +57,7 @@ export default function SiteFooter() {
           <nav aria-label="Footer" className="grid grid-cols-2 gap-12 sm:gap-16">
             {columns.map((column) => (
               <div key={column.title}>
-                <h3 className="text-sm font-semibold text-foreground">{column.title}</h3>
+                <h3 className="text-small font-semibold text-foreground">{column.title}</h3>
                 <ul className="mt-3 space-y-2 text-sm">
                   {column.links.map((link) => (
                     <li key={link.name}>

@@ -27,7 +27,7 @@ export default function FaqSection() {
         <div key={faq.q} className="rounded-3xl overflow-hidden border border-border bg-card shadow-md">
           <details className="group">
             <summary className="flex items-center justify-between p-4 md:p-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground">{faq.q}</h3>
+              <h3 className="text-h4 text-foreground">{faq.q}</h3>
               <IconChevronDown className="h-5 w-5 shrink-0 text-primary transition-transform duration-200 ease-smooth group-open:rotate-180" />
             </summary>
             <div className="p-4 md:p-6 pt-0 border-t border-border text-sm sm:text-base">

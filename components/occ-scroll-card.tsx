@@ -220,7 +220,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
 
             <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-4 md:p-5 space-y-1.5 sm:space-y-3">
               <div className="space-y-1 sm:space-y-2">
-                <h3 className="text-xs sm:text-base md:text-lg font-semibold leading-snug text-foreground line-clamp-2">
+                <h3 className="text-h4 text-foreground line-clamp-2">
                   {card.title}
                 </h3>
 
@@ -265,7 +265,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
           {selectedCard && (
             <div className="space-y-3 sm:space-y-4">
               <div className="space-y-1 text-left pr-6">
-                <h2 className="text-base sm:text-xl font-semibold leading-snug text-foreground">
+                <h2 className="text-h3 text-foreground">
                   {selectedCard.title}
                 </h2>
                 <p className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
