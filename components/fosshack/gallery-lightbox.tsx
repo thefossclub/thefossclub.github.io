@@ -1,11 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import Modal from "@/components/ui/modal";
 
 interface GalleryLightboxProps {
   images: { src: string; alt: string }[];
@@ -21,9 +17,7 @@ export default function GalleryLightbox({
   const active = images[activeIndex];
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-5xl border-foreground/10 bg-background/95 p-0 overflow-hidden">
-        <DialogTitle className="sr-only">{active?.alt ?? "Event photograph"}</DialogTitle>
+    <Modal open onClose={onClose} label={active?.alt ?? "Event photograph"} className="max-w-5xl border-foreground/10 bg-background/95 p-0 overflow-hidden">
         <div className="relative w-full">
           <Image
             src={active.src}
@@ -37,7 +31,6 @@ export default function GalleryLightbox({
             {active.alt}
           </div>
         </div>
-      </DialogContent>
-    </Dialog>
+    </Modal>
   );
 }

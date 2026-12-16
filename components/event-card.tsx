@@ -44,8 +44,6 @@ export default function EventCard({ title, date, description, image, link }: Eve
   if (link) {
     const className =
       "block w-full h-full rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-    // FOSS Hack pages bring their own global stylesheet, so links into them
-    // do a full page load instead of a client-side navigation.
     if (link.startsWith("/fosshack")) {
       return (
         <a href={link} className={className}>

@@ -18,7 +18,6 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen overflow-hidden text-foreground">
-      {/* Hero */}
       <section
         id="home"
         className="relative z-10 flex min-h-[85vh] items-center justify-center overflow-hidden px-4 pt-28 pb-16"
@@ -65,7 +64,6 @@ export default function Home() {
       </section>
 
 
-      {/* Latest events */}
       <Section id="events" title="Latest Events">
         <Reveal>
           <CardRow seeAllHref="/events/" seeAllLabel="See all events">
@@ -84,7 +82,6 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      {/* Projects */}
       <Section id="projects" title="Our Projects">
         <Reveal>
           <CardRow seeAllHref="/projects/" seeAllLabel="See all projects">
@@ -101,7 +98,6 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      {/* Join */}
       <Section id="join">
         <Reveal className="mx-auto max-w-2xl rounded-3xl border border-border bg-card p-6 text-center sm:p-10">
           <h2 className="text-3xl sm:text-4xl font-semibold text-foreground pb-2">Want to join?</h2>

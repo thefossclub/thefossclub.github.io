@@ -3,7 +3,6 @@ import "./globals.css"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
-import { MotionProvider } from "@/components/motion"
 import SiteNavbar from "@/components/site-navbar"
 import SiteFooter from "@/components/site-footer"
 
@@ -43,9 +42,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <SiteNavbar />
-          <MotionProvider>
-            {children}
-          </MotionProvider>
+          {children}
           <SiteFooter />
         </ThemeProvider>
       </body>

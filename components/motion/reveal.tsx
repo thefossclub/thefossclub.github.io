@@ -1,20 +1,9 @@
 "use client"
 
-import { m, type HTMLMotionProps } from "framer-motion"
-import { VIEWPORT, fadeRise } from "@/lib/motion"
+import type { HTMLAttributes } from "react"
+import { useInView } from "@/hooks/use-in-view"
 
-type RevealTrigger = "view" | "mount"
-
-interface RevealProps extends HTMLMotionProps<"div"> {
-  trigger?: RevealTrigger
-}
-
-function triggerProps(trigger: RevealTrigger) {
-  return trigger === "mount"
-    ? { initial: "hidden", animate: "visible" }
-    : { initial: "hidden", whileInView: "visible", viewport: VIEWPORT }
-}
-
-export function Reveal({ trigger = "view", ...props }: RevealProps) {
-  return <m.div variants={fadeRise} {...triggerProps(trigger)} {...props} />
+export function Reveal({ className = "", ...props }: HTMLAttributes<HTMLDivElement>) {
+  const [ref, inView] = useInView<HTMLDivElement>({ once: true, rootMargin: "0px 0px -10% 0px" })
+  return <div ref={ref} data-visible={inView} className={`reveal ${className}`} {...props} />
 }

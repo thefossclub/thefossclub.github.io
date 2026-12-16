@@ -1,13 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog"
+import Modal from "@/components/ui/modal"
 import { IconCalendarEvent, IconChevronLeft, IconChevronRight, IconMicrophone, IconZoomIn } from "@/components/icons"
 
 export type OCCCardItem = {
@@ -86,14 +80,12 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
     const el = scrollRef.current
     if (!el) return
 
-    // Tolerance avoids false positives from fractional/snap offsets.
     const tolerance = 24
     const remainingRight = el.scrollWidth - (el.scrollLeft + el.clientWidth)
 
     setCanLeft(el.scrollLeft > tolerance)
     setCanRight(remainingRight > tolerance)
 
-    // Calculate active card index based on scroll position
     const children = Array.from(el.children) as HTMLElement[]
     if (children.length > 0) {
       const scrollCenter = el.scrollLeft + el.clientWidth / 2
@@ -115,7 +107,6 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
     const el = scrollRef.current
     if (!el) return
 
-    // Always start from the first card on fresh render.
     el.scrollLeft = 0
     checkScroll()
     window.requestAnimationFrame(checkScroll)
@@ -129,7 +120,6 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
     const offset = direction === "left" ? -scrollRef.current.clientWidth * 0.75 : scrollRef.current.clientWidth * 0.75
     scrollRef.current.scrollBy({ left: offset, behavior: "smooth" })
 
-    // Re-evaluate after smooth scroll settles.
     window.setTimeout(checkScroll, 350)
   }
 
@@ -141,7 +131,6 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
     }
   }
 
-  // Lightbox keyboard navigation
   const selectedIndex = selectedCard ? cards.findIndex((c) => c.id === selectedCard.id) : -1
   const hasPrev = selectedIndex > 0
   const hasNext = selectedIndex >= 0 && selectedIndex < cards.length - 1
@@ -166,11 +155,9 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
 
   return (
     <div className="relative w-full rounded-2xl">
-      {/* Edge gradient indicators */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-4 sm:w-6 bg-gradient-to-r from-background via-background/60 to-transparent" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-4 sm:w-6 bg-gradient-to-l from-background via-background/60 to-transparent" />
 
-      {/* Desktop/Tablet Arrow Controls */}
       {canLeft && (
         <button
           type="button"
@@ -193,7 +180,6 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
         </button>
       )}
 
-      {/* Carousel Track with smooth touch snap */}
       <div
         ref={scrollRef}
         onScroll={checkScroll}
@@ -202,9 +188,8 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
         {cards.map((card) => (
           <article
             key={card.id}
-            className="group flex flex-col w-[58vw] min-w-[190px] max-w-[220px] sm:w-[280px] sm:min-w-[280px] sm:max-w-[280px] md:w-[320px] md:min-w-[320px] md:max-w-[320px] flex-shrink-0 snap-start overflow-hidden rounded-xl sm:rounded-3xl border border-border bg-card shadow-md shadow-black/10 transition-ui duration-200 hover:border-primary/40"
+            className="group flex flex-col w-[58vw] min-w-[190px] max-w-[220px] sm:w-[280px] sm:min-w-[280px] sm:max-w-[280px] md:w-[320px] md:min-w-[320px] md:max-w-[320px] flex-shrink-0 snap-start overflow-hidden rounded-xl sm:rounded-3xl border border-border bg-card shadow-md shadow-shadow/10 transition-ui duration-200 hover:border-primary/40"
           >
-            {/* Poster flyer container with full A4 portrait aspect ratio (1587:2245) */}
             <div
               className="relative aspect-[1587/2245] w-full overflow-hidden bg-muted/20 cursor-pointer"
               onClick={() => setSelectedCard(card)}
@@ -225,16 +210,14 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
                 loading="lazy"
               />
 
-              {/* Click to enlarge overlay */}
-              <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0-[2px] transition-ui duration-200 group-hover:opacity-100">
-                <span className="flex items-center gap-1 rounded-full border border-white/20 bg-black/75 px-2 py-0.5 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-medium text-white shadow-lg">
+              <div className="absolute inset-0 flex items-center justify-center bg-scrim/40 opacity-0 transition-ui duration-200 group-hover:opacity-100">
+                <span className="flex items-center gap-1 rounded-full border border-on-scrim/20 bg-scrim/75 px-2 py-0.5 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-medium text-on-scrim shadow-lg">
                   <IconZoomIn className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-primary" />
                   View Full Flyer
                 </span>
               </div>
             </div>
 
-            {/* Card Information scaled for mobile */}
             <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-4 md:p-5 space-y-1.5 sm:space-y-3">
               <div className="space-y-1 sm:space-y-2">
                 <h3 className="text-xs sm:text-base md:text-lg font-semibold leading-snug text-foreground line-clamp-2">
@@ -256,7 +239,6 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
         ))}
       </div>
 
-      {/* Mobile Pagination Indicator Dots */}
       <div className="flex items-center justify-center gap-1.5 pt-4 sm:hidden">
         {cards.map((card, idx) => (
           <button
@@ -274,23 +256,25 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
         ))}
       </div>
 
-      {/* Lightbox Modal for Full Flyer */}
-      <Dialog open={!!selectedCard} onOpenChange={(open) => !open && setSelectedCard(null)}>
-        <DialogContent className="w-[94vw] max-w-2xl max-h-[90vh] overflow-y-auto p-4 sm:p-6 bg-card border-border rounded-2xl">
+      <Modal
+        open={!!selectedCard}
+        onClose={() => setSelectedCard(null)}
+        label={selectedCard?.title ?? "Community call"}
+        className="w-[94vw] max-w-2xl max-h-[90vh] overflow-y-auto p-4 sm:p-6 bg-card border-border rounded-2xl"
+      >
           {selectedCard && (
             <div className="space-y-3 sm:space-y-4">
-              <DialogHeader className="space-y-1 text-left pr-6">
-                <DialogTitle className="text-base sm:text-xl font-semibold leading-snug text-foreground">
+              <div className="space-y-1 text-left pr-6">
+                <h2 className="text-base sm:text-xl font-semibold leading-snug text-foreground">
                   {selectedCard.title}
-                </DialogTitle>
-                <DialogDescription className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
+                </h2>
+                <p className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
                   <IconCalendarEvent className="h-3.5 w-3.5 text-primary shrink-0" />
                   <span>{selectedCard.date}</span>
-                </DialogDescription>
-              </DialogHeader>
+                </p>
+              </div>
 
-              {/* Full flyer image */}
-              <div className="relative mx-auto aspect-[1587/2245] w-full max-h-[48vh] sm:max-h-[60vh] overflow-hidden rounded-xl border border-border/80 bg-black/5 dark:bg-black/20 shadow-lg">
+              <div className="relative mx-auto aspect-[1587/2245] w-full max-h-[48vh] sm:max-h-[60vh] overflow-hidden rounded-xl border border-border/80 bg-muted shadow-lg">
                 <img
                   src={selectedCard.image}
                   alt={selectedCard.title}
@@ -298,13 +282,11 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
                 />
               </div>
 
-              {/* Speakers list in modal */}
               <div className="flex items-start gap-1.5 text-xs sm:text-sm text-muted-foreground pt-1">
                 <IconMicrophone className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-primary" />
                 <span>{selectedCard.speakers}</span>
               </div>
 
-              {/* Modal Navigation Footer */}
               <div className="flex items-center justify-between border-t border-border/60 pt-2.5 sm:pt-3">
                 <button
                   type="button"
@@ -330,8 +312,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
               </div>
             </div>
           )}
-        </DialogContent>
-      </Dialog>
+      </Modal>
     </div>
   )
 }

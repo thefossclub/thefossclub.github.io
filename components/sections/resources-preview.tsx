@@ -2,7 +2,6 @@ import Link from "next/link"
 import { Reveal } from "@/components/motion"
 import { IconArrowRight } from "@/components/icons"
 
-// A short look at the /resources page. Each card jumps to its section there.
 const categories = [
   { title: "Programming Languages", id: "programming-languages", desc: "Books, courses and practice sites for core languages." },
   { title: "Web Development", id: "web-development", desc: "HTML, CSS, JavaScript, frameworks and backend APIs." },

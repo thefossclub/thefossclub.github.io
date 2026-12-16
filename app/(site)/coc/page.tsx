@@ -9,7 +9,6 @@ export const metadata = {
 export default function CodeOfConductPage() {
   return (
     <main className="relative min-h-screen text-foreground">
-      {/* Document Intro: Sets welcoming baseline and foundational expectations for all club engagements */}
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 text-foreground tracking-tight">
@@ -26,7 +25,6 @@ export default function CodeOfConductPage() {
         </div>
       </section>
 
-      {/* Purpose & Scope: Establishes binding standards for members, leadership, contributors, and event attendees */}
       <OrgContentSection title="Purpose">
         <div>
           <p className="text-base sm:text-lg leading-relaxed text-foreground mb-6">
@@ -64,10 +62,8 @@ export default function CodeOfConductPage() {
         </div>
       </OrgContentSection>
 
-      {/* Community Guidelines: Actionable behavioral standards for both virtual channels and in-person events */}
       <OrgContentSection title="Guidelines">
         <div className="space-y-10">
-          {/* Guideline 1: Professional communication across code reviews, discussion channels, and talks */}
           <div>
             <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               1. Professional Conduct
@@ -92,7 +88,6 @@ export default function CodeOfConductPage() {
             </p>
           </div>
 
-          {/* Guideline 2: Comprehensive inclusion criteria protecting diversity across all identities and skill levels */}
           <div>
             <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               2. Inclusion and Respect for All
@@ -127,7 +122,6 @@ export default function CodeOfConductPage() {
             </p>
           </div>
 
-          {/* Guideline 3: Explicit anti-harassment safeguards protecting psychological and physical safety */}
           <div>
             <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               3. Harassment-Free Environment
@@ -153,7 +147,6 @@ export default function CodeOfConductPage() {
             </p>
           </div>
 
-          {/* Guideline 4: Constructive technical critique focused on ideas rather than personal attacks */}
           <div>
             <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               4. Appropriate Communication
@@ -178,7 +171,6 @@ export default function CodeOfConductPage() {
             </p>
           </div>
 
-          {/* Guideline 5: Promoting mentorship, peer code reviews, and community-first teamwork */}
           <div>
             <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               5. Collaboration and Support
@@ -203,7 +195,6 @@ export default function CodeOfConductPage() {
             </p>
           </div>
 
-          {/* Guideline 6: Anti-disruption rules safeguarding presentations, workshops, and official channels */}
           <div>
             <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               6. No Disruption or Unwanted Behavior
@@ -228,7 +219,6 @@ export default function CodeOfConductPage() {
             </p>
           </div>
 
-          {/* Guideline 7: Standards for social media representation and external public communications */}
           <div>
             <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-foreground">
               7. Responsible Social Media Use
@@ -255,7 +245,6 @@ export default function CodeOfConductPage() {
         </div>
       </OrgContentSection>
 
-      {/* Incident Intake: Multi-channel reporting mechanisms routed to leadership and faculty coordinator */}
       <OrgContentSection title="Reporting Violations">
         <div>
           <p className="text-base sm:text-lg leading-relaxed text-foreground mb-6">
@@ -298,7 +287,6 @@ export default function CodeOfConductPage() {
         </div>
       </OrgContentSection>
 
-      {/* Enforcement Protocol: Standard progressive discipline actions taken by club leadership */}
       <OrgContentSection title="Consequences of Misconduct">
         <div>
           <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
@@ -321,7 +309,6 @@ export default function CodeOfConductPage() {
         </div>
       </OrgContentSection>
 
-      {/* Attribution & Legal Licensing: CC BY-SA 3.0 license and GNOME Code of Conduct upstream attribution */}
       <OrgContentSection title="License and Attribution">
         <div>
           <p className="text-base sm:text-lg leading-relaxed text-foreground mb-6">

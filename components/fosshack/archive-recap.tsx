@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { LazyMotion, domAnimation, m, useMotionValue, useSpring, type MotionProps } from "framer-motion"
-import { useInView } from "react-intersection-observer"
+import { useInView } from "@/hooks/use-in-view"
 import { useEffect, useState } from "react"
 import dynamic from "next/dynamic"
 import type { FosshackEdition } from "@/lib/fosshack-data"
@@ -71,7 +71,7 @@ function TiltCard({
 }
 
 function Section({ id, immediate = false, className = "flex min-h-screen items-center justify-center p-4 py-10 sm:p-8", children }: { id: string; immediate?: boolean; className?: string; children: React.ReactNode }) {
-  const [ref, inView] = useInView({ triggerOnce: false, threshold: 0 })
+  const [ref, inView] = useInView({ once: false, threshold: 0 })
 
   return (
     <m.section
@@ -88,12 +88,12 @@ function Section({ id, immediate = false, className = "flex min-h-screen items-c
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  const [ref, inView] = useInView({ triggerOnce: false, threshold: 0.5 })
+  const [ref, inView] = useInView({ once: false, threshold: 0.5 })
   return <m.h2 ref={ref} initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }} transition={{ duration: 1, ease: [0.6, -0.05, 0.01, 0.99] }} className="mb-12 text-center text-5xl font-bold text-foreground">{children}</m.h2>
 }
 
 function Deferred({ id, activeHash, children }: { id: string; activeHash: string; children: React.ReactNode }) {
-  const [ref, inView] = useInView({ triggerOnce: true, rootMargin: "600px 0px" })
+  const [ref, inView] = useInView({ once: true, rootMargin: "600px 0px" })
   const requested = activeHash === `#${id}`
   const visible = inView || Boolean(activeHash)
 

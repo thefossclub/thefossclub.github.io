@@ -1,10 +1,3 @@
-// Every icon on the site comes from here. Import from "@/components/icons",
-// never straight from a package.
-//
-// UI icons (arrows, menu, calendar...) come from Tabler.
-// Brand logos come from Font Awesome Free by Fonticons, Inc.
-// (https://fontawesome.com), licensed CC BY 4.0. We only use its icon data,
-// rendered as plain SVG below, so there's no Font Awesome runtime or CSS.
 import type { SVGProps } from "react"
 import {
   faArchLinux,

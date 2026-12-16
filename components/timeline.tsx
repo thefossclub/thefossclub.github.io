@@ -33,23 +33,19 @@ export default function Timeline({ events }: TimelineProps) {
 
   return (
     <div ref={trackRef} className="relative w-full max-w-5xl mx-auto px-4">
-      {/* Desktop */}
       <div className="hidden md:block">
         <div className="relative pt-24 pb-4">
-          {/* The line */}
           <div className="relative h-[2px]">
             <div
               className="absolute inset-0 bg-gradient-to-r from-primary/20 via-primary to-primary origin-left transition-transform duration-700 ease-smooth"
               style={{ transform: visible ? "scaleX(1)" : "scaleX(0)" }}
             />
-            {/* Glow behind the line */}
             <div
               className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/50 to-primary/80 origin-left transition-transform duration-700 ease-smooth"
               style={{ transform: visible ? "scaleX(1)" : "scaleX(0)" }}
             />
           </div>
 
-          {/* Dots + labels positioned absolutely over the line */}
           {events.map((event, i) => {
             const isLast = i === events.length - 1
             const pct = events.length === 1 ? 50 : (i / (events.length - 1)) * 100
@@ -66,7 +62,6 @@ export default function Timeline({ events }: TimelineProps) {
                   transitionDelay: `${200 + i * 60}ms`,
                 }}
               >
-                {/* Label */}
                 <div className="text-center mb-3 whitespace-nowrap">
                   <span className="text-[11px] font-semibold tracking-widest text-primary uppercase">
                     {event.year}
@@ -76,7 +71,6 @@ export default function Timeline({ events }: TimelineProps) {
                   </span>
                 </div>
 
-                {/* Dot */}
                 <div className="relative flex items-center justify-center">
                   <span
                     className={`block rounded-full ${isLast ? "w-4 h-4" : "w-2.5 h-2.5"} bg-primary`}
@@ -93,10 +87,8 @@ export default function Timeline({ events }: TimelineProps) {
         </div>
       </div>
 
-      {/* Mobile: vertical */}
       <div className="md:hidden">
         <div className="relative ml-3">
-          {/* Vertical line */}
           <div
             className="absolute left-0 top-0 bottom-0 w-[2px] origin-top transition-transform duration-700 ease-smooth"
             style={{ transform: visible ? "scaleY(1)" : "scaleY(0)" }}
@@ -118,7 +110,6 @@ export default function Timeline({ events }: TimelineProps) {
                   transitionDelay: `${200 + i * 60}ms`,
                 }}
               >
-                {/* Dot */}
                 <div className="absolute left-0 top-1 -translate-x-1/2 flex items-center justify-center">
                   <span
                     className={`block rounded-full ${isLast ? "w-3.5 h-3.5" : "w-2 h-2"} bg-primary`}
@@ -130,7 +121,6 @@ export default function Timeline({ events }: TimelineProps) {
                   )}
                 </div>
 
-                {/* Label */}
                 <div>
                   <span className="text-[11px] font-semibold tracking-widest text-primary uppercase">
                     {event.year}

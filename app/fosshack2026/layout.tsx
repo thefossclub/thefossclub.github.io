@@ -1,3 +1,5 @@
+import MotionProvider from "@/components/motion/motion-provider";
+
 export const metadata = {
   title: "FOSS Hack 2026 Recap",
   description:
@@ -9,5 +11,5 @@ export default function Fosshack2026Layout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return <MotionProvider>{children}</MotionProvider>;
 }

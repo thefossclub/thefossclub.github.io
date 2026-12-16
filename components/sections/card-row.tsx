@@ -5,9 +5,6 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { IconArrowRight, IconChevronLeft, IconChevronRight } from "@/components/icons"
 
-// A row of cards that scrolls sideways with arrow buttons and ends with a
-// "See all" card. Smooth scrolling only happens on click: a CSS smooth scroll
-// with snapping scrolls the row on load and stops Chrome from measuring LCP.
 export default function CardRow({
   children,
   seeAllHref,
@@ -51,7 +48,6 @@ export default function CardRow({
   const button =
     "flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-ui hover:border-primary/50 hover:text-primary disabled:pointer-events-none disabled:opacity-30"
 
-  // Fade the edge that still has more cards behind it.
   const fade =
     canPrev && canNext
       ? "[mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]"

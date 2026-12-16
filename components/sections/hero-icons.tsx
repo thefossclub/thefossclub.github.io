@@ -15,11 +15,6 @@ import {
 
 import type React from "react"
 
-// Open source logos drifting on both sides of the hero. Pure CSS animation,
-// hidden on small screens and stopped for people who prefer reduced motion.
-// Positions are measured from the centre of the hero, so the logos stay close
-// to the text on any wide screen. Bigger and brighter means more important;
-// smaller and fainter ones sit further back.
 type Item = {
   Icon: (props: React.SVGProps<SVGSVGElement>) => React.ReactNode
   label: string

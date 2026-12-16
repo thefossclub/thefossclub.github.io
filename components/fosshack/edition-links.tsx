@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { fosshackEditions } from "@/lib/fosshack-data"
 
-// Small row of links to every FOSS Hack edition, shown at the top of each edition page.
 export default function EditionLinks({ activeYear }: { activeYear: number }) {
   return (
     <nav aria-label="FOSS Hack editions" className="flex flex-wrap items-center justify-center gap-2 text-sm">

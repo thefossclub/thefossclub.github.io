@@ -20,7 +20,6 @@ export default function EventsPage() {
       <PageHeading title="Events" intro="Hackathons, workshops, talks and community calls." />
 
       <Section id="fosshack" title="Flagship Event">
-        {/* FOSS Hack pages load their own stylesheet, so this is a plain link (full page load). */}
         <a
           href="/fosshack/"
           className="group mx-auto flex max-w-5xl flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-lg transition-ui hover:border-primary/40 md:min-h-[340px] md:flex-row"

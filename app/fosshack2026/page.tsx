@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LazyMotion, domAnimation, m, useMotionValue, useSpring, type MotionProps } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/hooks/use-in-view";
 import Link from "next/link";
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
@@ -44,11 +44,11 @@ const Section = ({
   className?: string;
 }) => {
   const [ref, inView] = useInView({
-    triggerOnce: true,
+    once: true,
     rootMargin: "-50px 0px",
   });
   const [deferRef, deferred] = useInView({
-    triggerOnce: true,
+    once: true,
     rootMargin: "600px 0px",
     skip: !defer,
   });
@@ -75,7 +75,7 @@ const Section = ({
 
 const AnimatedTitle = ({ children }: { children: React.ReactNode }) => {
   const [ref, inView] = useInView({
-    triggerOnce: false,
+    once: false,
     threshold: 0.5,
   });
 
@@ -84,7 +84,7 @@ const AnimatedTitle = ({ children }: { children: React.ReactNode }) => {
       ref={ref}
       initial={{ opacity: 0, y: 50 }}
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-      transition={{ duration: 1, ease: [0.6, -0.05, 0.01, 0.99] }} // Your original bouncy ease
+      transition={{ duration: 1, ease: [0.6, -0.05, 0.01, 0.99] }}
       className="text-4xl md:text-5xl font-bold mb-12 text-foreground text-center tracking-tight"
     >
       {children}
@@ -336,7 +336,6 @@ const socialPosts = [
   },
 ];
 
-// Event photograph gallery. Add as many photos as you like here.
 const galleryImages = [
   { src: "/fosshack2026/register.webp", alt: "Registrations" },
   { src: "/fosshack2026/register2.webp", alt: "Photo Booth" },

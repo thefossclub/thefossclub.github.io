@@ -5,11 +5,6 @@ interface OrgCardProps {
   className?: string
 }
 
-/**
- * Standard content container card across all FOSS Club organisation pages.
- * Keep padding, radius, and border tokens uniform here so all subpages
- * (/coc, /whitepaper, /branding, /resources) share a cohesive, accessible layout.
- */
 export default function OrgCard({ children, className = "" }: OrgCardProps) {
   return (
     <div

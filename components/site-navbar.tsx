@@ -28,10 +28,6 @@ function isActive(pathname: string, href: string) {
   return pathname.startsWith(href)
 }
 
-// FOSS Hack pages load their own global stylesheet, and Next.js keeps a
-// stylesheet around after a client-side navigation. Links that cross between
-// FOSS Hack and the rest of the site do a full page load so each side starts
-// with clean CSS.
 function NavLink({
   href,
   pathname,
@@ -76,8 +72,6 @@ export default function SiteNavbar() {
     setTheme(target === systemTheme ? "system" : target)
   }
 
-  // Always reads as a pill: visible border and a mostly solid background.
-  // Scrolling only adds a shadow.
   const navbarBg = `bg-background/90 border-border ${scrolled ? "shadow-md" : "shadow-sm"}`
 
   const textColor = "text-foreground"

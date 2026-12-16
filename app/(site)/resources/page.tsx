@@ -298,7 +298,6 @@ const quickNavLinks = [
 export default function ResourcesPage() {
   return (
     <main className="relative min-h-screen text-foreground">
-      {/* Resource Pack Intro */}
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 text-foreground tracking-tight">
@@ -312,7 +311,6 @@ export default function ResourcesPage() {
             Everything here is free or recommended by our members.
           </p>
 
-          {/* jump links across language, web, systems, security, and algorithms categories */}
           <div className="flex flex-wrap items-center gap-2 mb-6">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mr-1">
               Jump To:
@@ -328,7 +326,6 @@ export default function ResourcesPage() {
             ))}
           </div>
 
-          {/* Direct entry point to suggest resources or open a GitHub PR */}
           <div className="flex flex-wrap items-center gap-3">
             <a
               href="https://github.com/thefossclub/resources"
@@ -353,7 +350,6 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      {/* Category 1: Foundational Programming Languages (Python, JS, Java, Spring, C++, C, Go) */}
       <OrgContentSection
         title="1. Programming Languages"
         description="Books, video courses, and practice sites to help you learn core programming languages."
@@ -371,7 +367,6 @@ export default function ResourcesPage() {
         </div>
       </OrgContentSection>
 
-      {/* Category 2: 3D Modeling & Game Development (Blender, Godot, Unity, Unreal Engine 5) */}
       <OrgContentSection
         title="2. Game Development and 3D"
         description="Resources for 3D modelling in Blender, game logic, and working with game engines."
@@ -389,7 +384,6 @@ export default function ResourcesPage() {
         </div>
       </OrgContentSection>
 
-      {/* Category 3: Web Engineering (Frontend core, UI frameworks, Node.js & Express backends) */}
       <OrgContentSection
         title="3. Web Development"
         description="Guides and courses for HTML, CSS, JavaScript, frontend frameworks, and backend APIs."
@@ -428,7 +422,6 @@ export default function ResourcesPage() {
         </div>
       </OrgContentSection>
 
-      {/* Specialized Tracks (DevOps, Systems Programming, Cybersecurity, Web3, DSA) */}
       {specializedDomains.map((domain, index) => (
         <OrgContentSection
           key={domain.id}
@@ -442,7 +435,6 @@ export default function ResourcesPage() {
         </OrgContentSection>
       ))}
 
-      {/* Explains how students, alumni, and committee members can suggest or curate new materials */}
       <OrgContentSection
         title="How to Contribute"
         description="Help us keep this list up to date and add new learning materials."

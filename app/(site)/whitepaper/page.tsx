@@ -12,7 +12,6 @@ const pdfUrl = "https://raw.githubusercontent.com/thefossclub/whitepaper/main/wh
 export default function WhitepaperPage() {
   return (
     <main className="relative min-h-screen text-foreground">
-      {/* Document Provenance: Official FOSS Club Whitepaper authored by founder Vaibhav Pratap Singh */}
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 text-foreground tracking-tight">
@@ -25,7 +24,6 @@ export default function WhitepaperPage() {
             and how our student community works together.
           </p>
 
-          {/* Provenance Metadata: Author attribution, publication chronology, and campus origin */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 p-4 sm:p-5 rounded-2xl bg-card/90 border border-border/80 text-xs sm:text-sm shadow-sm mb-6">
             <div className="flex items-center gap-2.5">
               <IconUser className="w-4 h-4 text-primary flex-shrink-0" />
@@ -60,7 +58,6 @@ export default function WhitepaperPage() {
             </div>
           </div>
 
-          {/* Primary Artifact Downloads: Canonical PDF export, upstream git repository, and LaTeX source */}
           <div className="flex flex-wrap items-center gap-3">
             <a
               href="https://github.com/thefossclub/whitepaper/raw/main/whitepaper.pdf"

@@ -1,15 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { m, useMotionValue, useSpring, type MotionProps } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  type CarouselApi,
-} from "@/components/ui/carousel";
 import { IconArrowLeft, IconArrowRight } from "@/components/icons"
 
 const winners = [
@@ -84,7 +78,7 @@ function TiltCard({
         rotateX,
         rotateY,
         transformPerspective: 900,
-        boxShadow: "0 12px 40px -18px rgba(0, 0, 0, 0.6)",
+        boxShadow: "0 12px 40px -18px color-mix(in srgb, var(--color-shadow) 60%, transparent)",
       }}
       className={`group relative rounded-2xl border border-foreground/10 bg-background/85 will-change-transform ${className}`}
       {...motionProps}
@@ -95,21 +89,54 @@ function TiltCard({
 }
 
 export default function WinnersCarousel() {
-  const [winnersApi, setWinnersApi] = useState<CarouselApi | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [activeWinner, setActiveWinner] = useState(0);
 
-  useEffect(() => {
-    if (!winnersApi) return;
-    const onSelect = () => setActiveWinner(winnersApi.selectedScrollSnap());
-    onSelect();
-    winnersApi.on("select", onSelect);
-    winnersApi.on("reInit", onSelect);
-    return () => {
-      winnersApi.off("select", onSelect);
-      winnersApi.off("reInit", onSelect);
-    };
-  }, [winnersApi]);
+  const updateActive = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let closest = 0;
+    let closestDistance = Infinity;
+    track.querySelectorAll<HTMLElement>("[data-slide]").forEach((item, index) => {
+      const distance = Math.abs(item.offsetLeft + item.offsetWidth / 2 - center);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closest = index;
+      }
+    });
+    setActiveWinner(closest);
+  }, []);
 
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateActive);
+    };
+    updateActive();
+    track.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      track.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [updateActive]);
+
+  const scrollToWinner = (index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const target = (index + winners.length) % winners.length;
+    const item = track.querySelectorAll<HTMLElement>("[data-slide]")[target];
+    if (!item) return;
+    track.scrollTo({
+      left: item.offsetLeft - (track.clientWidth - item.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  };
   return (
     <>
       <m.div
@@ -118,18 +145,18 @@ export default function WinnersCarousel() {
         transition={{ delay: 0.2, duration: 1 }}
       >
         <div className="relative">
-          <Carousel
-            opts={{ align: "center", loop: true }}
-            setApi={setWinnersApi}
-            className="w-full"
+          <div
+            ref={trackRef}
+            className="relative flex w-full snap-x snap-mandatory gap-4 overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <CarouselContent className="-ml-4">
+            <div aria-hidden="true" className="shrink-0 basis-[7.5%] sm:basis-[22.5%] lg:basis-[31%]" />
               {winners.map((winner, index) => {
                 const active = index === activeWinner;
                 return (
-                  <CarouselItem
+                  <div
                     key={index}
-                    className="pl-4 basis-[85%] sm:basis-[55%] lg:basis-[38%]"
+                    data-slide
+                    className="shrink-0 snap-center basis-[85%] sm:basis-[55%] lg:basis-[38%]"
                   >
                     <div
                       className={`relative h-full transition-all duration-500 ease-out ${
@@ -169,18 +196,18 @@ export default function WinnersCarousel() {
                         )}
                       </TiltCard>
                     </div>
-                  </CarouselItem>
+                  </div>
                 );
               })}
-            </CarouselContent>
-          </Carousel>
+            <div aria-hidden="true" className="shrink-0 basis-[7.5%] sm:basis-[22.5%] lg:basis-[31%]" />
+          </div>
 
           <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-12 sm:w-28 bg-gradient-to-r from-background to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-12 sm:w-28 bg-gradient-to-l from-background to-transparent" />
 
           <button
             type="button"
-            onClick={() => winnersApi?.scrollPrev()}
+            onClick={() => scrollToWinner(activeWinner - 1)}
             aria-label="Previous winner"
             className="absolute left-1 sm:left-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/90 text-foreground transition-colors duration-300 hover:border-primary/60 hover:text-primary"
           >
@@ -188,7 +215,7 @@ export default function WinnersCarousel() {
           </button>
           <button
             type="button"
-            onClick={() => winnersApi?.scrollNext()}
+            onClick={() => scrollToWinner(activeWinner + 1)}
             aria-label="Next winner"
             className="absolute right-1 sm:right-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/90 text-foreground transition-colors duration-300 hover:border-primary/60 hover:text-primary"
           >
@@ -201,7 +228,7 @@ export default function WinnersCarousel() {
             <button
               key={i}
               type="button"
-              onClick={() => winnersApi?.scrollTo(i)}
+              onClick={() => scrollToWinner(i)}
               aria-label={`Go to winner ${i + 1}`}
               className={`h-2.5 rounded-full transition-all duration-300 ${
                 i === activeWinner

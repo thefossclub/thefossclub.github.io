@@ -1,4 +1,3 @@
-// Top of every inner page. Leaves room for the fixed navbar.
 export default function PageHeading({ title, intro }: { title: string; intro?: string }) {
   return (
     <header className="relative z-10 pt-32 pb-6 px-4 text-center">

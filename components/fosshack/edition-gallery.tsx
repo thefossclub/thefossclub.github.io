@@ -2,11 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from "@/components/ui/dialog"
+import Modal from "@/components/ui/modal"
 import { IconArrowDown, IconArrowLeft, IconArrowRight, IconArrowUp, IconCamera, IconExternalLink } from "@/components/icons"
 
 interface EditionGalleryProps {
@@ -65,11 +61,11 @@ function MorePhotos({
   onClick: () => void
 }) {
   return (
-    <div className={`pointer-events-none absolute inset-0 z-10 items-end justify-center rounded-2xl bg-gradient-to-t from-black/90 via-black/40 to-transparent ${className}`}>
+    <div className={`pointer-events-none absolute inset-0 z-10 items-end justify-center rounded-2xl bg-gradient-to-t from-scrim/90 via-scrim/40 to-transparent ${className}`}>
       <button
         type="button"
         onClick={onClick}
-        className="pointer-events-auto mb-8 flex items-center gap-2 rounded-full border border-white/30 bg-black/60 px-6 py-3 font-semibold text-white transition hover:border-primary hover:text-primary"
+        className="pointer-events-auto mb-8 flex items-center gap-2 rounded-full border border-on-scrim/30 bg-scrim/60 px-6 py-3 font-semibold text-on-scrim transition hover:border-primary hover:text-primary"
       >
         See more photos <IconArrowDown className="h-4 w-4" />
       </button>
@@ -122,7 +118,7 @@ export default function EditionGallery({
               type="button"
               onClick={() => setActivePhoto(index)}
               aria-label={`Open photo: ${photo.caption}`}
-              className={`group relative min-h-0 overflow-hidden rounded-2xl border border-foreground/10 bg-background/60 text-left shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${photoVisibility(index, page)} ${photoSpan(index)} ${photoShape(index)}`}
+              className={`group relative min-h-0 overflow-hidden rounded-2xl border border-foreground/10 bg-background/60 text-left shadow-lg shadow-shadow/10 transition duration-300 hover:-translate-y-1 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${photoVisibility(index, page)} ${photoSpan(index)} ${photoShape(index)}`}
           >
             <Image
               src={photo.src}
@@ -131,10 +127,10 @@ export default function EditionGallery({
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
-            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white sm:gap-3 sm:p-5">
+            <span className="absolute inset-0 bg-gradient-to-t from-scrim/80 via-scrim/5 to-transparent" />
+            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-on-scrim sm:gap-3 sm:p-5">
               <span className="text-xs font-semibold leading-snug sm:text-base">{photo.caption}</span>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 bg-black/50 text-white transition group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground sm:h-9 sm:w-9">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-on-scrim/40 bg-scrim/50 text-on-scrim transition group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground sm:h-9 sm:w-9">
                 <IconArrowRight className="h-4 w-4" />
               </span>
             </span>
@@ -163,15 +159,15 @@ export default function EditionGallery({
         </button>
       )}
 
-      <Dialog
+      <Modal
         open={activePhoto !== null}
-        onOpenChange={(open) => !open && setActivePhoto(null)}
+        onClose={() => setActivePhoto(null)}
+        label={selectedPhoto?.caption ?? title}
+        className="max-w-6xl overflow-hidden border-foreground/10 bg-background/95 p-0"
       >
-        <DialogContent className="max-w-6xl overflow-hidden border-foreground/10 bg-background/95 p-0">
-          <DialogTitle className="sr-only">{selectedPhoto?.caption ?? title}</DialogTitle>
           {selectedPhoto && activePhoto !== null && (
             <div className="relative">
-              <div className="relative flex min-h-[40vh] items-center justify-center bg-black/80 sm:min-h-[65vh]">
+              <div className="relative flex min-h-[40vh] items-center justify-center bg-scrim/80 sm:min-h-[65vh]">
                 <div className="relative h-[50vh] max-h-[70vh] w-full sm:h-[70vh]">
                   <Image
                     src={selectedPhoto.src}
@@ -188,7 +184,7 @@ export default function EditionGallery({
                       type="button"
                       onClick={() => movePhoto(-1)}
                       aria-label="Previous photo"
-                      className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/50 bg-black/55 text-white transition hover:bg-primary hover:text-primary-foreground sm:left-5"
+                      className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/50 bg-scrim/55 text-on-scrim transition hover:bg-primary hover:text-primary-foreground sm:left-5"
                     >
                       <IconArrowLeft className="h-5 w-5" />
                     </button>
@@ -196,7 +192,7 @@ export default function EditionGallery({
                       type="button"
                       onClick={() => movePhoto(1)}
                       aria-label="Next photo"
-                      className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/50 bg-black/55 text-white transition hover:bg-primary hover:text-primary-foreground sm:right-5"
+                      className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/50 bg-scrim/55 text-on-scrim transition hover:bg-primary hover:text-primary-foreground sm:right-5"
                     >
                       <IconArrowRight className="h-5 w-5" />
                     </button>
@@ -221,8 +217,7 @@ export default function EditionGallery({
               </div>
             </div>
           )}
-        </DialogContent>
-      </Dialog>
+      </Modal>
     </section>
   )
 }
