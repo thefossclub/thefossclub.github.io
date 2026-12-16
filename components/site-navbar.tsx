@@ -86,13 +86,13 @@ export default function SiteNavbar() {
   const closeMenu = () => menuRef.current?.hidePopover()
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 py-3">
-      <div className={`mx-auto w-full md:w-fit px-3 py-2.5 rounded-full border backdrop-blur-xl transition-ui duration-200 ${navbarBg}`}>
+    <header className="fixed top-0 left-0 right-0 z-50 px-3 py-2 md:px-4 md:py-3">
+      <div className={`mx-auto w-full md:w-fit px-2.5 py-1.5 md:px-3 md:py-2.5 rounded-full border backdrop-blur-xl transition-ui duration-200 ${navbarBg}`}>
         <nav className="flex items-center justify-between gap-4 md:gap-12" aria-label="Main">
           <div className="flex items-center min-w-0">
             <NavLink href="/" pathname={pathname} className={`flex items-center gap-2.5 min-w-0 text-base font-bold ${textColor}`}>
-              <span className="w-8 h-8 bg-white flex items-center justify-center flex-shrink-0 rounded-lg overflow-hidden">
-                <img src="/LogoFOSS.webp" alt="" width={32} height={32} className="w-8 h-8 object-contain" />
+              <span className="w-7 h-7 md:w-8 md:h-8 bg-white flex items-center justify-center flex-shrink-0 rounded-lg overflow-hidden">
+                <img src="/LogoFOSS.webp" alt="" width={32} height={32} className="w-7 h-7 md:w-8 md:h-8 object-contain" />
               </span>
               <span className="truncate">The FOSS Club</span>
             </NavLink>
@@ -155,7 +155,7 @@ export default function SiteNavbar() {
         id="site-menu"
         ref={menuRef}
         popover="auto"
-        className="md:hidden m-0 inset-x-4 top-20 bottom-auto h-fit w-auto rounded-3xl border border-border bg-background p-4 text-foreground shadow-xl"
+        className="md:hidden m-0 inset-x-3 top-16 md:top-20 bottom-auto h-fit w-auto rounded-3xl border border-border bg-background p-4 text-foreground shadow-xl"
       >
         <div className="flex justify-end">
           <button type="button" onClick={closeMenu} className={iconButton} aria-label="Close navigation menu">

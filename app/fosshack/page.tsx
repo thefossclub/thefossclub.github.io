@@ -54,12 +54,6 @@ export default function FosshackPage() {
           ))}
         </div>
       </section>
-      <footer className="mx-auto mt-20 max-w-6xl border-t border-foreground/10 pt-6 text-sm text-foreground/55">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row">
-          <span>FOSS Hack by The FOSS Club</span>
-          <a href="/" className="hover:text-foreground">The FOSS Club Home</a>
-        </div>
-      </footer>
     </main>
   )
 }

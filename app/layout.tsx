@@ -5,6 +5,7 @@ import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { MotionProvider } from "@/components/motion"
 import SiteNavbar from "@/components/site-navbar"
+import SiteFooter from "@/components/site-footer"
 import InteractiveBackground from "@/components/ui/interactivebackground";
 
 const inter = Inter({
@@ -47,6 +48,7 @@ export default function RootLayout({
           <MotionProvider>
             {children}
           </MotionProvider>
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>

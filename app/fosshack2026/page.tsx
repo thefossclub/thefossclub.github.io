@@ -7,7 +7,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { IconArrowDown, IconArrowRight, IconArrowUp, IconBrandDiscord, IconBrandInstagram, IconBrandLinkedin, IconBrandLinktree, IconBrandTelegram, IconBrandX, IconCalendar, IconCamera, IconMapPin, IconPlayerPlay, IconQuote, IconTrophy, IconUsers } from "@/components/icons"
+import { IconArrowDown, IconArrowRight, IconArrowUp, IconCalendar, IconCamera, IconMapPin, IconPlayerPlay, IconQuote, IconTrophy, IconUsers } from "@/components/icons"
 import EditionLinks from "@/components/fosshack/edition-links";
 
 const DynamicGeometricShapes = dynamic(
@@ -312,48 +312,6 @@ const testimonials = [
     quote: "A huge thank you to the mentors, organizers, reviewers, and everyone involved in making FOSS Hack 2026 an incredible experience",
     author: "Anshika Yadav",
     role: "Winner",
-  },
-];
-
-
-
-
-const presenceLinks = [
-  {
-    title: "Instagram",
-    desc: "Photos, reels and stories from the event",
-    url: "https://instagram.com/thefossclub",
-    icon: IconBrandInstagram,
-  },
-  {
-    title: "X / Twitter",
-    desc: "Live updates and highlights",
-    url: "https://x.com/TheFOSSClub",
-    icon: IconBrandX,
-  },
-  {
-    title: "LinkedIn",
-    desc: "Professional recaps and announcements",
-    url: "https://linkedin.com/company/thefossclub",
-    icon: IconBrandLinkedin,
-  },
-  {
-    title: "Discord Server",
-    desc: "Join our community",
-    url: "https://discord.gg/sjKNEYQPnk",
-    icon: IconBrandDiscord,
-  },
-  {
-    title: "Telegram Group",
-    desc: "Join our telegram group",
-    url: "https://t.me/TheFOSSClub",
-    icon: IconBrandTelegram,
-  },
-  {
-    title: "LinkTree",
-    desc: "Access all our links",
-    url: "https://linktr.ee/thefossclub",
-    icon: IconBrandLinktree,
   },
 ];
 
@@ -1017,45 +975,6 @@ export default function Home() {
         </div>
       </Section>
 
-      <m.footer
-          className="relative z-10 border-t border-foreground/10 bg-background/95 py-10 sm:py-14 px-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-        >
-          <div className="max-w-5xl mx-auto flex flex-col gap-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="text-center md:text-left">
-                <h3 className="text-lg font-bold text-foreground mb-1">Our Online Presence</h3>
-                <p className="text-sm text-foreground/60">Stay connected with the community and relive the moments.</p>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                {presenceLinks.map((link) => (
-                  <Link
-                    key={link.title}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={link.title}
-                    title={link.title}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-foreground/5 border border-foreground/10 text-foreground/70 transition-all duration-300 hover:scale-110 hover:bg-foreground/10 hover:border-foreground/20 hover:text-primary shadow-sm"
-                  >
-                    <link.icon className="h-5 w-5" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <div className="h-px w-full bg-foreground/10" />
-            <div className="flex flex-col sm:flex-row justify-between items-center text-sm text-foreground/60 gap-3 text-center sm:text-left">
-              <p>
-                &copy; 2026 FOSS Hack Delhi-NCR. All rights reserved.
-              </p>
-              <p className="flex items-center gap-1.5">
-                Made with <span className="text-green-500">❤</span> by The FOSS Club
-              </p>
-            </div>
-          </div>
-        </m.footer>
       </div>
     </LazyMotion>
   );

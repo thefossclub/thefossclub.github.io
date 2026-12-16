@@ -1,6 +1,4 @@
 import OrgContentSection from "@/components/organisation/org-content-section"
-import OrgCard from "@/components/organisation/org-card"
-import OrgListItem from "@/components/organisation/org-list-item"
 
 export const metadata = {
   title: "Code of Conduct | The FOSS Club",
@@ -30,7 +28,7 @@ export default function CodeOfConductPage() {
 
       {/* Purpose & Scope: Establishes binding standards for members, leadership, contributors, and event attendees */}
       <OrgContentSection title="Purpose">
-        <OrgCard>
+        <div>
           <p className="text-base sm:text-lg leading-relaxed text-foreground mb-6">
             The goal of this Code of Conduct is to ensure that our community remains a
             respectful and inclusive space for learning, collaboration, and sharing.
@@ -45,7 +43,7 @@ export default function CodeOfConductPage() {
             This Code of Conduct applies to all individuals who participate in any
             activity related to The FOSS Club, including:
           </p>
-          <ul className="space-y-2 sm:space-y-3 text-foreground mb-6">
+          <ul className="list-disc space-y-1.5 pl-6 marker:text-primary text-base sm:text-lg text-foreground mb-6">
             {[
               "Club members",
               "Board members and leadership",
@@ -55,7 +53,7 @@ export default function CodeOfConductPage() {
               "Attendees at events or meetups",
               "Sponsors and partners",
             ].map((item) => (
-              <OrgListItem key={item}>{item}</OrgListItem>
+              <li key={item}>{item}</li>
             ))}
           </ul>
           <p className="text-base sm:text-lg leading-relaxed text-foreground">
@@ -63,14 +61,14 @@ export default function CodeOfConductPage() {
             values, and it is essential that we all strive to uphold the principles of
             mutual respect, professionalism, and collaboration.
           </p>
-        </OrgCard>
+        </div>
       </OrgContentSection>
 
       {/* Community Guidelines: Actionable behavioral standards for both virtual channels and in-person events */}
       <OrgContentSection title="Guidelines">
-        <div className="space-y-6 sm:space-y-8">
+        <div className="space-y-10">
           {/* Guideline 1: Professional communication across code reviews, discussion channels, and talks */}
-          <OrgCard>
+          <div>
             <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
               1. Professional Conduct
             </h3>
@@ -79,23 +77,23 @@ export default function CodeOfConductPage() {
               Whether communicating in person, online, or through written communication,
               all participants are expected to:
             </p>
-            <ul className="space-y-2 sm:space-y-3 text-foreground mb-4">
+            <ul className="list-disc space-y-1.5 pl-6 marker:text-primary text-base sm:text-lg text-foreground mb-4">
               {[
                 "Use appropriate, professional language.",
                 "Avoid excessive use of informal elements, such as GIFs, memes, or emojis in formal conversations, discussions, or club channels.",
                 "Maintain a friendly but respectful tone, particularly when providing feedback, engaging in debates, or participating in discussions.",
               ].map((item) => (
-                <OrgListItem key={item}>{item}</OrgListItem>
+                <li key={item}>{item}</li>
               ))}
             </ul>
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               While fun and lighthearted exchanges are welcome in informal settings,
               professionalism must be maintained in club channels or during official events.
             </p>
-          </OrgCard>
+          </div>
 
           {/* Guideline 2: Comprehensive inclusion criteria protecting diversity across all identities and skill levels */}
-          <OrgCard>
+          <div>
             <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
               2. Inclusion and Respect for All
             </h3>
@@ -104,7 +102,7 @@ export default function CodeOfConductPage() {
               individuals from all walks of life. Treat everyone with respect, regardless of
               their:
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 text-foreground mb-4">
+            <ul className="grid list-disc grid-cols-1 gap-x-10 gap-y-1.5 pl-6 marker:text-primary text-base sm:grid-cols-2 sm:text-lg text-foreground mb-4">
               {[
                 "Age",
                 "Gender identity or expression",
@@ -120,22 +118,17 @@ export default function CodeOfConductPage() {
                 "Immigration status",
                 "Veteran status",
               ].map((item) => (
-                <div
-                  key={item}
-                  className="p-3.5 bg-primary/5 dark:bg-primary/10 rounded-2xl border border-primary/20 shadow-sm text-sm sm:text-base text-foreground"
-                >
-                  {item}
-                </div>
+                <li key={item}>{item}</li>
               ))}
-            </div>
+            </ul>
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               Discrimination, harassment, or exclusionary behavior based on any of these
               characteristics is unacceptable.
             </p>
-          </OrgCard>
+          </div>
 
           {/* Guideline 3: Explicit anti-harassment safeguards protecting psychological and physical safety */}
-          <OrgCard>
+          <div>
             <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
               3. Harassment-Free Environment
             </h3>
@@ -143,7 +136,7 @@ export default function CodeOfConductPage() {
               Harassment, intimidation, or any kind of threatening behavior will not be
               tolerated. Examples of unacceptable behavior include:
             </p>
-            <ul className="space-y-2 sm:space-y-3 text-foreground mb-4">
+            <ul className="list-disc space-y-1.5 pl-6 marker:text-primary text-base sm:text-lg text-foreground mb-4">
               {[
                 "Sexualized language or imagery, including inappropriate jokes or comments.",
                 "Unwelcome attention or inappropriate contact, whether in person or online.",
@@ -151,17 +144,17 @@ export default function CodeOfConductPage() {
                 "Persistent disruption of discussions, meetings, or presentations.",
                 "Targeted harassment, bullying, or attempts to undermine another member's participation.",
               ].map((item) => (
-                <OrgListItem key={item}>{item}</OrgListItem>
+                <li key={item}>{item}</li>
               ))}
             </ul>
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               If any participant feels uncomfortable or threatened by the behavior of
               others, they should report the incident to club leadership immediately.
             </p>
-          </OrgCard>
+          </div>
 
           {/* Guideline 4: Constructive technical critique focused on ideas rather than personal attacks */}
-          <OrgCard>
+          <div>
             <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
               4. Appropriate Communication
             </h3>
@@ -169,13 +162,13 @@ export default function CodeOfConductPage() {
               All communication within The FOSS Club should be respectful, constructive, and
               inclusive. This includes:
             </p>
-            <ul className="space-y-2 sm:space-y-3 text-foreground mb-4">
+            <ul className="list-disc space-y-1.5 pl-6 marker:text-primary text-base sm:text-lg text-foreground mb-4">
               {[
                 "Ensuring that conversations stay on topic and contribute meaningfully to discussions.",
                 "Avoiding personal attacks or insults during disagreements or debates.",
                 "Avoiding the use of exclusionary, offensive, or derogatory language.",
               ].map((item) => (
-                <OrgListItem key={item}>{item}</OrgListItem>
+                <li key={item}>{item}</li>
               ))}
             </ul>
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
@@ -183,10 +176,10 @@ export default function CodeOfConductPage() {
               homophobic, transphobic, or ableist language, is not allowed under any
               circumstances.
             </p>
-          </OrgCard>
+          </div>
 
           {/* Guideline 5: Promoting mentorship, peer code reviews, and community-first teamwork */}
-          <OrgCard>
+          <div>
             <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
               5. Collaboration and Support
             </h3>
@@ -195,23 +188,23 @@ export default function CodeOfConductPage() {
               supportive of others&apos; learning journeys, and be patient with those who may
               have less experience. In our community:
             </p>
-            <ul className="space-y-2 sm:space-y-3 text-foreground mb-4">
+            <ul className="list-disc space-y-1.5 pl-6 marker:text-primary text-base sm:text-lg text-foreground mb-4">
               {[
                 "Constructive feedback should be offered when requested, and should be presented in a clear, helpful manner.",
                 "If disagreements arise, they should be handled respectfully and with a focus on resolving the issue rather than attacking the individual.",
                 "Teamwork and cooperation should be prioritized over personal competition or one-upmanship.",
               ].map((item) => (
-                <OrgListItem key={item}>{item}</OrgListItem>
+                <li key={item}>{item}</li>
               ))}
             </ul>
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               It is everyone&apos;s responsibility to ensure that the environment is positive and
               that everyone has the opportunity to learn, contribute, and grow.
             </p>
-          </OrgCard>
+          </div>
 
           {/* Guideline 6: Anti-disruption rules safeguarding presentations, workshops, and official channels */}
-          <OrgCard>
+          <div>
             <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
               6. No Disruption or Unwanted Behavior
             </h3>
@@ -220,23 +213,23 @@ export default function CodeOfConductPage() {
               Disruptive behavior or attempts to monopolize discussions, meetings, or events
               will not be tolerated. This includes:
             </p>
-            <ul className="space-y-2 sm:space-y-3 text-foreground mb-4">
+            <ul className="list-disc space-y-1.5 pl-6 marker:text-primary text-base sm:text-lg text-foreground mb-4">
               {[
                 "Repeated interruptions or off-topic comments during presentations or talks.",
                 "Overpowering discussions or attempting to dominate decisions.",
                 "Unwelcome promotions, self-advertisements, or solicitation without prior consent from club leadership.",
               ].map((item) => (
-                <OrgListItem key={item}>{item}</OrgListItem>
+                <li key={item}>{item}</li>
               ))}
             </ul>
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               Behavior that detracts from the community&apos;s purpose or undermines the
               experience of others will be addressed by moderators or club leaders.
             </p>
-          </OrgCard>
+          </div>
 
           {/* Guideline 7: Standards for social media representation and external public communications */}
-          <OrgCard>
+          <div>
             <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
               7. Responsible Social Media Use
             </h3>
@@ -245,34 +238,34 @@ export default function CodeOfConductPage() {
               media and other platforms. Participants are expected to adhere to the following
               guidelines when representing or discussing The FOSS Club online:
             </p>
-            <ul className="space-y-2 sm:space-y-3 text-foreground mb-4">
+            <ul className="list-disc space-y-1.5 pl-6 marker:text-primary text-base sm:text-lg text-foreground mb-4">
               {[
                 "Uphold the same level of respect and professionalism as expected in person.",
                 "Avoid posting content that could be considered discriminatory, offensive, or harmful to others.",
                 "Refrain from making personal attacks, inflammatory statements, or sharing unverified information.",
               ].map((item) => (
-                <OrgListItem key={item}>{item}</OrgListItem>
+                <li key={item}>{item}</li>
               ))}
             </ul>
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               Social media should be used as a tool for positive communication,
               collaboration, and sharing within the broader FOSS community.
             </p>
-          </OrgCard>
+          </div>
         </div>
       </OrgContentSection>
 
       {/* Incident Intake: Multi-channel reporting mechanisms routed to leadership and faculty coordinator */}
       <OrgContentSection title="Reporting Violations">
-        <OrgCard>
+        <div>
           <p className="text-base sm:text-lg leading-relaxed text-foreground mb-6">
             If you experience or witness any violations of this Code of Conduct, it is
             important to report the incident as soon as possible. Reporting is a crucial
             part of maintaining the safety and inclusivity of our community. Here&apos;s how
             you can report an issue:
           </p>
-          <ul className="space-y-3 sm:space-y-4 text-foreground mb-6">
-            <li className="p-4 md:p-5 bg-primary/5 dark:bg-primary/10 rounded-2xl border border-primary/20 shadow-sm text-sm sm:text-base text-foreground">
+          <ul className="list-disc space-y-1.5 pl-6 marker:text-primary text-base sm:text-lg text-foreground mb-6">
+            <li>
               <strong className="text-foreground">Email:</strong>{" "}
               Please send an email to{" "}
               <a
@@ -285,12 +278,12 @@ export default function CodeOfConductPage() {
               such as where and when the incident occurred, the people involved, and any
               witnesses.
             </li>
-            <li className="p-4 md:p-5 bg-primary/5 dark:bg-primary/10 rounded-2xl border border-primary/20 shadow-sm text-sm sm:text-base text-foreground">
+            <li>
               <strong className="text-foreground">Phone:</strong>{" "}
               If urgent, contact us at{" "}
               <strong className="text-primary">+91 8882895216</strong>.
             </li>
-            <li className="p-4 md:p-5 bg-primary/5 dark:bg-primary/10 rounded-2xl border border-primary/20 shadow-sm text-sm sm:text-base text-foreground">
+            <li>
               <strong className="text-foreground">In-person:</strong>{" "}
               If attending an event, you can report the issue directly to a board member
               or the faculty coordinator,{" "}
@@ -302,35 +295,35 @@ export default function CodeOfConductPage() {
             committed to ensuring that complaints are taken seriously and that appropriate
             actions are taken to address the issue.
           </p>
-        </OrgCard>
+        </div>
       </OrgContentSection>
 
       {/* Enforcement Protocol: Standard progressive discipline actions taken by club leadership */}
       <OrgContentSection title="Consequences of Misconduct">
-        <OrgCard>
+        <div>
           <p className="text-base sm:text-lg leading-relaxed text-foreground mb-4">
             Participants who are found to be in violation of this Code of Conduct may face
             consequences based on the severity of the behavior. Possible actions include:
           </p>
-          <ul className="space-y-2 sm:space-y-3 text-foreground mb-6">
+          <ul className="list-disc space-y-1.5 pl-6 marker:text-primary text-base sm:text-lg text-foreground mb-6">
             {[
               "A warning from moderators or leadership.",
               "Temporary or permanent removal from events, discussions, or club channels.",
               "A ban from The FOSS Club's activities and future participation.",
             ].map((item) => (
-              <OrgListItem key={item}>{item}</OrgListItem>
+              <li key={item}>{item}</li>
             ))}
           </ul>
           <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
             We reserve the right to take further action as necessary to maintain a safe
             and positive environment for all.
           </p>
-        </OrgCard>
+        </div>
       </OrgContentSection>
 
       {/* Attribution & Legal Licensing: CC BY-SA 3.0 license and GNOME Code of Conduct upstream attribution */}
       <OrgContentSection title="License and Attribution">
-        <OrgCard>
+        <div>
           <p className="text-base sm:text-lg leading-relaxed text-foreground mb-6">
             This Code of Conduct is licensed under the{" "}
             <a
@@ -350,7 +343,7 @@ export default function CodeOfConductPage() {
             to uphold these standards and look forward to working with you to make our
             community even better.
           </p>
-        </OrgCard>
+        </div>
       </OrgContentSection>
 
     </main>
