@@ -179,3 +179,7 @@ html {
     transition: none;
   }
 }
+
+main:has(.topic-section:target) .topic-section:not(:target) {
+  display: none;
+}

@@ -1,12 +1,12 @@
 import Link from "next/link"
 import OrgContentSection from "@/components/organisation/org-content-section"
-import OrgCard from "@/components/organisation/org-card"
-import { IconBook, IconBraces, IconBulb, IconExternalLink, IconFileCode, IconGitPullRequest, IconVideo, IconWorld } from "@/components/icons"
+import TopicFilter from "@/components/topic-filter"
+import { IconExternalLink, IconBrandGithub } from "@/components/icons"
 
 export const metadata = {
   title: "Resources | The FOSS Club",
   description:
-    "The Ultimate Resource Pack for Tech Beginners by The FOSS Club — curated books, video courses, documentation, project ideas, and practice platforms across all domains.",
+    "Free books, courses, documentation, project ideas and practice sites our members recommend for beginners in tech, sorted by topic.",
 }
 
 type ResourceItem = {
@@ -16,63 +16,59 @@ type ResourceItem = {
   authorOrHost?: string
 }
 
-const typeIconMap = {
-  book: <IconBook className="w-3.5 h-3.5 text-primary" />,
-  course: <IconVideo className="w-3.5 h-3.5 text-primary" />,
-  docs: <IconWorld className="w-3.5 h-3.5 text-primary" />,
-  projects: <IconBulb className="w-3.5 h-3.5 text-primary" />,
-  practice: <IconBraces className="w-3.5 h-3.5 text-primary" />,
-  cheatsheet: <IconFileCode className="w-3.5 h-3.5 text-primary" />,
-}
-
-const typeLabelMap = {
+const typeLabels: Record<ResourceItem["type"], string> = {
   book: "Book",
-  course: "Video Course",
+  course: "Video course",
   docs: "Documentation",
-  projects: "Project Ideas",
+  projects: "Project ideas",
   practice: "Practice",
   cheatsheet: "Cheatsheet",
 }
 
-function ResourceBadge({ type }: { type: ResourceItem["type"] }) {
+function ResourceList({ items }: { items: ResourceItem[] }) {
   return (
-    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary/10 text-primary border border-primary/20">
-      {typeIconMap[type]}
-      <span>{typeLabelMap[type]}</span>
-    </span>
+    <ul className="grid grid-cols-1 gap-x-8 border-t border-border sm:grid-cols-2">
+      {items.map((item) => (
+        <li key={item.link + item.label} className="border-b border-border">
+          <a
+            href={item.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-start justify-between gap-4 py-3"
+          >
+            <span>
+              <span className="block font-medium text-foreground transition-ui group-hover:text-primary">
+                {item.label}
+              </span>
+              <span className="block text-small text-muted-foreground">
+                {typeLabels[item.type]}
+                {item.authorOrHost && ` · ${item.authorOrHost}`}
+              </span>
+            </span>
+            <IconExternalLink className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-ui group-hover:text-primary" />
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }
 
-function ResourceList({ items }: { items: ResourceItem[] }) {
+function ResourceGroup({ name, note, items }: { name: string; note?: string; items: ResourceItem[] }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-      {items.map((item) => (
-        <a
-          key={item.link + item.label}
-          href={item.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group p-3 rounded-xl border border-border/80 bg-background/50 hover:bg-card hover:border-primary/40 text-foreground transition-ui flex flex-col justify-between"
-        >
-          <div className="flex items-start justify-between gap-2 mb-2">
-            <ResourceBadge type={item.type} />
-            <IconExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary dark:group-hover:text-primary transition-ui flex-shrink-0" />
-          </div>
-          <div>
-            <span className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-primary dark:group-hover:text-primary transition-ui block">
-              {item.label}
-            </span>
-            {item.authorOrHost && (
-              <span className="text-[11px] text-primary font-medium mt-0.5 block">
-                {item.authorOrHost}
-              </span>
-            )}
-          </div>
-        </a>
-      ))}
+    <div>
+      <h3 className="text-h4 text-primary">{name}</h3>
+      {note && <p className="mt-1 text-small text-muted-foreground">{note}</p>}
+      <div className="mt-4">
+        <ResourceList items={items} />
+      </div>
     </div>
   )
 }
+
+const primaryButton =
+  "inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-small font-medium text-primary-foreground transition-ui hover:bg-primary-hover"
+const secondaryButton =
+  "inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-small font-medium text-foreground transition-ui hover:border-primary/40 hover:text-primary"
 
 const programmingLanguages: { name: string; items: ResourceItem[] }[] = [
   {
@@ -107,7 +103,7 @@ const programmingLanguages: { name: string; items: ResourceItem[] }[] = [
     ],
   },
   {
-    name: "Backend Development with Spring Boot & Java",
+    name: "Backend development with Spring Boot and Java",
     items: [
       { type: "book", label: "Learn Microservices with Spring Boot", link: "https://hoclaptrinhdanang.com/downloads/pdf/spring/Learn%20Microservices%20with%20Spring%20Boot.pdf", authorOrHost: "Apress" },
       { type: "course", label: "Spring Boot Tutorial Playlist", link: "https://youtube.com/playlist?list=PLA3GkZPtsafacdBLdd3p1DyRd5FGfr3Ue", authorOrHost: "Engineering Digest" },
@@ -172,7 +168,7 @@ const gameDev3D: { name: string; items: ResourceItem[] }[] = [
     ],
   },
   {
-    name: "Unity & C#",
+    name: "Unity and C#",
     items: [
       { type: "docs", label: "Unity Official User Manual", link: "https://docs.unity3d.com/Manual/", authorOrHost: "Unity Technologies" },
       { type: "course", label: "Learn Unity by Making a Game", link: "https://youtu.be/AmGSEH7QcDg", authorOrHost: "Code Monkey" },
@@ -182,7 +178,7 @@ const gameDev3D: { name: string; items: ResourceItem[] }[] = [
     ],
   },
   {
-    name: "Unreal Engine 5 & Graphics Programming",
+    name: "Unreal Engine 5 and graphics programming",
     items: [
       { type: "docs", label: "Epic Games UE5 Online Learning", link: "https://dev.epicgames.com/community/unreal-engine/learning", authorOrHost: "Epic Developer Community" },
       { type: "docs", label: "Blueprint Visual Scripting Documentation", link: "https://docs.unrealengine.com/5.0/en-US/blueprints-visual-scripting-in-unreal-engine/", authorOrHost: "Unreal Engine" },
@@ -225,7 +221,7 @@ const specializedDomains: { title: string; id: string; desc: string; items: Reso
   {
     title: "DevOps",
     id: "devops",
-    desc: "Books, roadmaps, and tutorials for working with containers, deployment, and cloud infrastructure.",
+    desc: "Books, roadmaps and tutorials for working with containers, deployment, and cloud infrastructure",
     items: [
       { type: "book", label: "The DevOps Handbook", link: "https://itrevolution.com/product/the-devops-handbook/", authorOrHost: "Gene Kim, Jez Humble, Patrick Debois" },
       { type: "course", label: "DevOps Foundations", link: "https://www.linkedin.com/learning/devops-foundations-2", authorOrHost: "LinkedIn Learning" },
@@ -235,9 +231,9 @@ const specializedDomains: { title: string; id: string; desc: string; items: Reso
     ],
   },
   {
-    title: "Low-Level Programming",
+    title: "Low-level programming",
     id: "low-level",
-    desc: "Resources for learning computer architecture, operating systems, and systems programming.",
+    desc: "Resources for learning computer architecture, operating systems and systems programming",
     items: [
       { type: "book", label: "Computer Systems: A Programmer's Perspective (CS:APP)", link: "https://csapp.cs.cmu.edu/", authorOrHost: "Randal E. Bryant & David R. O'Hallaron" },
       { type: "course", label: "From Nand to Tetris: Building a Computer", link: "https://www.coursera.org/learn/build-a-computer", authorOrHost: "Coursera (Hebrew University)" },
@@ -249,7 +245,7 @@ const specializedDomains: { title: string; id: string; desc: string; items: Reso
   {
     title: "Cybersecurity",
     id: "cybersecurity",
-    desc: "Practical guides and training platforms for web security and ethical hacking.",
+    desc: "Practical guides and training platforms for web security and ethical hacking",
     items: [
       { type: "book", label: "The Web Application Hacker's Handbook", link: "https://www.wiley.com/en-us/The+Web+Application+Hacker%27s+Handbook%3A+Finding+and+Exploiting+Security+Flaws%2C+2nd+Edition-p-9781118026472", authorOrHost: "Dafydd Stuttard & Marcus Pinto" },
       { type: "course", label: "CompTIA Security+ Certification Course", link: "https://www.coursera.org/professional-certificates/comptia-security-plus", authorOrHost: "Coursera" },
@@ -259,9 +255,9 @@ const specializedDomains: { title: string; id: string; desc: string; items: Reso
     ],
   },
   {
-    title: "Web3 and Blockchain",
+    title: "Web3 and blockchain",
     id: "web3",
-    desc: "Introductory books, documentation, and tutorials for blockchain and smart contracts.",
+    desc: "Introductory books, documentation and tutorials for blockchain and smart contracts",
     items: [
       { type: "book", label: "Mastering Ethereum (Free on GitHub)", link: "https://github.com/ethereumbook/ethereumbook", authorOrHost: "Andreas M. Antonopoulos & Gavin Wood" },
       { type: "course", label: "Blockchain Specialization", link: "https://www.coursera.org/specializations/blockchain", authorOrHost: "University at Buffalo & Coursera" },
@@ -271,9 +267,9 @@ const specializedDomains: { title: string; id: string; desc: string; items: Reso
     ],
   },
   {
-    title: "Data Structures and Algorithms",
+    title: "Data structures and algorithms",
     id: "dsa",
-    desc: "Textbooks, courses, and practice problems to build your problem-solving skills.",
+    desc: "Textbooks, courses and practice problems to build your problem-solving skills",
     items: [
       { type: "book", label: "Introduction to Algorithms (CLRS)", link: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/", authorOrHost: "Cormen, Leiserson, Rivest, Stein" },
       { type: "course", label: "Algorithms Specialization", link: "https://www.coursera.org/specializations/algorithms", authorOrHost: "Stanford University (Tim Roughgarden)" },
@@ -286,10 +282,10 @@ const specializedDomains: { title: string; id: string; desc: string; items: Reso
 
 const quickNavLinks = [
   { name: "Languages", href: "#programming-languages" },
-  { name: "Game Dev & 3D", href: "#game-development" },
-  { name: "Web Dev", href: "#web-development" },
+  { name: "Game dev and 3D", href: "#game-development" },
+  { name: "Web dev", href: "#web-development" },
   { name: "DevOps", href: "#devops" },
-  { name: "Low-Level", href: "#low-level" },
+  { name: "Low-level", href: "#low-level" },
   { name: "Cybersecurity", href: "#cybersecurity" },
   { name: "Web3", href: "#web3" },
   { name: "DSA", href: "#dsa" },
@@ -298,173 +294,107 @@ const quickNavLinks = [
 export default function ResourcesPage() {
   return (
     <main className="relative min-h-screen text-foreground">
-      <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
+      <header id="all-topics" className="scroll-mt-24 pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-20 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-h1 mb-4 text-foreground">
-            Ultimate Resource Pack for Tech Beginners
-          </h1>
-
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-4xl mb-6">
-            Welcome to The FOSS Club&apos;s curated resource pack for beginners in tech. We put together
-            tested books, video tutorials, official documentation, and project ideas to help you learn
-            programming languages, game development, web development, cybersecurity, and more.
-            Everything here is free or recommended by our members.
+          <h1 className="text-h1 mb-4 text-foreground">Learning resources</h1>
+          <p className="max-w-lead text-lead text-muted-foreground">
+            Free books, video courses, documentation and project ideas our members recommend for anyone starting
+            out in tech, sorted by topic.
           </p>
 
-          <div className="flex flex-wrap items-center gap-2 mb-6">
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mr-1">
-              Jump To:
-            </span>
-            {quickNavLinks.map((nav) => (
-              <a
-                key={nav.href}
-                href={nav.href}
-                className="px-3 py-1 rounded-lg text-xs font-medium border border-border/70 bg-card/60 hover:bg-card hover:border-primary/40 text-foreground hover:text-primary transition-ui"
-              >
-                {nav.name}
-              </a>
-            ))}
-          </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="https://github.com/thefossclub/resources"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-primary text-primary-foreground hover:opacity-95 transition-ui"
-            >
-              <IconExternalLink className="w-4 h-4" />
-              <span>View on GitHub</span>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href="https://github.com/thefossclub/resources" target="_blank" rel="noopener noreferrer" className={primaryButton}>
+              <IconBrandGithub className="h-4 w-4" />
+              View on GitHub
             </a>
-
             <a
               href="https://github.com/thefossclub/resources/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-primary/40 text-foreground transition-ui"
+              className={secondaryButton}
             >
-              <IconGitPullRequest className="w-4 h-4 text-primary" />
-              <span>Suggest a Resource</span>
+              Suggest a resource
             </a>
+            <TopicFilter topics={quickNavLinks} />
           </div>
         </div>
-      </section>
+      </header>
 
       <OrgContentSection
-        title="1. Programming Languages"
-        description="Books, video courses, and practice sites to help you learn core programming languages."
-        id="programming-languages"
+        title="Programming languages"
+        description="Books, video courses and practice sites for learning core programming languages"
+        id="programming-languages" className="topic-section scroll-mt-24"
       >
-        <div className="space-y-4 sm:space-y-6">
+        <div className="space-y-10">
           {programmingLanguages.map((lang) => (
-            <OrgCard key={lang.name}>
-              <h3 className="text-h4 mb-3 text-foreground">
-                {lang.name}
-              </h3>
-              <ResourceList items={lang.items} />
-            </OrgCard>
+            <ResourceGroup key={lang.name} name={lang.name} items={lang.items} />
           ))}
         </div>
       </OrgContentSection>
 
       <OrgContentSection
-        title="2. Game Development and 3D"
-        description="Resources for 3D modelling in Blender, game logic, and working with game engines."
-        id="game-development"
+        title="Game development and 3D"
+        description="3D modelling in Blender, game logic and working with game engines"
+        id="game-development" className="topic-section scroll-mt-24"
       >
-        <div className="space-y-4 sm:space-y-6">
+        <div className="space-y-10">
           {gameDev3D.map((engine) => (
-            <OrgCard key={engine.name}>
-              <h3 className="text-h4 mb-3 text-foreground">
-                {engine.name}
-              </h3>
-              <ResourceList items={engine.items} />
-            </OrgCard>
+            <ResourceGroup key={engine.name} name={engine.name} items={engine.items} />
           ))}
         </div>
       </OrgContentSection>
 
       <OrgContentSection
-        title="3. Web Development"
-        description="Guides and courses for HTML, CSS, JavaScript, frontend frameworks, and backend APIs."
-        id="web-development"
+        title="Web development"
+        description="Guides and courses for HTML, CSS, JavaScript, frontend frameworks and backend APIs"
+        id="web-development" className="topic-section scroll-mt-24"
       >
-        <div className="space-y-4 sm:space-y-6">
-          <OrgCard>
-            <h3 className="text-h4 mb-3 text-foreground">
-              Frontend Development (HTML, CSS, JavaScript)
-            </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground mb-4">
-              Core basics for building pages: HTML markup, CSS styling, and JavaScript logic.
-            </p>
-            <ResourceList items={webDevSections.frontendCore} />
-          </OrgCard>
-
-          <OrgCard>
-            <h3 className="text-h4 mb-3 text-foreground">
-              Frontend Frameworks (React, Angular, Vue.js)
-            </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground mb-4">
-              Modern component libraries for building web applications.
-            </p>
-            <ResourceList items={webDevSections.frameworks} />
-          </OrgCard>
-
-          <OrgCard>
-            <h3 className="text-h4 mb-3 text-foreground">
-              Backend Development (Node.js and Express)
-            </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground mb-4">
-              Server-side JavaScript, building APIs, and handling data.
-            </p>
-            <ResourceList items={webDevSections.backend} />
-          </OrgCard>
+        <div className="space-y-10">
+          <ResourceGroup
+            name="Frontend basics (HTML, CSS, JavaScript)"
+            note="HTML markup, CSS styling and JavaScript logic for building pages"
+            items={webDevSections.frontendCore}
+          />
+          <ResourceGroup
+            name="Frontend frameworks (React, Angular, Vue.js)"
+            note="Component libraries for building web applications"
+            items={webDevSections.frameworks}
+          />
+          <ResourceGroup
+            name="Backend development (Node.js and Express)"
+            note="Server-side JavaScript, building APIs and handling data"
+            items={webDevSections.backend}
+          />
         </div>
       </OrgContentSection>
 
-      {specializedDomains.map((domain, index) => (
-        <OrgContentSection
-          key={domain.id}
-          title={`${index + 4}. ${domain.title}`}
-          description={domain.desc}
-          id={domain.id}
-        >
-          <OrgCard>
-            <ResourceList items={domain.items} />
-          </OrgCard>
+      {specializedDomains.map((domain) => (
+        <OrgContentSection key={domain.id} title={domain.title} description={domain.desc} id={domain.id} className="topic-section scroll-mt-24">
+          <ResourceList items={domain.items} />
         </OrgContentSection>
       ))}
 
-      <OrgContentSection
-        title="How to Contribute"
-        description="Help us keep this list up to date and add new learning materials."
-        id="contribute"
-      >
-        <OrgCard>
-          <p className="text-sm sm:text-base leading-relaxed text-foreground/90 mb-4">
-            This guide is open source and maintained by members and alumni. If you find a broken link,
-            know a great tutorial, or want to add a new category, you can submit a pull request on GitHub.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="https://github.com/thefossclub/resources/blob/main/README.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-primary text-primary-foreground hover:opacity-95 transition-ui"
-            >
-              <IconExternalLink className="w-4 h-4" />
-              <span>Edit on GitHub</span>
-            </a>
-            <Link
-              href="/coc"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-primary/40 text-foreground transition-ui"
-            >
-              <span>Code of Conduct</span>
-            </Link>
-          </div>
-        </OrgCard>
+      <OrgContentSection title="How to contribute" id="contribute">
+        <p className="max-w-prose text-body text-foreground">
+          This list is open source and kept up by members and alumni. If you find a broken link, know a good
+          tutorial or want to add a new topic, open a pull request on GitHub.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="https://github.com/thefossclub/resources/blob/main/README.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={primaryButton}
+          >
+            <IconBrandGithub className="h-4 w-4" />
+            Edit on GitHub
+          </a>
+          <Link href="/coc/" className={secondaryButton}>
+            Code of Conduct
+          </Link>
+        </div>
       </OrgContentSection>
-
     </main>
   )
 }
