@@ -188,7 +188,7 @@ export const fosshackEditions: FosshackEdition[] = [
       { date: "4 weeks later", title: "Results announced" },
     ],
     gallery: {
-      title: "FOSSHACK 2024 gallery",
+      title: "FOSS Hack 2024 gallery",
       description: "Moments from the fourth edition of FOSS Hack.",
       photos: fosshack2024GalleryPhotos,
     },
@@ -227,8 +227,8 @@ export const fosshackEditions: FosshackEdition[] = [
       { date: "20 March 2025", title: "Results announced" },
     ],
     gallery: {
-      title: "FOSSHACK 2025 gallery",
-      description: "FOSSHACK 2025 at Delhi Technical Campus, Greater Noida.",
+      title: "FOSS Hack 2025 gallery",
+      description: "FOSS Hack 2025 at Delhi Technical Campus, Greater Noida.",
       photos: fosshack2025GalleryPhotos,
     },
     socialPosts: [

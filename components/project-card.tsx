@@ -17,7 +17,7 @@ export default function ProjectCard({ title, description, link, index }: Project
     >
       <div className="h-full flex flex-col">
         <h3 
-          className="text-2xl font-bold mb-3 text-gradient-green"
+          className="text-2xl font-bold mb-3 text-foreground"
         >
           {title}
         </h3>
@@ -26,7 +26,7 @@ export default function ProjectCard({ title, description, link, index }: Project
           href={link}
           target="_blank"
           rel="noopener noreferrer"
-          className="group/link inline-flex items-center self-start text-sm font-medium text-green-500 transition-ui hover:text-green-400"
+          className="group/link inline-flex items-center self-start text-sm font-medium text-primary transition-ui hover:text-primary"
         >
           <IconBrandGithub className="mr-2 h-4 w-4" />
           View on GitHub

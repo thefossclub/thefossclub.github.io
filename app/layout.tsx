@@ -26,8 +26,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} dark`}
-      style={{ colorScheme: "dark" }}
+      className={inter.variable}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
@@ -40,8 +39,8 @@ export default function RootLayout({
         <InteractiveBackground />
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
         >
           <SiteNavbar />

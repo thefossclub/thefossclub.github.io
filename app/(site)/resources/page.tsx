@@ -17,12 +17,12 @@ type ResourceItem = {
 }
 
 const typeIconMap = {
-  book: <IconBook className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
-  course: <IconVideo className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
-  docs: <IconWorld className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
-  projects: <IconBulb className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
-  practice: <IconBraces className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
-  cheatsheet: <IconFileCode className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />,
+  book: <IconBook className="w-3.5 h-3.5 text-primary" />,
+  course: <IconVideo className="w-3.5 h-3.5 text-primary" />,
+  docs: <IconWorld className="w-3.5 h-3.5 text-primary" />,
+  projects: <IconBulb className="w-3.5 h-3.5 text-primary" />,
+  practice: <IconBraces className="w-3.5 h-3.5 text-primary" />,
+  cheatsheet: <IconFileCode className="w-3.5 h-3.5 text-primary" />,
 }
 
 const typeLabelMap = {
@@ -36,7 +36,7 @@ const typeLabelMap = {
 
 function ResourceBadge({ type }: { type: ResourceItem["type"] }) {
   return (
-    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary/10 text-green-600 dark:text-green-400 border border-green-500/20">
+    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary/10 text-primary border border-primary/20">
       {typeIconMap[type]}
       <span>{typeLabelMap[type]}</span>
     </span>
@@ -52,18 +52,18 @@ function ResourceList({ items }: { items: ResourceItem[] }) {
           href={item.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="group p-3 rounded-xl border border-border/80 bg-background/50 hover:bg-card hover:border-green-500/40 text-foreground transition-ui flex flex-col justify-between"
+          className="group p-3 rounded-xl border border-border/80 bg-background/50 hover:bg-card hover:border-primary/40 text-foreground transition-ui flex flex-col justify-between"
         >
           <div className="flex items-start justify-between gap-2 mb-2">
             <ResourceBadge type={item.type} />
-            <IconExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-green-500 dark:group-hover:text-green-400 transition-ui flex-shrink-0" />
+            <IconExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary dark:group-hover:text-primary transition-ui flex-shrink-0" />
           </div>
           <div>
-            <span className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-green-500 dark:group-hover:text-green-400 transition-ui block">
+            <span className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-primary dark:group-hover:text-primary transition-ui block">
               {item.label}
             </span>
             {item.authorOrHost && (
-              <span className="text-[11px] text-green-600 dark:text-green-400 font-medium mt-0.5 block">
+              <span className="text-[11px] text-primary font-medium mt-0.5 block">
                 {item.authorOrHost}
               </span>
             )}
@@ -301,7 +301,7 @@ export default function ResourcesPage() {
       {/* Resource Pack Intro */}
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-gradient-green tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-foreground tracking-tight">
             Ultimate Resource Pack for Tech Beginners
           </h1>
 
@@ -321,7 +321,7 @@ export default function ResourcesPage() {
               <a
                 key={nav.href}
                 href={nav.href}
-                className="px-3 py-1 rounded-lg text-xs font-medium border border-border/70 bg-card/60 hover:bg-card hover:border-green-500/40 text-foreground hover:text-green-500 dark:hover:text-green-400 transition-ui"
+                className="px-3 py-1 rounded-lg text-xs font-medium border border-border/70 bg-card/60 hover:bg-card hover:border-primary/40 text-foreground hover:text-primary transition-ui"
               >
                 {nav.name}
               </a>
@@ -334,7 +334,7 @@ export default function ResourcesPage() {
               href="https://github.com/thefossclub/resources"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gradient-green text-white shadow-md shadow-green-500/20 hover:opacity-95 transition-ui"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-primary text-primary-foreground hover:opacity-95 transition-ui"
             >
               <IconExternalLink className="w-4 h-4" />
               <span>View on GitHub</span>
@@ -344,9 +344,9 @@ export default function ResourcesPage() {
               href="https://github.com/thefossclub/resources/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-green-500/40 text-foreground transition-ui"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-primary/40 text-foreground transition-ui"
             >
-              <IconGitPullRequest className="w-4 h-4 text-green-500" />
+              <IconGitPullRequest className="w-4 h-4 text-primary" />
               <span>Suggest a Resource</span>
             </a>
           </div>
@@ -362,7 +362,7 @@ export default function ResourcesPage() {
         <div className="space-y-4 sm:space-y-6">
           {programmingLanguages.map((lang) => (
             <OrgCard key={lang.name}>
-              <h3 className="text-lg sm:text-xl font-bold mb-3 text-gradient-green">
+              <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground">
                 {lang.name}
               </h3>
               <ResourceList items={lang.items} />
@@ -380,7 +380,7 @@ export default function ResourcesPage() {
         <div className="space-y-4 sm:space-y-6">
           {gameDev3D.map((engine) => (
             <OrgCard key={engine.name}>
-              <h3 className="text-lg sm:text-xl font-bold mb-3 text-gradient-green">
+              <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground">
                 {engine.name}
               </h3>
               <ResourceList items={engine.items} />
@@ -397,7 +397,7 @@ export default function ResourcesPage() {
       >
         <div className="space-y-4 sm:space-y-6">
           <OrgCard>
-            <h3 className="text-lg sm:text-xl font-bold mb-3 text-gradient-green">
+            <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground">
               Frontend Development (HTML, CSS, JavaScript)
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground mb-4">
@@ -407,7 +407,7 @@ export default function ResourcesPage() {
           </OrgCard>
 
           <OrgCard>
-            <h3 className="text-lg sm:text-xl font-bold mb-3 text-gradient-green">
+            <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground">
               Frontend Frameworks (React, Angular, Vue.js)
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground mb-4">
@@ -417,7 +417,7 @@ export default function ResourcesPage() {
           </OrgCard>
 
           <OrgCard>
-            <h3 className="text-lg sm:text-xl font-bold mb-3 text-gradient-green">
+            <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground">
               Backend Development (Node.js and Express)
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground mb-4">
@@ -458,14 +458,14 @@ export default function ResourcesPage() {
               href="https://github.com/thefossclub/resources/blob/main/README.md"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gradient-green text-white shadow-md shadow-green-500/20 hover:opacity-95 transition-ui"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-primary text-primary-foreground hover:opacity-95 transition-ui"
             >
               <IconExternalLink className="w-4 h-4" />
               <span>Edit on GitHub</span>
             </a>
             <Link
               href="/coc"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-green-500/40 text-foreground transition-ui"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-primary/40 text-foreground transition-ui"
             >
               <span>Code of Conduct</span>
             </Link>

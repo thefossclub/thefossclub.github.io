@@ -77,9 +77,7 @@ function TiltCard({
       whileHover={{
         y: -12,
         scale: 1.05,
-        boxShadow:
-          "0 30px 80px -20px rgba(var(--accent-light-green), 0.5), 0 0 45px -10px rgba(var(--accent-light-green), 0.35)",
-        borderColor: "rgba(var(--accent-light-green), 0.55)",
+        borderColor: "color-mix(in oklab, var(--color-primary) 50%, transparent)",
         transition: { type: "spring", stiffness: 260, damping: 18 },
       }}
       style={{
@@ -158,7 +156,7 @@ export default function WinnersCarousel() {
                             <div className="text-xl text-foreground/70">
                               {winner.project}
                             </div>
-                            <div className="mt-2 rounded-full bg-foreground/8 px-4 py-1 text-base font-semibold text-accent-green">
+                            <div className="mt-2 rounded-full bg-foreground/8 px-4 py-1 text-base font-semibold text-primary">
                               {winner.prize}
                             </div>
                             <p className="mt-4 text-foreground/60 text-base">
@@ -184,7 +182,7 @@ export default function WinnersCarousel() {
             type="button"
             onClick={() => winnersApi?.scrollPrev()}
             aria-label="Previous winner"
-            className="absolute left-1 sm:left-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/90 text-foreground transition-colors duration-300 hover:border-accent-light-green/60 hover:text-accent-light-green"
+            className="absolute left-1 sm:left-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/90 text-foreground transition-colors duration-300 hover:border-primary/60 hover:text-primary"
           >
             <IconArrowLeft className="h-5 w-5" />
           </button>
@@ -192,7 +190,7 @@ export default function WinnersCarousel() {
             type="button"
             onClick={() => winnersApi?.scrollNext()}
             aria-label="Next winner"
-            className="absolute right-1 sm:right-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/90 text-foreground transition-colors duration-300 hover:border-accent-light-green/60 hover:text-accent-light-green"
+            className="absolute right-1 sm:right-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/90 text-foreground transition-colors duration-300 hover:border-primary/60 hover:text-primary"
           >
             <IconArrowRight className="h-5 w-5" />
           </button>
@@ -207,7 +205,7 @@ export default function WinnersCarousel() {
               aria-label={`Go to winner ${i + 1}`}
               className={`h-2.5 rounded-full transition-all duration-300 ${
                 i === activeWinner
-                  ? "w-8 bg-accent-light-green"
+                  ? "w-8 bg-primary"
                   : "w-2.5 bg-foreground/20 hover:bg-foreground/40"
               }`}
             />

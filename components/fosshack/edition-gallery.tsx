@@ -69,7 +69,7 @@ function MorePhotos({
       <button
         type="button"
         onClick={onClick}
-        className="pointer-events-auto mb-8 flex items-center gap-2 rounded-full border border-white/30 bg-black/60 px-6 py-3 font-semibold text-white transition hover:border-accent-light-green hover:text-accent-light-green"
+        className="pointer-events-auto mb-8 flex items-center gap-2 rounded-full border border-white/30 bg-black/60 px-6 py-3 font-semibold text-white transition hover:border-primary hover:text-primary"
       >
         See more photos <IconArrowDown className="h-4 w-4" />
       </button>
@@ -101,8 +101,8 @@ export default function EditionGallery({
     >
       <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
-          <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent-light-green">
-            <IconCamera className="h-4 w-4" /> FOSSHACK {year} photos
+          <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+            <IconCamera className="h-4 w-4" /> FOSS Hack {year} photos
           </p>
           <h2 className="text-3xl font-bold sm:text-5xl">Photo gallery</h2>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground/60 sm:text-lg">
@@ -122,7 +122,7 @@ export default function EditionGallery({
               type="button"
               onClick={() => setActivePhoto(index)}
               aria-label={`Open photo: ${photo.caption}`}
-              className={`group relative min-h-0 overflow-hidden rounded-2xl border border-foreground/10 bg-background/60 text-left shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-accent-light-green/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-light-green ${photoVisibility(index, page)} ${photoSpan(index)} ${photoShape(index)}`}
+              className={`group relative min-h-0 overflow-hidden rounded-2xl border border-foreground/10 bg-background/60 text-left shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${photoVisibility(index, page)} ${photoSpan(index)} ${photoShape(index)}`}
           >
             <Image
               src={photo.src}
@@ -134,7 +134,7 @@ export default function EditionGallery({
             <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white sm:gap-3 sm:p-5">
               <span className="text-xs font-semibold leading-snug sm:text-base">{photo.caption}</span>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 bg-black/50 text-white transition group-hover:border-accent-light-green group-hover:bg-accent-light-green group-hover:text-black sm:h-9 sm:w-9">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 bg-black/50 text-white transition group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground sm:h-9 sm:w-9">
                 <IconArrowRight className="h-4 w-4" />
               </span>
             </span>
@@ -157,7 +157,7 @@ export default function EditionGallery({
         <button
           type="button"
           onClick={() => setPage(1)}
-          className="mx-auto mt-8 flex items-center gap-2 rounded-full border border-foreground/20 px-6 py-3 text-sm font-semibold text-foreground/70 transition hover:border-accent-light-green hover:text-accent-light-green"
+          className="mx-auto mt-8 flex items-center gap-2 rounded-full border border-foreground/20 px-6 py-3 text-sm font-semibold text-foreground/70 transition hover:border-primary hover:text-primary"
         >
           Show Less <IconArrowUp className="h-4 w-4" />
         </button>
@@ -188,7 +188,7 @@ export default function EditionGallery({
                       type="button"
                       onClick={() => movePhoto(-1)}
                       aria-label="Previous photo"
-                      className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-accent-light-green/50 bg-black/55 text-white transition hover:bg-accent-light-green hover:text-black sm:left-5"
+                      className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/50 bg-black/55 text-white transition hover:bg-primary hover:text-primary-foreground sm:left-5"
                     >
                       <IconArrowLeft className="h-5 w-5" />
                     </button>
@@ -196,7 +196,7 @@ export default function EditionGallery({
                       type="button"
                       onClick={() => movePhoto(1)}
                       aria-label="Next photo"
-                      className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-accent-light-green/50 bg-black/55 text-white transition hover:bg-accent-light-green hover:text-black sm:right-5"
+                      className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/50 bg-black/55 text-white transition hover:bg-primary hover:text-primary-foreground sm:right-5"
                     >
                       <IconArrowRight className="h-5 w-5" />
                     </button>
@@ -213,7 +213,7 @@ export default function EditionGallery({
                     href={selectedPhoto.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-accent-light-green hover:underline"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
                   >
                     Photo source <IconExternalLink className="h-4 w-4" />
                   </a>

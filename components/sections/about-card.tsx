@@ -9,31 +9,31 @@ export default function AboutCard() {
           href="https://delhitechnicalcampus.ac.in"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-green-600 dark:text-green-400 hover:underline font-semibold"
+          className="text-primary hover:underline font-semibold"
         >
           Delhi Technical Campus
         </a>{" "}
         for enthusiasts focused on contributing to
-        <span className="relative mx-2 text-green-500 font-bold group">
+        <span className="relative mx-2 text-primary font-bold group">
           Free and Open Source Software
-          <span className="absolute opacity-0 group-hover:opacity-100 bg-gray-900 dark:bg-gray-900 text-xs text-white p-2 rounded -bottom-8 left-0 transition-ui shadow-lg">
+          <span className="absolute opacity-0 group-hover:opacity-100 bg-foreground text-xs text-background p-2 rounded -bottom-8 left-0 transition-ui shadow-lg">
             Yes! That&apos;s the full form of FOSS
           </span>
         </span>
         and mentoring students to achieve excellence in various fields of Computer Science.
       </p>
 
-      <h3 className="text-xl sm:text-2xl font-bold mb-4 text-gradient-green-dark">Core Pillars</h3>
+      <h3 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">Core Pillars</h3>
       <ul className="space-y-2 sm:space-y-3 md:space-y-4 text-foreground">
-        <li className="p-3 md:p-4 bg-primary/10 rounded-2xl border-gradient border-gradient-green shadow-md text-sm sm:text-base">
+        <li className="p-3 md:p-4 bg-primary/5 dark:bg-primary/10 rounded-2xl border border-primary/20 text-sm sm:text-base">
           <strong className="text-foreground mr-1">Open Source:</strong> The FOSS Club promotes open-source software,
           FOSS philosophy, self-hosting, Linux, and collaborative development.
         </li>
-        <li className="p-3 md:p-4 bg-primary/10 rounded-2xl border-gradient border-gradient-green shadow-md text-sm sm:text-base">
+        <li className="p-3 md:p-4 bg-primary/5 dark:bg-primary/10 rounded-2xl border border-primary/20 text-sm sm:text-base">
           <strong className="text-foreground mr-1">Cyber Security:</strong> The FOSS Club explores ethical hacking, CTFs,
           reverse engineering, digital privacy, OSINT, and cybersecurity research.
         </li>
-        <li className="p-3 md:p-4 bg-primary/10 rounded-2xl border-gradient border-gradient-green shadow-md text-sm sm:text-base">
+        <li className="p-3 md:p-4 bg-primary/5 dark:bg-primary/10 rounded-2xl border border-primary/20 text-sm sm:text-base">
           <strong className="text-foreground mr-1">Hardware:</strong> The FOSS Club will focus on self-hosted systems,
           open hardware, embedded devices, SBCs (like Raspberry Pi and RISC-V boards), firmware hacking, retro
           computing, and all the cool hardware stuff.

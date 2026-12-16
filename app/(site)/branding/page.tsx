@@ -46,7 +46,7 @@ export default function BrandingPage() {
       {/* Brand Identity Intro: Official visual standards for posters, presentations, websites, and hackathons */}
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-gradient-green tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-foreground tracking-tight">
             Branding and Assets
           </h1>
 
@@ -68,7 +68,7 @@ export default function BrandingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
             {/* High-contrast dark presentation: Emphasizes the white badge container on dark canvases */}
             <div className="flex flex-col items-center justify-center gap-4 p-8 rounded-2xl bg-gray-950 border border-white/10 shadow-inner">
-              <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center p-2 shadow-lg glow-effect-green">
+              <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center p-2 shadow-lg">
                 <img
                   src="/LogoFOSS.webp"
                   alt="The FOSS Club Logo on Dark"
@@ -97,7 +97,7 @@ export default function BrandingPage() {
             </div>
           </div>
 
-          <h3 className="text-base sm:text-lg font-bold mb-3 text-gradient-green">
+          <h3 className="text-base sm:text-lg font-bold mb-3 text-foreground">
             Guidelines:
           </h3>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -122,7 +122,7 @@ export default function BrandingPage() {
       >
         <OrgCard>
           <div className="flex items-center gap-2 mb-3">
-            <IconPalette className="w-4 h-4 text-green-500" />
+            <IconPalette className="w-4 h-4 text-primary" />
             <h3 className="text-base sm:text-lg font-bold text-foreground">
               Primary Colors
             </h3>
@@ -189,7 +189,7 @@ export default function BrandingPage() {
       >
         <OrgCard>
           <div className="flex items-center gap-2 mb-4">
-            <IconTypography className="w-4 h-4 text-green-500" />
+            <IconTypography className="w-4 h-4 text-primary" />
             <h3 className="text-base sm:text-lg font-bold text-foreground">
               Main Font: Inter
             </h3>
@@ -209,7 +209,7 @@ export default function BrandingPage() {
               <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono block mb-1">
                 Section Heading — Inter Bold
               </span>
-              <p className="text-lg sm:text-xl font-bold text-gradient-green">
+              <p className="text-lg sm:text-xl font-bold text-foreground">
                 Free and Open Source Software for Everyone
               </p>
             </div>
@@ -228,7 +228,7 @@ export default function BrandingPage() {
               <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono block mb-1">
                 Monospace — Code and Terminal
               </span>
-              <p className="font-mono text-xs sm:text-sm text-green-600 dark:text-green-400">
+              <p className="font-mono text-xs sm:text-sm text-primary">
                 git clone https://github.com/thefossclub/thefossclub.github.io.git
               </p>
             </div>
@@ -247,7 +247,7 @@ export default function BrandingPage() {
             <OrgCard key={asset.filename} className="flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-primary/10 text-green-600 dark:text-green-400 border border-primary/20">
+                  <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
                     {asset.format}
                   </span>
                   <span className="text-[11px] text-muted-foreground font-mono">{asset.filename}</span>
@@ -261,9 +261,9 @@ export default function BrandingPage() {
               <a
                 href={asset.href}
                 download={asset.filename}
-                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border bg-background hover:bg-card hover:border-green-500/40 text-foreground transition-ui"
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border bg-background hover:bg-card hover:border-primary/40 text-foreground transition-ui"
               >
-                <IconDownload className="w-4 h-4 text-green-500" />
+                <IconDownload className="w-4 h-4 text-primary" />
                 <span>Download File</span>
               </a>
             </OrgCard>

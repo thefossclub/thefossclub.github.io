@@ -16,7 +16,7 @@ export default function EventCard({ title, date, description, image, link }: Eve
   const card = (
     <div
       className={`h-full flex flex-col rounded-3xl overflow-hidden border border-border bg-card shadow-lg ${
-        link ? "group transition-ui duration-200 hover:border-green-500/40" : ""
+        link ? "group transition-ui duration-200 hover:border-primary/40" : ""
       }`}
     >
       <div className="relative h-48 overflow-hidden">
@@ -29,7 +29,7 @@ export default function EventCard({ title, date, description, image, link }: Eve
         <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent pointer-events-none"></div>
       </div>
       <div className="p-6 flex-grow flex flex-col">
-        <div className="flex items-center text-emerald-600 dark:text-emerald-500 mb-2">
+        <div className="flex items-center text-primary mb-2">
           <IconCalendar className="h-4 w-4 mr-2" />
           <span className="text-sm font-medium">{date}</span>
         </div>

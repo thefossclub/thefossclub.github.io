@@ -25,9 +25,9 @@ export default function ResourcesPreview() {
           <Link
             key={category.id}
             href={`/resources/#${category.id}`}
-            className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-ui hover:border-green-500/40"
+            className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-ui hover:border-primary/40"
           >
-            <h3 className="font-semibold text-foreground transition-ui group-hover:text-green-500">{category.title}</h3>
+            <h3 className="font-semibold text-foreground transition-ui group-hover:text-primary">{category.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{category.desc}</p>
           </Link>
         ))}
@@ -35,7 +35,7 @@ export default function ResourcesPreview() {
       <div className="mt-8 flex justify-center">
         <Link
           href="/resources/"
-          className="inline-flex items-center gap-2 rounded-full border border-green-500/40 px-5 py-2.5 font-medium text-green-500 transition-ui hover:bg-green-500/10"
+          className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 font-medium text-primary transition-ui hover:bg-primary/10"
         >
           See all resources
           <IconArrowRight className="h-4 w-4" />

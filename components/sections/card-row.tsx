@@ -49,7 +49,7 @@ export default function CardRow({
   }
 
   const button =
-    "flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-ui hover:border-green-500/50 hover:text-green-500 disabled:pointer-events-none disabled:opacity-30"
+    "flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-ui hover:border-primary/50 hover:text-primary disabled:pointer-events-none disabled:opacity-30"
 
   // Fade the edge that still has more cards behind it.
   const fade =
@@ -74,9 +74,9 @@ export default function CardRow({
         ))}
         <Link
           href={seeAllHref}
-          className="group flex w-[60%] flex-none snap-start flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-green-500/40 p-6 text-center font-semibold text-green-500 transition-ui hover:bg-green-500/10 sm:w-[240px]"
+          className="group flex w-[60%] flex-none snap-start flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-primary/40 p-6 text-center font-semibold text-primary transition-ui hover:bg-primary/10 sm:w-[240px]"
         >
-          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-green-500/40 transition-transform group-hover:translate-x-1">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-primary/40 transition-transform group-hover:translate-x-1">
             <IconArrowRight className="h-5 w-5" />
           </span>
           {seeAllLabel}

@@ -28,7 +28,7 @@ export default function ContactPage() {
           <div className="mt-6 flex justify-center">
             <a
               href={`mailto:${contactEmail}`}
-              className="rounded-full bg-green-500 px-6 py-2 font-semibold text-black shadow-md transition-ui hover:bg-green-400 active:scale-[0.98]"
+              className="rounded-full bg-primary px-6 py-2 font-semibold text-primary-foreground transition-ui hover:bg-primary-hover active:scale-[0.98]"
             >
               {contactEmail}
             </a>
@@ -40,7 +40,7 @@ export default function ContactPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-2xl border border-border bg-muted/40 px-4 py-3 font-medium text-foreground transition-ui hover:border-green-500/40 hover:text-green-500"
+                  className="flex items-center gap-3 rounded-2xl border border-border bg-muted/40 px-4 py-3 font-medium text-foreground transition-ui hover:border-primary/40 hover:text-primary"
                 >
                   <Icon className="h-5 w-5 shrink-0" />
                   {name}

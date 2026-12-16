@@ -1,5 +1,3 @@
-import "./globals.css";
-
 export const metadata = {
   title: "FOSS Hack 2026 Recap",
   description:

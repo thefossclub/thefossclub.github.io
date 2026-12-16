@@ -176,7 +176,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
           type="button"
           aria-label="Scroll cards left"
           onClick={() => scrollCards("left")}
-          className="absolute -left-3 top-1/2 z-40 hidden sm:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md transition-ui hover:text-green-500 sm:-left-5"
+          className="absolute -left-3 top-1/2 z-40 hidden sm:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md transition-ui hover:text-primary sm:-left-5"
         >
           <IconChevronLeft className="h-4 w-4" />
         </button>
@@ -187,7 +187,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
           type="button"
           aria-label="Scroll cards right"
           onClick={() => scrollCards("right")}
-          className="absolute -right-3 top-1/2 z-40 hidden sm:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md transition-ui hover:text-green-500 sm:-right-5"
+          className="absolute -right-3 top-1/2 z-40 hidden sm:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md transition-ui hover:text-primary sm:-right-5"
         >
           <IconChevronRight className="h-4 w-4" />
         </button>
@@ -202,7 +202,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
         {cards.map((card) => (
           <article
             key={card.id}
-            className="group flex flex-col w-[58vw] min-w-[190px] max-w-[220px] sm:w-[280px] sm:min-w-[280px] sm:max-w-[280px] md:w-[320px] md:min-w-[320px] md:max-w-[320px] flex-shrink-0 snap-start overflow-hidden rounded-xl sm:rounded-3xl border border-border bg-card shadow-md shadow-black/10 transition-ui duration-200 hover:border-green-500/40"
+            className="group flex flex-col w-[58vw] min-w-[190px] max-w-[220px] sm:w-[280px] sm:min-w-[280px] sm:max-w-[280px] md:w-[320px] md:min-w-[320px] md:max-w-[320px] flex-shrink-0 snap-start overflow-hidden rounded-xl sm:rounded-3xl border border-border bg-card shadow-md shadow-black/10 transition-ui duration-200 hover:border-primary/40"
           >
             {/* Poster flyer container with full A4 portrait aspect ratio (1587:2245) */}
             <div
@@ -228,7 +228,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
               {/* Click to enlarge overlay */}
               <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0-[2px] transition-ui duration-200 group-hover:opacity-100">
                 <span className="flex items-center gap-1 rounded-full border border-white/20 bg-black/75 px-2 py-0.5 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-medium text-white shadow-lg">
-                  <IconZoomIn className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-green-400" />
+                  <IconZoomIn className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-primary" />
                   View Full Flyer
                 </span>
               </div>
@@ -242,12 +242,12 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
                 </h3>
 
                 <div className="flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs md:text-sm text-muted-foreground">
-                  <IconCalendarEvent className="h-3 w-3 shrink-0 text-green-500 sm:h-4 sm:w-4" />
+                  <IconCalendarEvent className="h-3 w-3 shrink-0 text-primary sm:h-4 sm:w-4" />
                   <span>{card.date}</span>
                 </div>
 
                 <div className="flex items-start gap-1 sm:gap-1.5 text-[11px] sm:text-xs md:text-sm text-muted-foreground line-clamp-2">
-                  <IconMicrophone className="mt-0.5 h-3 w-3 shrink-0 text-green-500 sm:h-4 sm:w-4" />
+                  <IconMicrophone className="mt-0.5 h-3 w-3 shrink-0 text-primary sm:h-4 sm:w-4" />
                   <span>{card.speakers}</span>
                 </div>
               </div>
@@ -267,7 +267,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
             aria-current={activeCardIndex === idx}
             className={`h-1.5 w-1.5 rounded-full transition-ui ${
               activeCardIndex === idx
-                ? "bg-green-500"
+                ? "bg-primary"
                 : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
             }`}
           />
@@ -284,7 +284,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
                   {selectedCard.title}
                 </DialogTitle>
                 <DialogDescription className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
-                  <IconCalendarEvent className="h-3.5 w-3.5 text-green-500 shrink-0" />
+                  <IconCalendarEvent className="h-3.5 w-3.5 text-primary shrink-0" />
                   <span>{selectedCard.date}</span>
                 </DialogDescription>
               </DialogHeader>
@@ -300,7 +300,7 @@ export default function OCCScrollCard({ cards = defaultOccCards }: OCCScrollCard
 
               {/* Speakers list in modal */}
               <div className="flex items-start gap-1.5 text-xs sm:text-sm text-muted-foreground pt-1">
-                <IconMicrophone className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-green-500" />
+                <IconMicrophone className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-primary" />
                 <span>{selectedCard.speakers}</span>
               </div>
 

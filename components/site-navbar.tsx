@@ -64,24 +64,24 @@ function NavLink({
 export default function SiteNavbar() {
   const pathname = normalize(usePathname() || "/")
   const scrolled = useScrolled()
-  const { setTheme, resolvedTheme } = useTheme()
+  const { resolvedTheme, systemTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => setMounted(true), [])
 
-  const isDark = !mounted || resolvedTheme === "dark"
+  const isDark = mounted && resolvedTheme === "dark"
+  const switchTheme = () => {
+    const target = isDark ? "light" : "dark"
+    setTheme(target === systemTheme ? "system" : target)
+  }
 
   // Always reads as a pill: visible border and a mostly solid background.
   // Scrolling only adds a shadow.
-  const navbarBg = isDark
-    ? `bg-black/80 border-white/15 ${scrolled ? "shadow-lg shadow-black/40" : ""}`
-    : `bg-white/90 border-gray-200 ${scrolled ? "shadow-md" : "shadow-sm"}`
+  const navbarBg = `bg-background/90 border-border ${scrolled ? "shadow-md" : "shadow-sm"}`
 
-  const textColor = isDark ? "text-white" : "text-gray-900"
-  const iconButton = `p-2 rounded-full transition-ui ${
-    isDark ? "text-gray-300 hover:text-green-400 hover:bg-gray-800" : "text-gray-700 hover:text-green-500 hover:bg-gray-100"
-  }`
+  const textColor = "text-foreground"
+  const iconButton = "p-2 rounded-full text-muted-foreground transition-ui hover:text-primary hover:bg-muted"
 
   const closeMenu = () => menuRef.current?.hidePopover()
 
@@ -107,12 +107,12 @@ export default function SiteNavbar() {
                     href={link.href}
                     pathname={pathname}
                     ariaCurrent={active ? "page" : undefined}
-                    className={`relative text-sm font-medium transition-ui hover:text-green-500 ${active ? "text-green-500" : textColor}`}
+                    className={`relative text-sm font-medium transition-ui hover:text-primary ${active ? "text-primary" : textColor}`}
                   >
                     {link.name}
                     <span
                       aria-hidden="true"
-                      className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-green origin-center transition-ui duration-200 ${
+                      className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-primary origin-center transition-ui duration-200 ${
                         active ? "scale-x-100" : "scale-x-0"
                       }`}
                     />
@@ -125,9 +125,9 @@ export default function SiteNavbar() {
           <div className="flex items-center justify-end gap-2">
             <button
               type="button"
-              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+              onClick={switchTheme}
               className={iconButton}
-              aria-label="Toggle theme"
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
               {mounted ? isDark ? <IconSun className="h-5 w-5" /> : <IconMoon className="h-5 w-5" /> : <span className="block h-5 w-5" />}
             </button>
@@ -135,7 +135,7 @@ export default function SiteNavbar() {
               href={joinLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex rounded-full bg-gradient-green px-5 py-2 text-sm font-medium text-white transition-ui hover:opacity-90"
+              className="hidden md:inline-flex rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-ui hover:bg-primary-hover"
             >
               Join
             </a>
@@ -155,9 +155,7 @@ export default function SiteNavbar() {
         id="site-menu"
         ref={menuRef}
         popover="auto"
-        className={`md:hidden m-0 inset-x-4 top-20 bottom-auto h-fit w-auto rounded-3xl border p-4 shadow-xl ${
-          isDark ? "bg-black border-white/15 text-white" : "bg-white border-gray-200 text-gray-900"
-        }`}
+        className="md:hidden m-0 inset-x-4 top-20 bottom-auto h-fit w-auto rounded-3xl border border-border bg-background p-4 text-foreground shadow-xl"
       >
         <div className="flex justify-end">
           <button type="button" onClick={closeMenu} className={iconButton} aria-label="Close navigation menu">
@@ -174,8 +172,8 @@ export default function SiteNavbar() {
                   pathname={pathname}
                   onClick={closeMenu}
                   ariaCurrent={active ? "page" : undefined}
-                  className={`block rounded-2xl px-4 py-3 text-lg font-medium transition-ui hover:text-green-500 ${
-                    active ? "text-green-500" : ""
+                  className={`block rounded-2xl px-4 py-3 text-lg font-medium transition-ui hover:text-primary ${
+                    active ? "text-primary" : ""
                   }`}
                 >
                   {link.name}
@@ -189,7 +187,7 @@ export default function SiteNavbar() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={closeMenu}
-          className="mt-2 flex justify-center rounded-full bg-gradient-green px-4 py-3 text-lg font-medium text-white"
+          className="mt-2 flex justify-center rounded-full bg-primary px-4 py-3 text-lg font-medium text-primary-foreground"
         >
           Join the community
         </a>

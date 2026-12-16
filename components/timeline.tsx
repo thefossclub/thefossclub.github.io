@@ -39,12 +39,12 @@ export default function Timeline({ events }: TimelineProps) {
           {/* The line */}
           <div className="relative h-[2px]">
             <div
-              className="absolute inset-0 bg-gradient-to-r from-green-500/20 via-green-500 to-green-400 origin-left transition-transform duration-700 ease-smooth"
+              className="absolute inset-0 bg-gradient-to-r from-primary/20 via-primary to-primary origin-left transition-transform duration-700 ease-smooth"
               style={{ transform: visible ? "scaleX(1)" : "scaleX(0)" }}
             />
             {/* Glow behind the line */}
             <div
-              className="absolute inset-0 bg-gradient-to-r from-green-500/0 via-green-500/50 to-green-400/80 origin-left transition-transform duration-700 ease-smooth"
+              className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/50 to-primary/80 origin-left transition-transform duration-700 ease-smooth"
               style={{ transform: visible ? "scaleX(1)" : "scaleX(0)" }}
             />
           </div>
@@ -68,7 +68,7 @@ export default function Timeline({ events }: TimelineProps) {
               >
                 {/* Label */}
                 <div className="text-center mb-3 whitespace-nowrap">
-                  <span className="text-[11px] font-semibold tracking-widest text-green-400 uppercase">
+                  <span className="text-[11px] font-semibold tracking-widest text-primary uppercase">
                     {event.year}
                   </span>
                   <span className="block text-[13px] text-muted-foreground leading-tight mt-0.5 max-w-[110px] whitespace-normal">
@@ -79,11 +79,11 @@ export default function Timeline({ events }: TimelineProps) {
                 {/* Dot */}
                 <div className="relative flex items-center justify-center">
                   <span
-                    className={`block rounded-full ${isLast ? "w-4 h-4" : "w-2.5 h-2.5"} bg-green-500`}
+                    className={`block rounded-full ${isLast ? "w-4 h-4" : "w-2.5 h-2.5"} bg-primary`}
                   />
                   {isLast && (
                     <>
-                      <span className="absolute w-6 h-6 rounded-full bg-green-500/15" />
+                      <span className="absolute w-6 h-6 rounded-full bg-primary/15" />
                     </>
                   )}
                 </div>
@@ -101,8 +101,8 @@ export default function Timeline({ events }: TimelineProps) {
             className="absolute left-0 top-0 bottom-0 w-[2px] origin-top transition-transform duration-700 ease-smooth"
             style={{ transform: visible ? "scaleY(1)" : "scaleY(0)" }}
           >
-            <div className="w-full h-full bg-gradient-to-b from-green-500/20 via-green-500 to-green-400" />
-            <div className="absolute inset-0 bg-gradient-to-b from-green-500/0 via-green-500/50 to-green-400/80" />
+            <div className="w-full h-full bg-gradient-to-b from-primary/20 via-primary to-primary" />
+            <div className="absolute inset-0 bg-gradient-to-b from-primary/0 via-primary/50 to-primary/80" />
           </div>
 
           {events.map((event, i) => {
@@ -121,18 +121,18 @@ export default function Timeline({ events }: TimelineProps) {
                 {/* Dot */}
                 <div className="absolute left-0 top-1 -translate-x-1/2 flex items-center justify-center">
                   <span
-                    className={`block rounded-full ${isLast ? "w-3.5 h-3.5" : "w-2 h-2"} bg-green-500`}
+                    className={`block rounded-full ${isLast ? "w-3.5 h-3.5" : "w-2 h-2"} bg-primary`}
                   />
                   {isLast && (
                     <>
-                      <span className="absolute w-5 h-5 rounded-full bg-green-500/15" />
+                      <span className="absolute w-5 h-5 rounded-full bg-primary/15" />
                     </>
                   )}
                 </div>
 
                 {/* Label */}
                 <div>
-                  <span className="text-[11px] font-semibold tracking-widest text-green-400 uppercase">
+                  <span className="text-[11px] font-semibold tracking-widest text-primary uppercase">
                     {event.year}
                   </span>
                   <span className="block text-sm text-muted-foreground leading-snug mt-0.5">

@@ -132,9 +132,7 @@ function TiltCard({
       whileHover={{
         y: -8,
         scale: 1.02,
-        boxShadow:
-          "0 30px 80px -20px rgba(var(--accent-light-green), 0.4), 0 0 45px -10px rgba(var(--accent-light-green), 0.25)",
-        borderColor: "rgba(var(--accent-light-green), 0.45)",
+        borderColor: "color-mix(in oklab, var(--color-primary) 50%, transparent)",
         transition: { type: "spring", stiffness: 300, damping: 20 },
       }}
       style={{
@@ -165,9 +163,8 @@ function GlanceStatCard({
       transition={{ delay: 0.1 * index, duration: 0.6 }}
       className="p-4 sm:p-8 text-center flex flex-col items-center justify-center"
     >
-      <div className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_30%_0%,rgba(var(--accent-light-green),0.12),transparent_65%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-      <div className="relative mx-auto mb-2 sm:mb-4 flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-foreground/5 transition-all duration-300 group-hover:scale-110 group-hover:bg-[rgba(var(--accent-light-green),0.1)] group-hover:shadow-[0_0_20px_rgba(var(--accent-light-green),0.3)]">
-        <stat.icon className="h-5 w-5 sm:h-7 sm:w-7 text-accent-light-green" />
+      <div className="relative mx-auto mb-2 sm:mb-4 flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-foreground/5 transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/10">
+        <stat.icon className="h-5 w-5 sm:h-7 sm:w-7 text-primary" />
       </div>
       <div className="relative text-2xl sm:text-3xl font-bold text-foreground">
         {stat.value}
@@ -363,13 +360,13 @@ const presenceLinks = [
 const socialPosts = [
   {
     image: "/fosshack2026/venue.webp",
-    caption: "venue for FOSSHACK 2026 revealed!",
+    caption: "venue for FOSS Hack 2026 revealed!",
     url: "https://www.instagram.com/p/DULaUzdDYCw",
     platform: "Instagram",
   },
   {
     image: "/fosshack2026/timeline.webp",
-    caption: "official timeline for FOSSHACK2026",
+    caption: "official timeline for FOSS Hack 2026",
     url: "https://www.instagram.com/p/DWWyVZ6AebV",
     platform: "Instagram",
   },
@@ -528,10 +525,10 @@ export default function Home() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: [0.6, -0.05, 0.01, 0.99] }}
             >
-              FOSSHack 2026
+              FOSS Hack 2026
             </m.h1>
             <m.p
-              className="text-2xl sm:text-3xl md:text-4xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-accent-green to-accent-light-green"
+              className="text-2xl sm:text-3xl md:text-4xl font-semibold text-primary"
               initial={{ y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 1 }}
@@ -549,10 +546,15 @@ export default function Home() {
                 <span>March 1-31, 2026</span>
               </div>
               <div className="hidden sm:block text-xl opacity-50">•</div>
-              <div className="flex items-start gap-2">
+              <a
+                href="https://maps.app.goo.gl/Fxkffk78DDkBKJrQ8"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2 transition-colors hover:text-primary"
+              >
                 <IconMapPin className="w-5 h-5" />
                 <span>Delhi Technical Campus</span>
-              </div>
+              </a>
             </m.div>
             <m.p
               className="max-w-3xl mx-auto text-lg sm:text-xl md:text-2xl leading-relaxed text-foreground/80 px-4"
@@ -560,7 +562,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 1 }}
             >
-              India&apos;s Biggest FOSS Hackathon came to Delhi-NCR. A huge
+              India&apos;s Biggest FOSS Hackathon came to <span className="font-semibold text-primary">Delhi-NCR</span>. A huge
               thanks to every participant, mentor, sponsor and community
               partner who made this month of open-source magic possible.
             </m.p>
@@ -572,7 +574,7 @@ export default function Home() {
             >
               <Link
                 href="#journey"
-                className="group relative inline-flex items-center gap-3 px-8 py-3.5 text-base font-semibold rounded-full overflow-hidden text-background transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(var(--accent-green),0.6)] focus-visible:ring-offset-2 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                className="group relative inline-flex items-center gap-3 px-8 py-3.5 text-base font-semibold rounded-full overflow-hidden text-background transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
               >
                 <span className="absolute inset-0 rounded-full bg-foreground" />
                 <span className="relative flex items-center gap-2">
@@ -596,7 +598,7 @@ export default function Home() {
                 <source media="(max-width: 640px)" srcSet="/fosshack2026/FOSSHack2026-main-mobile.webp" />
                 <img
                   src="/fosshack2026/FOSSHack2026-main.webp"
-                  alt="FOSSHack 2026 main photograph"
+                  alt="FOSS Hack 2026 main photograph"
                   width={1200}
                   height={798}
                   fetchPriority="high"
@@ -604,7 +606,7 @@ export default function Home() {
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </picture>
-              <span className="absolute top-4 right-4 rounded-full border border-accent-purple/30 bg-accent-purple/20 px-3 py-1 text-xs font-semibold text-accent-purple">
+              <span className="absolute top-4 right-4 rounded-full border border-primary/30 bg-primary/20 px-3 py-1 text-xs font-semibold text-primary">
                 Hybrid
               </span>
             </div>
@@ -648,7 +650,7 @@ export default function Home() {
                 transition={{ delay: 0.1, duration: 0.8 }}
               >
                 <div className="mb-4 flex flex-col items-center gap-2 text-center">
-                  <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent-green to-accent-light-green">
+                  <h3 className="text-2xl font-bold text-primary">
                     {phase.phase}
                   </h3>
                   <div className="h-px w-24 bg-gradient-to-r from-transparent via-foreground/20 to-transparent" />
@@ -673,11 +675,7 @@ export default function Home() {
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         <span
-                          className={`absolute top-4 right-4 rounded-full px-2.5 py-1 text-xs font-semibold ${
-                            event.tag === "Online"
-                              ? "bg-accent-light-green/20 text-accent-light-green border border-accent-light-green/30"
-                              : "bg-accent-green/20 text-accent-green border border-accent-green/30"
-                          }`}
+                          className="absolute top-4 right-4 rounded-full border border-primary/30 bg-primary/20 px-2.5 py-1 text-xs font-semibold text-primary"
                         >
                           {event.tag}
                         </span>
@@ -694,13 +692,13 @@ export default function Home() {
                         </h4>
                         {event.speaker && (
                           <div className="flex items-center gap-2 text-sm text-foreground/70 mb-2">
-                            <IconUsers className="w-3.5 h-3.5 text-accent-light-green" />
+                            <IconUsers className="w-3.5 h-3.5 text-primary" />
                             <span>{event.speaker}</span>
                           </div>
                         )}
                         {event.venue && (
                           <div className="flex items-center gap-2 text-sm text-foreground/70 mb-3">
-                            <IconMapPin className="w-3.5 h-3.5 text-accent-green" />
+                            <IconMapPin className="w-3.5 h-3.5 text-primary" />
                             <span>{event.venue}</span>
                           </div>
                         )}
@@ -712,7 +710,7 @@ export default function Home() {
                             href={event.videoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-light-green transition-colors hover:text-foreground"
+                            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-foreground"
                           >
                             <IconPlayerPlay className="h-3.5 w-3.5" />
                             Watch the session
@@ -827,7 +825,7 @@ export default function Home() {
                 key={index}
                 className="flex-none w-[85vw] sm:w-[350px] snap-center rounded-2xl border border-foreground/10 bg-background/85 p-6 sm:p-8 flex flex-col shadow-sm"
               >
-                <IconQuote className="h-6 w-6 mb-4 text-accent-light-green opacity-80" />
+                <IconQuote className="h-6 w-6 mb-4 text-primary opacity-80" />
                 <p className="flex-1 text-base leading-relaxed text-foreground/80 italic">
                   &ldquo;{t.quote}&rdquo;
                 </p>
@@ -876,7 +874,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="p-5 flex-1 flex flex-col">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-accent-light-green mb-1.5">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-primary mb-1.5">
                     {post.platform}
                   </div>
                   <p className="text-sm leading-relaxed text-foreground/80 flex-1">
@@ -1040,7 +1038,7 @@ export default function Home() {
                     rel="noopener noreferrer"
                     aria-label={link.title}
                     title={link.title}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-foreground/5 border border-foreground/10 text-foreground/70 transition-all duration-300 hover:scale-110 hover:bg-foreground/10 hover:border-foreground/20 hover:text-accent-light-green shadow-sm"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-foreground/5 border border-foreground/10 text-foreground/70 transition-all duration-300 hover:scale-110 hover:bg-foreground/10 hover:border-foreground/20 hover:text-primary shadow-sm"
                   >
                     <link.icon className="h-5 w-5" />
                   </Link>

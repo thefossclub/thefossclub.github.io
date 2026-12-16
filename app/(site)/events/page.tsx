@@ -23,7 +23,7 @@ export default function EventsPage() {
         {/* FOSS Hack pages load their own stylesheet, so this is a plain link (full page load). */}
         <a
           href="/fosshack/"
-          className="group mx-auto flex max-w-5xl flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-lg transition-ui hover:border-green-500/40 md:min-h-[340px] md:flex-row"
+          className="group mx-auto flex max-w-5xl flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-lg transition-ui hover:border-primary/40 md:min-h-[340px] md:flex-row"
         >
           <div className="relative md:w-3/5">
             <img
@@ -40,7 +40,7 @@ export default function EventsPage() {
               A month-long open source hackathon. Build something new, contribute to existing projects and learn from
               mentors. See the 2024, 2025 and 2026 editions.
             </p>
-            <span className="inline-flex items-center gap-2 font-semibold text-green-500">
+            <span className="inline-flex items-center gap-2 font-semibold text-primary">
               Explore FOSS Hack
               <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </span>

@@ -1,58 +1,20 @@
-"use client"
-
-import { useTheme } from "next-themes"
-import { useEffect, useState } from "react"
-
 interface TeamMemberProps {
   name: string
   role: string
-  color: string
-  index: number
 }
 
-export default function TeamMember({ name, role, color, index }: TeamMemberProps) {
-  const { resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-  const isDark = resolvedTheme === "dark"
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  // Get initials from name
+export default function TeamMember({ name, role }: TeamMemberProps) {
   const initials = name
     .split(" ")
     .map((part) => part[0])
     .join("")
 
-  // Get glow color based on the background color
-  const getGlowColor = () => {
-    if (color.includes("green")) return "rgba(34, 197, 94, 0.7)"
-    if (color.includes("blue")) return "rgba(59, 130, 246, 0.7)"
-    if (color.includes("purple")) return "rgba(168, 85, 247, 0.7)"
-    if (color.includes("pink")) return "rgba(236, 72, 153, 0.7)"
-    if (color.includes("yellow")) return "rgba(234, 179, 8, 0.7)"
-    if (color.includes("red")) return "rgba(239, 68, 68, 0.7)"
-    if (color.includes("orange")) return "rgba(249, 115, 22, 0.7)"
-    if (color.includes("cyan")) return "rgba(6, 182, 212, 0.7)"
-    return "rgba(34, 197, 94, 0.7)" // Default to green
-  }
-
   return (
     <div className="flex flex-col items-center text-center">
-      <div
-        className={`relative w-16 h-16 rounded-full ${color} flex items-center justify-center overflow-hidden`}
-        style={{
-          boxShadow: mounted
-            ? isDark
-              ? `0 0 20px ${getGlowColor()}`
-              : `0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)`
-            : undefined,
-        }}
-      >
-        <span className="text-lg font-bold text-white drop-shadow-sm">{initials}</span>
+      <div className="flex h-16 w-16 items-center justify-center rounded-full border border-primary/25 bg-primary/10">
+        <span className="text-lg font-bold text-primary">{initials}</span>
       </div>
-      <h3 className="text-sm font-semibold mt-2 text-foreground transition-ui group-hover:text-green-500">{name}</h3>
+      <h3 className="text-sm font-semibold mt-2 text-foreground transition-ui group-hover:text-primary">{name}</h3>
       <p className="text-xs text-muted-foreground">{role}</p>
     </div>
   )

@@ -17,7 +17,7 @@ export default function Home() {
   const featuredProjects = projects.slice(0, 5)
 
   return (
-    <main className="relative min-h-screen overflow-hidden text-black dark:text-white">
+    <main className="relative min-h-screen overflow-hidden text-foreground">
       {/* Hero */}
       <section
         id="home"
@@ -25,13 +25,13 @@ export default function Home() {
       >
         <HeroIcons />
         <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
-          <h1 className="mb-6 text-4xl font-bold leading-[1.1] text-gradient-green sm:text-5xl md:text-6xl lg:text-7xl pb-2">
+          <h1 className="mb-6 text-4xl font-bold leading-[1.1] text-foreground sm:text-5xl md:text-6xl lg:text-7xl pb-2">
             Welcome to <span className="whitespace-nowrap">The FOSS Club!</span>
           </h1>
           <p className="mb-8 max-w-2xl text-base leading-relaxed text-foreground sm:text-lg md:text-xl">
             We&apos;re a student community at Delhi Technical Campus. We run workshops, talks and hackathons on open
             source, cybersecurity and hardware.{" "}
-            <Link href="/about/" className="font-medium text-green-500 underline underline-offset-4 hover:text-green-400">
+            <Link href="/about/" className="font-medium text-primary underline underline-offset-4 hover:text-primary">
               Read more about us
             </Link>
             .
@@ -45,7 +45,7 @@ export default function Home() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={name}
-                    className="block text-muted-foreground transition-ui hover:text-green-500"
+                    className="block text-muted-foreground transition-ui hover:text-primary"
                   >
                     <Icon className="h-6 w-6" />
                   </a>
@@ -56,7 +56,7 @@ export default function Home() {
               href={joinLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-3 md:px-7 md:py-3.5 bg-gradient-green text-white rounded-full font-semibold text-base md:text-lg shadow-lg shadow-green-500/20 transition-ui hover:opacity-90 active:scale-[0.98]"
+              className="inline-flex items-center px-6 py-3 md:px-7 md:py-3.5 bg-primary text-primary-foreground rounded-full font-semibold text-base md:text-lg transition-ui hover:bg-primary-hover active:scale-[0.98]"
             >
               Join Now <IconArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />
             </a>
@@ -104,7 +104,7 @@ export default function Home() {
       {/* Join */}
       <Section id="join">
         <Reveal className="mx-auto max-w-3xl rounded-3xl border border-border bg-card/95 p-6 text-center shadow-xl sm:p-10">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gradient-green pb-2">Want to join?</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground pb-2">Want to join?</h2>
           <p className="mt-4 text-base sm:text-lg text-foreground">
             Anyone curious about open source is welcome, no experience needed.
           </p>
@@ -113,13 +113,13 @@ export default function Home() {
               href={joinLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-green px-6 py-3 font-medium text-white shadow-lg shadow-green-500/20 transition-ui hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-ui hover:bg-primary-hover"
             >
               Join the community <IconArrowRight className="h-4 w-4" />
             </a>
             <Link
               href="/contact/"
-              className="inline-flex items-center rounded-full border border-border px-6 py-3 font-medium text-foreground transition-ui hover:border-green-500/40 hover:text-green-500"
+              className="inline-flex items-center rounded-full border border-border px-6 py-3 font-medium text-foreground transition-ui hover:border-primary/40 hover:text-primary"
             >
               Contact us
             </Link>

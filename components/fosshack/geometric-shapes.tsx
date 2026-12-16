@@ -10,6 +10,7 @@ interface ShapeProps {
   initialY: number;
   width: number | undefined;
   scrollMultiplier?: number;
+  blur?: boolean;
   scrollYProgress: MotionValue<number>;
 }
 
@@ -45,6 +46,7 @@ const Shape = ({
   initialX,
   initialY,
   scrollMultiplier = 1,
+  blur = false,
   width,
   scrollYProgress,
 }: ShapeProps) => {
@@ -59,6 +61,7 @@ const Shape = ({
   );
 
   const responsiveSize = width ? (width / 1920) * size : size;
+  const showBlur = blur && (width ?? 1920) >= 768;
 
   return (
     <m.div
@@ -81,6 +84,7 @@ const Shape = ({
           width: responsiveSize,
           height: responsiveSize,
           boxShadow: "0 6px 20px rgba(0, 0, 0, 0.08)",
+          filter: showBlur ? "blur(6px)" : "none",
         }}
       />
     </m.div>
@@ -119,6 +123,7 @@ export const GeometricShapes = () => {
         initialX={10}
         initialY={15}
         scrollMultiplier={1.2}
+        blur
       />
       <Shape
         width={width}
@@ -137,6 +142,7 @@ export const GeometricShapes = () => {
         initialX={75}
         initialY={45}
         scrollMultiplier={1.5}
+        blur
       />
       <Shape
         width={width}
@@ -155,6 +161,7 @@ export const GeometricShapes = () => {
         initialX={45}
         initialY={75}
         scrollMultiplier={0.9}
+        blur
       />
       <Shape
         width={width}
@@ -182,6 +189,7 @@ export const GeometricShapes = () => {
         initialX={92}
         initialY={65}
         scrollMultiplier={1.1}
+        blur
       />
     </div>
   );

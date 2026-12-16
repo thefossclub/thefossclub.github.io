@@ -7,7 +7,7 @@ export default function EditionLinks({ activeYear }: { activeYear: number }) {
     <nav aria-label="FOSS Hack editions" className="flex flex-wrap items-center justify-center gap-2 text-sm">
       <Link
         href="/fosshack/"
-        className="rounded-full border border-foreground/15 px-3 py-1.5 font-medium text-foreground/70 transition hover:border-accent-light-green hover:text-accent-light-green"
+        className="rounded-full border border-foreground/15 px-3 py-1.5 font-medium text-foreground/70 transition hover:border-primary hover:text-primary"
       >
         All editions
       </Link>
@@ -18,8 +18,8 @@ export default function EditionLinks({ activeYear }: { activeYear: number }) {
           aria-current={year === activeYear ? "page" : undefined}
           className={`rounded-full px-3 py-1.5 font-semibold transition ${
             year === activeYear
-              ? "bg-accent-light-green text-background"
-              : "border border-foreground/15 text-foreground/70 hover:border-accent-light-green hover:text-accent-light-green"
+              ? "bg-primary text-background"
+              : "border border-foreground/15 text-foreground/70 hover:border-primary hover:text-primary"
           }`}
         >
           {year}

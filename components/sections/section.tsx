@@ -13,7 +13,7 @@ export default function Section({
     <section id={id} className="scroll-mt-24 py-10 sm:py-16 relative z-10 px-2 sm:px-4 lg:px-8">
       <div className="container mx-auto">
         {title && (
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-10 md:mb-12 text-center text-gradient-green">{title}</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-10 md:mb-12 text-center text-foreground">{title}</h2>
         )}
         {children}
       </div>

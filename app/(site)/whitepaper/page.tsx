@@ -337,7 +337,7 @@ export default function WhitepaperPage() {
       {/* Document Provenance: Official FOSS Club Whitepaper authored by founder Vaibhav Pratap Singh */}
       <section className="pt-28 sm:pt-36 pb-6 sm:pb-8 relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-gradient-green tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-foreground tracking-tight">
             The FOSS Club Whitepaper
           </h1>
 
@@ -350,7 +350,7 @@ export default function WhitepaperPage() {
           {/* Provenance Metadata: Author attribution, publication chronology, and campus origin */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 p-4 sm:p-5 rounded-2xl bg-card/90 border border-border/80 text-xs sm:text-sm shadow-sm mb-6">
             <div className="flex items-center gap-2.5">
-              <IconUser className="w-4 h-4 text-green-500 flex-shrink-0" />
+              <IconUser className="w-4 h-4 text-primary flex-shrink-0" />
               <div>
                 <span className="block text-muted-foreground text-[11px] uppercase tracking-wider">Author</span>
                 <span className="font-semibold text-foreground">Vaibhav Pratap Singh</span>
@@ -358,7 +358,7 @@ export default function WhitepaperPage() {
             </div>
 
             <div className="flex items-center gap-2.5">
-              <IconCalendar className="w-4 h-4 text-green-500 flex-shrink-0" />
+              <IconCalendar className="w-4 h-4 text-primary flex-shrink-0" />
               <div>
                 <span className="block text-muted-foreground text-[11px] uppercase tracking-wider">First Published</span>
                 <span className="font-semibold text-foreground">10-10-23</span>
@@ -366,7 +366,7 @@ export default function WhitepaperPage() {
             </div>
 
             <div className="flex items-center gap-2.5">
-              <IconGitBranch className="w-4 h-4 text-green-500 flex-shrink-0" />
+              <IconGitBranch className="w-4 h-4 text-primary flex-shrink-0" />
               <div>
                 <span className="block text-muted-foreground text-[11px] uppercase tracking-wider">Last Updated</span>
                 <span className="font-semibold text-foreground">22-04-2025</span>
@@ -374,7 +374,7 @@ export default function WhitepaperPage() {
             </div>
 
             <div className="flex items-center gap-2.5">
-              <IconFileText className="w-4 h-4 text-green-500 flex-shrink-0" />
+              <IconFileText className="w-4 h-4 text-primary flex-shrink-0" />
               <div>
                 <span className="block text-muted-foreground text-[11px] uppercase tracking-wider">Campus</span>
                 <span className="font-semibold text-foreground">Delhi Technical Campus</span>
@@ -388,7 +388,7 @@ export default function WhitepaperPage() {
               href="https://github.com/thefossclub/whitepaper/raw/main/whitepaper.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gradient-green text-white shadow-md shadow-green-500/20 hover:opacity-95 transition-ui"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-primary text-primary-foreground hover:opacity-95 transition-ui"
             >
               <IconDownload className="w-4 h-4" />
               <span>Download PDF</span>
@@ -398,7 +398,7 @@ export default function WhitepaperPage() {
               href="https://github.com/thefossclub/whitepaper"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-green-500/40 text-foreground transition-ui"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-primary/40 text-foreground transition-ui"
             >
               <IconExternalLink className="w-4 h-4" />
               <span>GitHub Repository</span>
@@ -408,7 +408,7 @@ export default function WhitepaperPage() {
               href="https://github.com/thefossclub/whitepaper/blob/main/main.tex"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-green-500/40 text-muted-foreground hover:text-foreground transition-ui"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-border/80 bg-card hover:border-primary/40 text-muted-foreground hover:text-foreground transition-ui"
             >
               <IconFileText className="w-4 h-4" />
               <span>LaTeX Source (main.tex)</span>
@@ -444,7 +444,7 @@ export default function WhitepaperPage() {
             </p>
 
             <div className="pt-2">
-              <h3 className="text-base sm:text-lg font-bold mb-3 text-gradient-green">
+              <h3 className="text-base sm:text-lg font-bold mb-3 text-foreground">
                 Our mission is multifaceted:
               </h3>
               <ul className="space-y-2.5 mb-4">
@@ -483,7 +483,7 @@ export default function WhitepaperPage() {
             and community collaboration.
           </p>
 
-          <h3 className="text-base sm:text-lg font-bold mb-2 text-gradient-green">
+          <h3 className="text-base sm:text-lg font-bold mb-2 text-foreground">
             The Four Essential Freedoms
           </h3>
           <p className="text-xs sm:text-sm text-muted-foreground mb-4">
@@ -498,7 +498,7 @@ export default function WhitepaperPage() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-primary/20 text-green-600 dark:text-green-400">
+                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-primary/20 text-primary">
                       {freedom.name}
                     </span>
                     <span className="text-xs text-muted-foreground font-mono">FSF Standard</span>
@@ -518,7 +518,7 @@ export default function WhitepaperPage() {
             These freedoms ensure that FOSS remains a powerful tool for innovation, education, and societal progress.
           </p>
 
-          <h3 className="text-base sm:text-lg font-bold mb-2 text-gradient-green">
+          <h3 className="text-base sm:text-lg font-bold mb-2 text-foreground">
             The Benefits of FOSS for Building Strong Engineering Skills and Career Success
           </h3>
           <p className="text-sm sm:text-base leading-relaxed text-foreground mb-4">
@@ -536,7 +536,7 @@ export default function WhitepaperPage() {
               >
                 <div>
                   <h4 className="text-sm font-bold text-foreground mb-2 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                     {benefit.title}
                   </h4>
                   <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -574,7 +574,7 @@ export default function WhitepaperPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <OrgCard className="flex flex-col justify-between">
               <div>
-                <h3 className="text-lg font-bold mb-2 text-gradient-green">
+                <h3 className="text-lg font-bold mb-2 text-foreground">
                   Open Source
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground mb-4 leading-relaxed">
@@ -598,7 +598,7 @@ export default function WhitepaperPage() {
 
             <OrgCard className="flex flex-col justify-between">
               <div>
-                <h3 className="text-lg font-bold mb-2 text-gradient-green">
+                <h3 className="text-lg font-bold mb-2 text-foreground">
                   Cyber Security
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground mb-4 leading-relaxed">
@@ -622,7 +622,7 @@ export default function WhitepaperPage() {
 
             <OrgCard className="flex flex-col justify-between">
               <div>
-                <h3 className="text-lg font-bold mb-2 text-gradient-green">
+                <h3 className="text-lg font-bold mb-2 text-foreground">
                   Hardware
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground mb-4 leading-relaxed">
@@ -646,7 +646,7 @@ export default function WhitepaperPage() {
           </div>
 
           <OrgCard>
-            <h3 className="text-base sm:text-lg font-bold mb-2 text-gradient-green">
+            <h3 className="text-base sm:text-lg font-bold mb-2 text-foreground">
               Additional Areas of Expertise
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground mb-4 leading-relaxed">
@@ -685,7 +685,7 @@ export default function WhitepaperPage() {
             operating system, adapting these ideals to the modern technological landscape.
           </p>
 
-          <h3 className="text-base sm:text-lg font-bold mb-4 text-gradient-green">
+          <h3 className="text-base sm:text-lg font-bold mb-4 text-foreground">
             Core Principles
           </h3>
 
@@ -695,7 +695,7 @@ export default function WhitepaperPage() {
                 key={principle.title}
                 className="p-4 sm:p-5 rounded-2xl border border-primary/20 bg-primary/5 dark:bg-primary/10 flex flex-col sm:flex-row gap-3.5 sm:items-start"
               >
-                <div className="w-8 h-8 rounded-lg bg-primary/20 text-green-600 dark:text-green-400 font-mono font-bold flex items-center justify-center flex-shrink-0 text-sm">
+                <div className="w-8 h-8 rounded-lg bg-primary/20 text-primary font-mono font-bold flex items-center justify-center flex-shrink-0 text-sm">
                   0{index + 1}
                 </div>
                 <div>
@@ -761,7 +761,7 @@ export default function WhitepaperPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <div className="p-4 rounded-2xl border border-primary/20 bg-primary/5 dark:bg-primary/10">
-              <span className="text-xs font-mono font-bold text-green-600 dark:text-green-400 uppercase tracking-wider block mb-1">
+              <span className="text-xs font-mono font-bold text-primary uppercase tracking-wider block mb-1">
                 Tier 1
               </span>
               <h4 className="text-base font-bold mb-1 text-foreground">Regular Members</h4>
@@ -771,7 +771,7 @@ export default function WhitepaperPage() {
             </div>
 
             <div className="p-4 rounded-2xl border border-primary/20 bg-primary/5 dark:bg-primary/10">
-              <span className="text-xs font-mono font-bold text-green-600 dark:text-green-400 uppercase tracking-wider block mb-1">
+              <span className="text-xs font-mono font-bold text-primary uppercase tracking-wider block mb-1">
                 Tier 2
               </span>
               <h4 className="text-base font-bold mb-1 text-foreground">Contributing Members</h4>
@@ -781,7 +781,7 @@ export default function WhitepaperPage() {
             </div>
 
             <div className="p-4 rounded-2xl border border-primary/20 bg-primary/5 dark:bg-primary/10">
-              <span className="text-xs font-mono font-bold text-green-600 dark:text-green-400 uppercase tracking-wider block mb-1">
+              <span className="text-xs font-mono font-bold text-primary uppercase tracking-wider block mb-1">
                 Tier 3
               </span>
               <h4 className="text-base font-bold mb-1 text-foreground">Core Members</h4>
@@ -796,19 +796,19 @@ export default function WhitepaperPage() {
           </h4>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-muted-foreground">
             <li className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               All students of Delhi Technical Campus
             </li>
             <li className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               Faculty members interested in FOSS initiatives
             </li>
             <li className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               Alumni maintaining active involvement
             </li>
             <li className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               External collaborators and professionals (by invitation)
             </li>
           </ul>
@@ -832,11 +832,11 @@ export default function WhitepaperPage() {
                 className="group p-3 rounded-2xl border border-primary/20 bg-primary/5 dark:bg-primary/10 hover:border-primary/40 flex items-start justify-between gap-2.5 transition-ui"
               >
                 <div className="flex items-start gap-2.5 min-w-0">
-                  <span className="font-mono text-green-600 dark:text-green-400 text-xs font-bold pt-0.5">
+                  <span className="font-mono text-primary text-xs font-bold pt-0.5">
                     [{idx + 1}]
                   </span>
                   <div className="min-w-0">
-                    <span className="font-semibold text-foreground group-hover:text-green-500 dark:group-hover:text-green-400 transition-ui block truncate">
+                    <span className="font-semibold text-foreground group-hover:text-primary dark:group-hover:text-primary transition-ui block truncate">
                       {ref.title} {ref.year ? `(${ref.year})` : ""}
                     </span>
                     <span className="text-xs text-muted-foreground leading-relaxed line-clamp-2 mt-0.5">
@@ -844,7 +844,7 @@ export default function WhitepaperPage() {
                     </span>
                   </div>
                 </div>
-                <IconExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-green-500 transition-ui flex-shrink-0 mt-0.5" />
+                <IconExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-ui flex-shrink-0 mt-0.5" />
               </a>
             ))}
           </div>
