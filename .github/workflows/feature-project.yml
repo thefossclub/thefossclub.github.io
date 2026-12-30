@@ -1,0 +1,79 @@
+name: Feature accepted project
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  publish:
+    if: github.event.label.name == 'project-accepted'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Add project
+        id: add
+        run: bun scripts/feature-project.mjs
+
+      - name: Build site
+        run: bun run build
+
+      - name: Check types
+        run: bun x tsc --noEmit
+
+      - name: Merge into main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git add lib/featured-projects.json public/projects
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m "Add featured project from #$ISSUE"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git reset --hard origin/main
+            bun scripts/feature-project.mjs
+          done
+          exit 1
+
+      - name: Deploy
+        run: gh workflow run deploy.yml --ref main
+
+      - name: Close issue
+        run: |
+          gh issue comment "$ISSUE" --body "Accepted. Your project will show up on https://thefossclub.org/projects/#featured in a few minutes."
+          gh issue close "$ISSUE" --reason completed
+
+      - name: Report problem
+        if: failure()
+        env:
+          REASON: ${{ steps.add.outputs.reason }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue comment "$ISSUE" --body "This project could not be published. ${REASON:-See the workflow log: $RUN_URL} Once it is fixed, a maintainer can add the label again."
+          gh issue edit "$ISSUE" --remove-label project-accepted

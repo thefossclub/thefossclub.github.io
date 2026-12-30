@@ -1,3 +1,5 @@
+import featured from "./featured-projects.json"
+
 export const projects = [
   {
     title: "Passvyn",
@@ -18,6 +20,17 @@ export const projects = [
     link: "https://github.com/thefossclub/Securecon-Bruteforce",
   },
 ];
+interface FeaturedProject {
+  title: string
+  description: string
+  image: string
+  link: string
+  liveLink?: string
+  issue?: number
+}
+
+export const featuredProjects: FeaturedProject[] = featured
+
 export const events = [
   {
     title: "Introduction to FOSS",

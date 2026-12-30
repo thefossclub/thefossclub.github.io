@@ -1,0 +1,28 @@
+[
+  {
+    "title": "XE Lang",
+    "description": "An indentation-based language that compiles to small, fast native binaries.",
+    "image": "/projects/xe.webp",
+    "link": "https://github.com/V8V88V8V88/XE",
+    "liveLink": "https://xe-lang.vercel.app"
+  },
+  {
+    "title": "Quasar3D",
+    "description": "A modular 3D physics engine written in C++.",
+    "image": "/projects/quasar3d.webp",
+    "link": "https://github.com/Ads9115/Quasar3D"
+  },
+  {
+    "title": "MagnetIO",
+    "description": "A lightweight, peer-to-peer web media streaming platform built on BitTorrent.",
+    "image": "/projects/magnetio.webp",
+    "link": "https://github.com/abneeeees/MagnetIO",
+    "liveLink": "https://magneti0.vercel.app"
+  },
+  {
+    "title": "BareDMG",
+    "description": "A Game Boy emulator written in C.",
+    "image": "/projects/baredmg.webp",
+    "link": "https://github.com/LilSuperUser/BareDMG"
+  }
+]
