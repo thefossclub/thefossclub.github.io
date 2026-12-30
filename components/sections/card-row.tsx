@@ -9,10 +9,12 @@ export default function CardRow({
   children,
   seeAllHref,
   seeAllLabel,
+  largeCards = false,
 }: {
   children: React.ReactNode[]
   seeAllHref: string
   seeAllLabel: string
+  largeCards?: boolean
 }) {
   const rowRef = useRef<HTMLDivElement>(null)
   const [canPrev, setCanPrev] = useState(false)
@@ -64,12 +66,13 @@ export default function CardRow({
         className={`flex snap-x snap-proximity gap-6 overflow-x-auto px-2 pb-2 scroll-px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${fade}`}
       >
         {children.map((child, index) => (
-          <div key={index} className="flex w-[85%] flex-none snap-start sm:w-[360px]">
+          <div key={index} className={`flex w-[85%] flex-none snap-start ${largeCards ? "sm:w-[432px]" : "sm:w-[360px]"}`}>
             {child}
           </div>
         ))}
         <Link
           href={seeAllHref}
+          {...(seeAllHref.startsWith("https://") && { target: "_blank", rel: "noopener noreferrer" })}
           className="group flex w-[60%] flex-none snap-start flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-primary/40 p-6 text-center font-semibold text-primary transition-ui hover:bg-primary/10 sm:w-[240px]"
         >
           <span className="flex h-12 w-12 items-center justify-center rounded-full border border-primary/40 transition-transform group-hover:translate-x-1">

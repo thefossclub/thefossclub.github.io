@@ -1,0 +1,46 @@
+name: Feature a project
+description: Get your open source project listed under Featured Projects on our website.
+title: "Feature project: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you submit, please check that your project:
+
+        - is at least 1 month old
+        - is well maintained
+        - follows good open source practices, such as a license, a clear README and a meaningful commit history
+        - is not entirely AI slop. Using AI tools is fine, but you should understand and stand behind the code
+
+        We review every submission by hand, so it can take up to 1 week to hear back.
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One or two sentences on what the project does.
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Git Repo link
+      placeholder: https://github.com/you/project
+    validations:
+      required: true
+  - type: input
+    id: live
+    attributes:
+      label: Live link
+      description: Leave this empty if the project has no live site.
+      placeholder: https://
+  - type: textarea
+    id: image
+    attributes:
+      label: Preview image
+      description: Optional. Drag and drop a 16:9 screenshot of the project here. Without one, the card shows the GitHub thumbnail of the repository.
