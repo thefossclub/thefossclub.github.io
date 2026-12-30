@@ -24,5 +24,12 @@
     "description": "A Game Boy emulator written in C.",
     "image": "/projects/baredmg.webp",
     "link": "https://github.com/LilSuperUser/BareDMG"
+  },
+  {
+    "title": "Fedorable",
+    "description": "A simple bash script for maintaining Fedora Linux systems.",
+    "image": "/projects/issue-84.webp",
+    "link": "https://github.com/V8V88V8V88/Fedorable",
+    "issue": 84
   }
 ]
